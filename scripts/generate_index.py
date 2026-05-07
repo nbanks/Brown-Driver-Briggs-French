@@ -67,6 +67,50 @@ FINAL_TO_NORMAL = {
     '\u05E5': 'צ',  # final tsade -> tsade
 }
 
+# BDB number range that marks the boundary between Biblical Hebrew and
+# Biblical Aramaic. Entries with num < ARAMAIC_START are Hebrew; entries
+# from ARAMAIC_START onward are Aramaic. Verified by scanning the
+# <language>...</language> tag of every Entries/*.html file.
+ARAMAIC_START = 9264
+
+LANG_HEBREW = 0
+LANG_ARAMAIC = 1
+
+LANG_LABELS = {
+    LANG_HEBREW: {'fr': 'Hébreu biblique', 'en': 'Biblical Hebrew'},
+    LANG_ARAMAIC: {'fr': 'Araméen biblique', 'en': 'Biblical Aramaic'},
+}
+
+
+def language_of(bdb_num):
+    """Hebrew (LANG_HEBREW) for BDB1..9263, Aramaic (LANG_ARAMAIC) after."""
+    return LANG_HEBREW if bdb_num < ARAMAIC_START else LANG_ARAMAIC
+
+
+def alphabetic_key(head_word):
+    """Build a sortable key from a Hebrew/Aramaic head_word.
+
+    Strips ASCII punctuation, vowel points, and cantillation marks; maps
+    final letter forms to their normal equivalents. The remaining string
+    is composed of base Hebrew letters whose Unicode codepoints already
+    sort in alphabetical order, so a plain string comparison gives the
+    correct alphabetical sort.
+    """
+    out = []
+    for ch in head_word:
+        if ch.isascii():
+            continue
+        cat = unicodedata.category(ch)
+        if cat in ('Mn', 'Cf'):
+            continue
+        # Hebrew points/cantillation U+0591..U+05C7 (none are letters)
+        if '\u0591' <= ch <= '\u05C7' and ch not in HEBREW_LETTER_SET:
+            continue
+        if ch in FINAL_TO_NORMAL:
+            ch = FINAL_TO_NORMAL[ch]
+        out.append(ch)
+    return ''.join(out)
+
 
 def extract_first_letter(head_word):
     """Extract the first base Hebrew letter from a head_word.
@@ -188,6 +232,11 @@ tr:hover { background: #f5f5f4; }
 .gloss { color: #292524; }
 .bdb-id { color: #a8a29e; font-size: 0.8em; }
 .count-info { color: #78716c; font-size: 0.9em; margin-bottom: 1em; }
+.lang-header td { background: #f5f5f4; color: #44403c;
+    font-weight: 600; font-size: 0.85em; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 8px 8px;
+    border-top: 1px solid #d6d3d1; border-bottom: 1px solid #d6d3d1; }
+.lang-header:hover td { background: #f5f5f4; }
 """
 
 SEARCH_JS = """\
@@ -199,6 +248,11 @@ document.addEventListener('DOMContentLoaded', function() {
     input.addEventListener('input', function() {
         var q = this.value.toLowerCase();
         rows.forEach(function(r) {
+            // Always keep language section headers visible
+            if (r.classList.contains('lang-header')) {
+                r.style.display = '';
+                return;
+            }
             r.style.display = r.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
         });
     });
@@ -236,6 +290,8 @@ def load_entries():
             'num': bdb_num,
             'head_word': head_word,
             'first_letter': first_letter,
+            'language': language_of(bdb_num),
+            'sort_key': alphabetic_key(head_word),
             'en_pos': en.get('pos') or '',
             'en_primary': en.get('primary') or '',
             'en_desc': en.get('description') or '',
@@ -331,11 +387,37 @@ def entry_link(bdb_id, lang, from_site=True):
     return '#'
 
 
+def sort_for_display(entries):
+    """Return entries sorted alphabetically with Hebrew before Aramaic.
+
+    Primary key: language (Hebrew = 0 before Aramaic = 1).
+    Secondary key: alphabetic sort of head_word with vowels stripped.
+    Tertiary key: BDB number — stable tiebreaker for entries that
+    normalize to the same letters.
+    """
+    return sorted(entries, key=lambda e: (e['language'], e['sort_key'],
+                                          e['num']))
+
+
 def entry_table(entries, lang, from_site=True):
-    """Build an HTML table of entries."""
+    """Build an HTML table of entries.
+
+    Entries are sorted alphabetically with Hebrew listed before Aramaic.
+    When both languages are present, a header row separates the two
+    sections so the boundary is visually obvious.
+    """
     s = L10N[lang]
+    sorted_entries = sort_for_display(entries)
     rows = []
-    for e in entries:
+    current_lang = None
+    show_lang_headers = len({e['language'] for e in sorted_entries}) > 1
+    for e in sorted_entries:
+        if show_lang_headers and e['language'] != current_lang:
+            current_lang = e['language']
+            label = html.escape(LANG_LABELS[current_lang][lang])
+            rows.append(
+                f'<tr class="lang-header"><td colspan="4">{label}</td></tr>'
+            )
         gloss = html.escape(entry_gloss(e, lang))
         pos = html.escape(e[f'{lang}_pos'])
         hw = html.escape(e['head_word'])

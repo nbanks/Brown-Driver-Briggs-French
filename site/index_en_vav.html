@@ -44,6 +44,11 @@ tr:hover { background: #f5f5f4; }
 .gloss { color: #292524; }
 .bdb-id { color: #a8a29e; font-size: 0.8em; }
 .count-info { color: #78716c; font-size: 0.9em; margin-bottom: 1em; }
+.lang-header td { background: #f5f5f4; color: #44403c;
+    font-weight: 600; font-size: 0.85em; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 8px 8px;
+    border-top: 1px solid #d6d3d1; border-bottom: 1px solid #d6d3d1; }
+.lang-header:hover td { background: #f5f5f4; }
 </style>
 
 <script>
@@ -54,6 +59,11 @@ document.addEventListener('DOMContentLoaded', function() {
     input.addEventListener('input', function() {
         var q = this.value.toLowerCase();
         rows.forEach(function(r) {
+            // Always keep language section headers visible
+            if (r.classList.contains('lang-header')) {
+                r.style.display = '';
+                return;
+            }
             r.style.display = r.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
         });
     });
@@ -64,14 +74,24 @@ document.addEventListener('DOMContentLoaded', function() {
 <body>
 <div class="container">
 <div class="nav"><a href="index_en.html">Index</a> | <a href="index_en_all.html">All entries</a> | <a href="index_fr_vav.html">Français</a></div><h1><span class="hw" style="font-size:1.4em">ו</span> Vav — English</h1><p class="count-info">18 entries</p><input type="text" id="search" class="search-box" placeholder="Search..."><table><thead><tr><th>Word</th><th>ID</th><th>POS</th><th>Gloss</th></tr></thead><tbody>
+<tr class="lang-header"><td colspan="4">Biblical Hebrew</td></tr>
 <tr><td><a href="../Entries/BDB2248.html"><span class="hw">ו</span></a></td><td class="bdb-id">BDB2248</td><td class="pos"></td><td class="gloss"></td></tr>
 <tr><td><a href="../Entries/BDB2249.html"><span class="hw">וְ</span></a></td><td class="bdb-id">BDB2249</td><td class="pos">demonstrative adverb</td><td class="gloss">so, then, and</td></tr>
+<tr><td><a href="../Entries/BDB401.html"><span class="hw">וְאֻכָֿל</span></a></td><td class="bdb-id">BDB401</td><td class="pos"></td><td class="gloss">read
+    וָאֵכֶל &amp; see 
+כלה</td></tr>
 <tr><td><a href="../Entries/BDB2250.html"><span class="hw">וְדָן</span></a></td><td class="bdb-id">BDB2250</td><td class="pos">proper name [of a location]</td><td class="gloss">apparently proper name [of a location], only in וְדָן וְיָוָן</td></tr>
 <tr><td><a href="../Entries/BDB2251.html"><span class="hw">וָהֵב</span></a></td><td class="bdb-id">BDB2251</td><td class="pos">proper name [of a location]</td><td class="gloss">apparently proper name [of a location]</td></tr>
 <tr><td><a href="../Entries/BDB2252.html"><span class="hw">וָו</span></a></td><td class="bdb-id">BDB2252</td><td class="pos">noun [masculine]</td><td class="gloss">hook, pin or peg</td></tr>
 <tr><td><a href="../Entries/BDB2253.html"><span class="hw">וזר</span></a></td><td class="bdb-id">BDB2253</td><td class="pos"></td><td class="gloss"></td></tr>
 <tr><td><a href="../Entries/BDB2254.html"><span class="hw">וָזָר</span></a></td><td class="bdb-id">BDB2254</td><td class="pos">adjective</td><td class="gloss">criminal, guilty</td></tr>
 <tr><td><a href="../Entries/BDB2255.html"><span class="hw">וַיְזָתָא</span></a></td><td class="bdb-id">BDB2255</td><td class="pos">proper name, masculine</td><td class="gloss">a son of Haman</td></tr>
+<tr><td><a href="../Entries/BDB3524.html"><span class="hw">(ו)ייחר</span></a></td><td class="bdb-id">BDB3524</td><td class="pos"></td><td class="gloss">see 
+אחר
+ above</td></tr>
+<tr><td><a href="../Entries/BDB5958.html"><span class="hw">(וְ)יַעֲזִיאֵל</span></a></td><td class="bdb-id">BDB5958</td><td class="pos">proper name, masculine</td><td class="gloss">Levite name</td></tr>
+<tr><td><a href="../Entries/BDB6432.html"><span class="hw">(ו)יעשׂו</span></a></td><td class="bdb-id">BDB6432</td><td class="pos">proper name, masculine</td><td class="gloss">one with foreign wife</td></tr>
+<tr><td><a href="../Entries/BDB3543.html"><span class="hw">וָלָד</span></a></td><td class="bdb-id">BDB3543</td><td class="pos">noun masculine</td><td class="gloss">offspring, child</td></tr>
 <tr><td><a href="../Entries/BDB2256.html"><span class="hw">וַנְיָה</span></a></td><td class="bdb-id">BDB2256</td><td class="pos">proper name, masculine</td><td class="gloss">one of those with strange wives</td></tr>
 <tr><td><a href="../Entries/BDB2257.html"><span class="hw">וָפְסִי</span></a></td><td class="bdb-id">BDB2257</td><td class="pos">proper name, masculine</td><td class="gloss">a man of Naphtali</td></tr>
 <tr><td><a href="../Entries/BDB2258.html"><span class="hw">וַשְׁנִי</span></a></td><td class="bdb-id">BDB2258</td><td class="pos">proper name, masculine</td><td class="gloss">according to 
@@ -82,15 +102,7 @@ document.addEventListener('DOMContentLoaded', function() {
 son of Samuel</td></tr>
 <tr><td><a href="../Entries/BDB2259.html"><span class="hw">וַשְׁתִּי</span></a></td><td class="bdb-id">BDB2259</td><td class="pos">proper name, feminine</td><td class="gloss">queen of
     Ahasuerus (Xerxes) king of Persia</td></tr>
-<tr><td><a href="../Entries/BDB3524.html"><span class="hw">(ו)ייחר</span></a></td><td class="bdb-id">BDB3524</td><td class="pos"></td><td class="gloss">see 
-אחר
- above</td></tr>
-<tr><td><a href="../Entries/BDB3543.html"><span class="hw">וָלָד</span></a></td><td class="bdb-id">BDB3543</td><td class="pos">noun masculine</td><td class="gloss">offspring, child</td></tr>
-<tr><td><a href="../Entries/BDB401.html"><span class="hw">וְאֻכָֿל</span></a></td><td class="bdb-id">BDB401</td><td class="pos"></td><td class="gloss">read
-    וָאֵכֶל &amp; see 
-כלה</td></tr>
-<tr><td><a href="../Entries/BDB5958.html"><span class="hw">(וְ)יַעֲזִיאֵל</span></a></td><td class="bdb-id">BDB5958</td><td class="pos">proper name, masculine</td><td class="gloss">Levite name</td></tr>
-<tr><td><a href="../Entries/BDB6432.html"><span class="hw">(ו)יעשׂו</span></a></td><td class="bdb-id">BDB6432</td><td class="pos">proper name, masculine</td><td class="gloss">one with foreign wife</td></tr>
+<tr class="lang-header"><td colspan="4">Biblical Aramaic</td></tr>
 <tr><td><a href="../Entries/BDB9480.html"><span class="hw">ו</span></a></td><td class="bdb-id">BDB9480</td><td class="pos"></td><td class="gloss"></td></tr>
 </tbody></table>
 </div>

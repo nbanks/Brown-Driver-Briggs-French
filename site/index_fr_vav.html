@@ -44,6 +44,11 @@ tr:hover { background: #f5f5f4; }
 .gloss { color: #292524; }
 .bdb-id { color: #a8a29e; font-size: 0.8em; }
 .count-info { color: #78716c; font-size: 0.9em; margin-bottom: 1em; }
+.lang-header td { background: #f5f5f4; color: #44403c;
+    font-weight: 600; font-size: 0.85em; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 8px 8px;
+    border-top: 1px solid #d6d3d1; border-bottom: 1px solid #d6d3d1; }
+.lang-header:hover td { background: #f5f5f4; }
 </style>
 
 <script>
@@ -54,6 +59,11 @@ document.addEventListener('DOMContentLoaded', function() {
     input.addEventListener('input', function() {
         var q = this.value.toLowerCase();
         rows.forEach(function(r) {
+            // Always keep language section headers visible
+            if (r.classList.contains('lang-header')) {
+                r.style.display = '';
+                return;
+            }
             r.style.display = r.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
         });
     });
@@ -64,23 +74,25 @@ document.addEventListener('DOMContentLoaded', function() {
 <body>
 <div class="container">
 <div class="nav"><a href="index_fr.html">Index</a> | <a href="index_fr_all.html">Toutes les entrées</a> | <a href="index_en_vav.html">English</a></div><h1><span class="hw" style="font-size:1.4em">ו</span> Vav — Français</h1><p class="count-info">18 entrées</p><input type="text" id="search" class="search-box" placeholder="Rechercher..."><table><thead><tr><th>Mot</th><th>ID</th><th>Cat.</th><th>Glose</th></tr></thead><tbody>
+<tr class="lang-header"><td colspan="4">Hébreu biblique</td></tr>
 <tr><td><a href="../Entries_fr/BDB2248.html"><span class="hw">ו</span></a></td><td class="bdb-id">BDB2248</td><td class="pos"></td><td class="gloss"></td></tr>
 <tr><td><a href="../Entries_fr/BDB2249.html"><span class="hw">וְ</span></a></td><td class="bdb-id">BDB2249</td><td class="pos">adverbe démonstratif</td><td class="gloss">ainsi, alors, et</td></tr>
+<tr><td><a href="../Entries_fr/BDB401.html"><span class="hw">וְאֻכָֿל</span></a></td><td class="bdb-id">BDB401</td><td class="pos"></td><td class="gloss">lire וָאֵכֶל et voir כלה</td></tr>
 <tr><td><a href="../Entries_fr/BDB2250.html"><span class="hw">וְדָן</span></a></td><td class="bdb-id">BDB2250</td><td class="pos">nom propre [d&#x27;un lieu]</td><td class="gloss">apparemment nom propre [d&#x27;un lieu], seulement dans וְדָן וְיָוָן</td></tr>
 <tr><td><a href="../Entries_fr/BDB2251.html"><span class="hw">וָהֵב</span></a></td><td class="bdb-id">BDB2251</td><td class="pos">nom propre [d&#x27;un lieu]</td><td class="gloss">apparemment nom propre [d&#x27;un lieu]</td></tr>
 <tr><td><a href="../Entries_fr/BDB2252.html"><span class="hw">וָו</span></a></td><td class="bdb-id">BDB2252</td><td class="pos">nom [masculin]</td><td class="gloss">crochet, cheville ou piton</td></tr>
 <tr><td><a href="../Entries_fr/BDB2253.html"><span class="hw">וזר</span></a></td><td class="bdb-id">BDB2253</td><td class="pos"></td><td class="gloss"></td></tr>
 <tr><td><a href="../Entries_fr/BDB2254.html"><span class="hw">וָזָר</span></a></td><td class="bdb-id">BDB2254</td><td class="pos">adjectif</td><td class="gloss">criminel, coupable</td></tr>
 <tr><td><a href="../Entries_fr/BDB2255.html"><span class="hw">וַיְזָתָא</span></a></td><td class="bdb-id">BDB2255</td><td class="pos">nom propre, masculin</td><td class="gloss">un fils de Haman</td></tr>
+<tr><td><a href="../Entries_fr/BDB3524.html"><span class="hw">(ו)ייחר</span></a></td><td class="bdb-id">BDB3524</td><td class="pos"></td><td class="gloss">voir אחר ci-dessus</td></tr>
+<tr><td><a href="../Entries_fr/BDB5958.html"><span class="hw">(וְ)יַעֲזִיאֵל</span></a></td><td class="bdb-id">BDB5958</td><td class="pos">nom propre, masculin</td><td class="gloss">nom lévitique</td></tr>
+<tr><td><a href="../Entries_fr/BDB6432.html"><span class="hw">(ו)יעשׂו</span></a></td><td class="bdb-id">BDB6432</td><td class="pos">nom propre, masculin</td><td class="gloss">un ayant pris une femme étrangère</td></tr>
+<tr><td><a href="../Entries_fr/BDB3543.html"><span class="hw">וָלָד</span></a></td><td class="bdb-id">BDB3543</td><td class="pos">nom masculin</td><td class="gloss">progéniture, enfant</td></tr>
 <tr><td><a href="../Entries_fr/BDB2256.html"><span class="hw">וַנְיָה</span></a></td><td class="bdb-id">BDB2256</td><td class="pos">nom propre, masculin</td><td class="gloss">un de ceux qui avaient des femmes étrangères</td></tr>
 <tr><td><a href="../Entries_fr/BDB2257.html"><span class="hw">וָפְסִי</span></a></td><td class="bdb-id">BDB2257</td><td class="pos">nom propre, masculin</td><td class="gloss">un homme de Nephtali</td></tr>
 <tr><td><a href="../Entries_fr/BDB2258.html"><span class="hw">וַשְׁנִי</span></a></td><td class="bdb-id">BDB2258</td><td class="pos">nom propre, masculin</td><td class="gloss">selon ᵑ0 apparemment nom propre, masculin fils de Samuel</td></tr>
 <tr><td><a href="../Entries_fr/BDB2259.html"><span class="hw">וַשְׁתִּי</span></a></td><td class="bdb-id">BDB2259</td><td class="pos">nom propre, féminin</td><td class="gloss">reine d&#x27;Assuérus (Xerxès) roi de Perse</td></tr>
-<tr><td><a href="../Entries_fr/BDB3524.html"><span class="hw">(ו)ייחר</span></a></td><td class="bdb-id">BDB3524</td><td class="pos"></td><td class="gloss">voir אחר ci-dessus</td></tr>
-<tr><td><a href="../Entries_fr/BDB3543.html"><span class="hw">וָלָד</span></a></td><td class="bdb-id">BDB3543</td><td class="pos">nom masculin</td><td class="gloss">progéniture, enfant</td></tr>
-<tr><td><a href="../Entries_fr/BDB401.html"><span class="hw">וְאֻכָֿל</span></a></td><td class="bdb-id">BDB401</td><td class="pos"></td><td class="gloss">lire וָאֵכֶל et voir כלה</td></tr>
-<tr><td><a href="../Entries_fr/BDB5958.html"><span class="hw">(וְ)יַעֲזִיאֵל</span></a></td><td class="bdb-id">BDB5958</td><td class="pos">nom propre, masculin</td><td class="gloss">nom lévitique</td></tr>
-<tr><td><a href="../Entries_fr/BDB6432.html"><span class="hw">(ו)יעשׂו</span></a></td><td class="bdb-id">BDB6432</td><td class="pos">nom propre, masculin</td><td class="gloss">un ayant pris une femme étrangère</td></tr>
+<tr class="lang-header"><td colspan="4">Araméen biblique</td></tr>
 <tr><td><a href="../Entries_fr/BDB9480.html"><span class="hw">ו</span></a></td><td class="bdb-id">BDB9480</td><td class="pos"></td><td class="gloss"></td></tr>
 </tbody></table>
 </div>

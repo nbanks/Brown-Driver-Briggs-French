@@ -30,8 +30,12 @@ SELF_CLOSING_RE = re.compile(r"<[a-zA-Z][a-zA-Z0-9]*\b[^>]*/\s*>")
 # Void elements (never have closing tags) and structural wrappers.
 # Note: <meta> is NOT ignored because BDB uses it as a paired content
 # tag (e.g. <meta>figurative</meta>).
-# Void elements (no closing tag) and parser-injected wrappers
-IGNORED_TAGS = {"html", "head", "body", "link", "hr", "br", "img"}
+# Void elements (no closing tag) and parser-injected wrappers.
+# <a> is ignored because the only <a> tags in BDB entries are the
+# placeholder image embeds added by scripts/embed_placeholder_images.py;
+# their href attribute contains '/' characters, which would otherwise
+# trip TAG_OPEN_RE's [^/>]* attribute filter and cause false mismatches.
+IGNORED_TAGS = {"html", "head", "body", "link", "hr", "br", "img", "a"}
 
 
 def check_file(path):
