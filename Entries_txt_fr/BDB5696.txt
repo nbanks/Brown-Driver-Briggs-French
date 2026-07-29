@@ -10,7 +10,7 @@ araméen סַפְרָא,
 [placeholder3652: Placeholders/3652.gif]
 id. comparer
 [placeholder3653: Placeholders/3653.gif]
-doctus, literatus ; ancien araméen ספרא
+savant, lettré ; ancien araméen ספרא
 id., Lzb^330^
 Cook^85^ ; phénicien ספר
 Lzb^330^) ; — absolu סֹפֵר

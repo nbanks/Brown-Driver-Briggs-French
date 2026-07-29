@@ -134,6 +134,28 @@ BDB8502 chunk 1/6   81KB stem
 - [x] BDB1045: `dans à l'intérieur de` → `à l'intérieur de` in Entries_txt_fr/
   (pléonasme from literal translation of BDB's compressed "in within").
 
+## Passe latin/allemand (doc/improvements.md §1 et §8) ✅ 2026-07-29
+
+- [x] Balayage `find_latin.py --recall --german` (2 250 lignes / 1 504 fichiers)
+  trié par 10 agents Opus (un par chiffre BDB final).
+- [x] ~340 entrées corrigées : gloses latines des lexiques (Freytag, Castell,
+  Thesaurus), citations latines (Jérôme), prose allemande, anglais résiduel.
+  Corrections journalisées dans `errata-0.txt` … `errata-9.txt`.
+- [x] Politique fixée en cours de passe (à confirmer par Nathan) : les leçons
+  des versions anciennes (ᵑ9/Vulgate) restent en latin, comme les leçons
+  grecques ᵐ5 — données de critique textuelle, pas des gloses. Idem titres
+  d'ouvrages, comparanda allemands, noms botaniques, équivalences
+  interlangues de BDB (« = quod, ὅτι », « = senescere »).
+- [x] Vérifié sur arbre fusionné : `validate_html.py` 10 022/10 022 propres ;
+  `check_preserved.py` 0 écart ; `find_latin.py` (mode précis) 89 → 15
+  lignes, toutes des conservations volontaires documentées.
+- [x] Installé le 2026-07-29 après ouverture des permissions par Nathan :
+  343 paires txt+html copiées dans `Entries_txt_fr/` et `Entries_fr/`,
+  `staging_latin/` supprimé, 10 JSON déjà modifiés en place dans
+  `json_output_fr/`. Vérifié sur l'arbre réel : `validate_html.py`
+  10 022/10 022 propres, `check_preserved.py` 0 écart. Index du site
+  régénéré (`generate_index.py`, 6 pages françaises modifiées).
+
 ## Notes
 
 - The llama.cpp server must be running before any verification steps
@@ -143,3 +165,6 @@ BDB8502 chunk 1/6   81KB stem
   once those translation steps are further along
 - Previous test results are saved in `test/llm_verify_test_results_*.txt` for
   comparison across models and prompt versions
+- Post-pipeline improvement ideas (Latin glosses, review backlog, site
+  features, …) are catalogued in `doc/improvements.md`; the Latin/German
+  finder is `scripts/find_latin.py`

@@ -401,7 +401,7 @@ Ez 47,1
 
 ; Ez 47,8
 ;
-Ez 47,12 ; Za 14,8 ; Jl 4,18 de semence (semen virile) sortant de l'homme Lv 15,16
+Ez 47,12 ; Za 14,8 ; Jl 4,18 de semence (semence virile) sortant de l'homme Lv 15,16
 ;
 Lv 15,32
 (

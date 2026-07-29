@@ -404,7 +404,7 @@ Jg
 1 S 25,39 ;
 1 R 2,44, comparer Jl 1 R 4,4 ; 1 R 4,7
 ;
-1 R 2,32 (sub דָּם
+1 R 2,32 (sous דָּם
 2.i., comparer Ne 3,36 (אֶלרֿאֹשָׁם
 ), voir aussi
 2 S 3,29 ci-dessous 1. חוּל

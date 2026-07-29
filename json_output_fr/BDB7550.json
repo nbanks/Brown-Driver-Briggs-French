@@ -2,12 +2,12 @@
     "head_word": "קָרָא",
     "pos": "verbe",
     "primary": "appeler, proclamer, lire",
-    "description": "objet en oratio recta [discours direct]",
+    "description": "objet en discours direct",
     "senses": [
         {
             "number": 1,
             "primary": null,
-            "description": "objet en oratio recta [discours direct]"
+            "description": "objet en discours direct"
         },
         {
             "number": 2,
