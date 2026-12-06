@@ -1,35 +1,93 @@
-# Brown-Driver-Briggs-Enhanced
+# Brown-Driver-Briggs Hebrew and English Lexicon, in French
 
-The current datasets improves upon an existing dataset by explicitly marking the boundaries of different senses and stems. 
+*Lexique hébreu-anglais de Brown, Driver et Briggs, traduit en français.*
 
-It tries to encode the implicit typographical information (such as bold and italics) into the pragmatic categories they represent (such as primary and secondary glosses). 
+The Brown-Driver-Briggs lexicon (BDB, 1906) is the standard reference
+dictionary of Biblical Hebrew and Aramaic. This project provides all of its
+roughly 10,000 entries in a structured, searchable form and **translates the
+English definitions into modern, clear French**, while leaving every Hebrew and
+Aramaic headword, citation and morphological notation untouched.
 
-We have added sense and stem labels. We have also indicated subsenses and have isolated sense numbers themselves. Primary glosses are captured as well as secondary glosses and highlights.
+**Browse it online:** <https://nbanks.github.io/Brown-Driver-Briggs-French/>
 
-The base data for this repository was taken from https://github.com/eliranwong/unabridged-BDB-Hebrew-lexicon. The data was transformed into individual HTML files for the sake of quality assurance. A color scheme that hurts the eyes was added for that same reason. Feel free to tweak it.
+*En bref : les définitions anglaises victoriennes du BDB sont rendues en
+français moderne ; tout le texte hébreu et araméen est conservé tel quel. Les
+données sont libres de droits d'usage (CC BY 4.0), y compris pour un usage
+commercial ; les scripts sont sous licence MIT.*
 
-## Contents
+## Status
 
-- The `Placeholders` directory contains the image files for ancient languages other than Hebrew and Aramaic. These images have yet to be transcribed (not transliterated) into actual unicode text.
-- The `Entries` directory contains the individual BDB entries, one entry per file. The choice for HTML as an initial format it to make it easy for anyone to open, especially for quality assurance purposes.
+Work in progress. The French was produced with large language models under
+human direction and checked automatically, so it can still contain mistakes.
+For scholarly citation, check it against the English original. Known problems
+are listed in `errata.txt`, and the current task list is in `doc/todo.md`.
 
+## What is in the repository
 
-## License
+**The lexicon**
 
-The Brown-Driver-Briggs Lexicon of the Hebrew Bible is in the public domain. All changes and additions to the lexicon are released under a CC BY license. If you use this dataset, please provide a link to this repository.
+| Folder / file | Contents |
+|---|---|
+| `Entries/` | The English entries, one HTML file per entry. |
+| `json_output/` | The English entries as structured JSON (senses, stems, glosses). |
+| `Entries_fr/` | **The French entries**, one HTML file per entry. |
+| `json_output_fr/` | **The French entries** as structured JSON. |
+| `Placeholders/`, `placeholders.csv` | Images of the ancient scripts other than Hebrew and Aramaic. They are not yet transcribed into Unicode. |
+| `bdbToStrongsMapping.csv` | Mapping from BDB entry numbers to Strong's numbers. |
+| `BDB.pdf` | Scan of the printed lexicon, for checking. |
+| `site/`, `index.html` | The generated website, published on GitHub Pages. |
 
-## Contributors
+**Working files** (kept for transparency; most people can ignore them)
 
-The following contributors have worked on enhancing the dataset:
+`Entries_txt/`, `Entries_txt_fr/` (plain-text versions used during
+translation), `Entries_notes/`, `Entries_old_notes/`, `json_output_notes/`
+(review notes), `Entries_qwen3_fr/`, `Entries_txt_fr_bad/`,
+`json_output_fr_bad/`, `json_output.fr/` (rejected or experimental output),
+and the `llm_verify_*` files (results of the automatic checks).
 
-- Joel Ruark
-- J. de Joode
+**Software**
 
-These contributors have created and maintained the dataset that the current repo started from:
+`scripts/` holds the tools that split entries, validate the HTML and JSON,
+check that the Hebrew text was preserved, run the automatic verification, and
+generate the website. `test/` holds their tests. To run them:
 
-- Stephen Ku
-- Eliran Wong
+```bash
+pip install -r requirements.txt
+python3 test/run_tests.py        # offline tests only
+```
 
-New contributions are welcomed and encouraged. Please try to be systematic in your enhancements.
+`AGENTS.md` (also read as `CLAUDE.md` and `GEMINI.md`) is the detailed
+translation guide: rules, examples and workflow. It is written in French.
 
-If you are interested in contributing, the roadmap for this dataset could include things like: a) transcriptions of the placeholders, b) verified internal crosslinks, both within articles and across articles, c) the creation of a glossary based on the tags, etc.
+## How the French was made
+
+Each entry was split into pieces, translated into French by an LLM following
+the rules in `AGENTS.md`, reassembled, and then checked: the HTML structure
+must match the English, the Hebrew and Aramaic text must be unchanged, and a
+second (local) model flags suspect passages, which are then reviewed.
+
+## Using the data
+
+You may use it freely, commercially or not, as long as you credit the project
+and link to this repository. See [LICENSE.md](LICENSE.md).
+
+## Sources and credits
+
+- **Brown, Driver and Briggs**, *A Hebrew and English Lexicon of the Old
+  Testament* (1906), public domain.
+- **Eliran Wong**, [unabridged-BDB-Hebrew-lexicon](https://github.com/eliranwong/unabridged-BDB-Hebrew-lexicon):
+  the digital text this project started from, released as public domain. His
+  source was Tim Morton (Bible Analyzer), with supplementary data from John
+  Isett (BibleHub).
+- **Stephen Ku**, who with Eliran Wong created and maintained the dataset this project started from.
+- **[unfoldingWord/Brown-Driver-Briggs-Enhanced](https://github.com/unfoldingWord/Brown-Driver-Briggs-Enhanced)**
+  (Joel Ruark, J. de Joode): the sense and stem markup that this repository is
+  forked from, offered under a CC BY licence.
+- **Nathan Banks** and contributors: the French translation, verification
+  tools and website.
+
+## Contributing and maintenance
+
+Corrections and suggestions are welcome through pull requests. This
+repository is now overseen by Jacques Boulet. Please read the
+[Code of Conduct](Code%20of%20Conduct.md) first.
