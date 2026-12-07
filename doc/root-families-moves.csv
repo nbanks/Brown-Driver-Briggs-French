@@ -66,7 +66,7 @@ BDB514,אָמוֺן,BDB512,BDB4908,H528,of Egyptian derivation; used only as an 
 BDB515,אָמִי,BDB512,BDB527,H526,the same as 525;,no
 BDB540,אָמוֺן,BDB527,BDB2189,H527,a variation for 1995;,no
 BDB570,אָן,BDB557,BDB375,H575,or אָנָה; contracted from 370;,no
-BDB578,תַּאֲנִיָּה,BDB576,BDB9990,H8396,from a root corresponding to 8406; broken region;,no
+BDB578,תַּאֲנִיָּה,BDB576,BDB9994,H8396,from a root corresponding to 8406; broken region;,no
 BDB581,אֳנִי,BDB580,BDB583,H590,probably from 579 (in the sense of conveyance);,yes
 BDB586,אֲנוּ,BDB583,BDB587,H580,contracted for 587;,yes
 BDB590,אֲנָָֽחֲרָ֫ת,BDB587,BDB5129,H588,probably from the same root as 5170; a gorge or narrow pass;,no
@@ -434,12 +434,12 @@ BDB3453,יִדְלָ֑ף,BDB3448,BDB1955,H3044,from 1811; tearful;,no
 BDB3468,יָהּ,BDB3448,BDB3472,H3050,"contraction for 3068, and meaning the same;",no
 BDB3473,יַהִדַּי,BDB3472,BDB9573,H3056,perhaps from a form corresponding to 3061; Judaistic;,no
 BDB3474,יְהֻד,BDB3472,BDB9573,H3055,a briefer form of one corresponding to 3061;,no
-BDB3475,׳,BDB3472,BDB2145,H3068,from 1961;,no
+BDB3475,׳ יְהוֺ,BDB3472,BDB2145,H3068,from 1961;,no
 BDB3477,יְהוּדָה,BDB3472,BDB3448,H3063,from 3034; celebrated;,no
 BDB3483,יהוה,BDB3482,BDB2145,H3068,from 1961;,no
 BDB3484,יְהוּכַל,BDB3482,BDB3539,H3081,from 3201; potent;,no
 BDB3488,יָהִיר,BDB3487,BDB2239,H3093,probably from the same as 2022;,no
-BDB3489,׳,BDB3487,BDB2145,H3068,from 1961;,no
+BDB3489,׳ יו,BDB3487,BDB2145,H3068,from 1961;,no
 BDB3491,יוֺבָב,BDB3487,BDB3392,H3103,from 2980; howler;,no
 BDB3493,יוּכַל,BDB3487,BDB3482,H3116,a form of 3081;,yes
 BDB3497,יָוֵן,BDB3496,BDB3533,H3121,from the same as 3196;,no
@@ -772,7 +772,7 @@ BDB5701,מִסְפָּר,BDB5695,BDB4450,H4558,the same as 4457; number;,no
 BDB5714,סִרְיֹן,BDB5712,BDB9036,H5630,for 8302;,no
 BDB5718,סִרְפַּד,BDB5712,BDB8331,H5636,from 5635;,no
 BDB5733,עָב,BDB5732,BDB5752,H5646,"or עֹב; from an unused root meaning to cover; properly, equivalent to 5645; but used only as an architectural term,",no
-BDB5741,עֲבֵד נְגוֺ,BDB5734,BDB9744,H5664,the same as 5665;,no
+BDB5741,עֲבֵד נְגוֺ,BDB5734,BDB9745,H5664,the same as 5665;,no
 BDB5756,עֲבוֺט,BDB5755,BDB5758,H5667,or עֲבֹט; from 5670;,yes
 BDB5757,עַבְטִיט,BDB5755,BDB5758,H5671,from 5670;,yes
 BDB5760,עוֺבָל,BDB5759,BDB5734,H5658,from 5647; servitude;,no
@@ -1108,7 +1108,7 @@ BDB7640,מִקְשֶׁה,BDB7639,BDB7635,H4748,from 7185 in the sense of knottin
 BDB7650,קַשׁ,BDB7649,BDB7651,H7179,from 7197;,yes
 BDB7668,מַרְאֶה,BDB7665,BDB7656,H4758,from 7200a;,no
 BDB7677,רָאשׁ,BDB7673,BDB7832,H7389,or רֵאשׁ; or רִישׁ; from 7326;,no
-BDB7678,רֹאשׁ,BDB7673,BDB9870,H7226,from 7218;,no
+BDB7678,רֹאשׁ,BDB7673,BDB9876,H7226,from 7218;,no
 BDB7704,רָבִיד,BDB7703,BDB7705,H7242,from 7234;,yes
 BDB7711,מַרְבִּית,BDB7707,BDB7714,H4768,from 7235;,yes
 BDB7712,תַּרְבּוּת,BDB7707,BDB7714,H8635,from 7235;,yes
@@ -1336,7 +1336,7 @@ BDB9077,שֵׁת,BDB9076,BDB8650,H8357,from 7896;,no
 BDB9079,שְׁתִי,BDB9078,BDB8650,H8359,from 7896;,no
 BDB9087,תָּא,BDB9086,BDB9091,H8372,"and (feminine) תָּאָה; (Ezekiel 40:12), from (the base of) 8376;",yes
 BDB9094,תּוֺאָם,BDB9093,BDB9095,H8380,or תָּאֹם; from 8382;,yes
-BDB9102,תָּבוֺר,BDB9100,BDB9990,H8396,from a root corresponding to 8406; broken region;,no
+BDB9102,תָּבוֺר,BDB9100,BDB9994,H8396,from a root corresponding to 8406; broken region;,no
 BDB9103,תֶּ֫בֶן,BDB9100,BDB9378,H8401,probably from 1129;,no
 BDB9106,תֵּבֵץ,BDB9100,BDB971,H8405,from the same as 948; whiteness;,no
 BDB9109,תַּדְמֹר,BDB9100,BDB9195,H8412,"or תַּמֹּר; (1 Kings 9:18), apparently from 8558; palm-city;",no
@@ -1374,7 +1374,7 @@ BDB9251,תֶּ֫רַח,BDB9248,BDB8885,H8648,(Aramaic) feminine תַּרְתֵּ
 BDB9252,תֹּ֫רֶן,BDB9248,BDB768,H8650,probably for 766;,no
 BDB9254,תְּרָפִים,BDB9248,BDB8041,H8655,plural from 7495; a healer;,no
 BDB9261,תֵּ֫שַׁע,BDB9248,BDB8924,H8672,or (masculine) תִּשְׁעָה; perhaps from 8159 through the idea of a turn to the next or full number ten;,no
-BDB9264,,BDB9248,BDB2,H3,from the same as 24;,no
+BDB9264,אֵב,BDB9248,BDB2,H3,from the same as 24;,no
 BDB9267,אַב,BDB9266,BDB16,H2,(Aramaic) corresponding to 1,no
 BDB9268,אֶ֫בֶן,BDB9266,BDB9378,H68,from the root of 1129 through the meaning to build;,no
 BDB9271,אֲדָר,BDB9266,BDB134,H144,(Aramaic) corresponding to 143,no
@@ -1431,8 +1431,8 @@ BDB9389,אַרְכֻבָּה,BDB9387,BDB7918,H755,(Aramaic) from an unused root 
 BDB9390,בְּרַם,BDB9387,BDB9895,H1297,(Aramaic) perhaps from 7313 with a prepositional prefix;,no
 BDB9393,בְּשַׂר,BDB9391,BDB7796,H1321,(Aramaic) corresponding to 1320,no
 BDB9394,בַּת,BDB9391,BDB1390,H1325,(Aramaic) corresponding to 1324,no
-BDB9397,גַּב,BDB9391,BDB1417,H1355,(Aramaic) corresponding to 1354,no
-BDB9398,גֹּב,BDB9391,BDB1537,H1358,(Aramaic) from a root corresponding to 1461;,no
+BDB9397,גַּב,BDB9395,BDB1417,H1355,(Aramaic) corresponding to 1354,no
+BDB9398,גֹּב,BDB9395,BDB1537,H1358,(Aramaic) from a root corresponding to 1461;,no
 BDB9400,גְּבַר,BDB9399,BDB1461,H1400,(Aramaic) corresponding to 1399,no
 BDB9401,גְּבוּרָה,BDB9399,BDB1461,H1370,(Aramaic) corresponding to 1369;,no
 BDB9403,דְָֽבְרַיָּא,BDB9399,BDB9404,H1411,(Aramaic) corresponding to 1489;,yes
@@ -1446,7 +1446,7 @@ BDB9418,גְּנַז,BDB9417,BDB1699,H1596,(Aramaic) corresponding to 1595;,no
 BDB9419,גַּף,BDB9417,BDB1724,H1611,(Aramaic) corresponding to 1610;,no
 BDB9420,גְּרַם,BDB9417,BDB1748,H1634,from 1633;,no
 BDB9421,גְּשֵׁם,BDB9417,BDB1777,H1653,from 1652;,no
-BDB9422,,BDB9417,BDB9439,H1668,(Aramaic) corresponding to 2088;,no
+BDB9422,דָּא,BDB9417,BDB9439,H1668,(Aramaic) corresponding to 2088;,no
 BDB9423,דֹּב,BDB9417,BDB1803,H1677,or (fully) דּוֹב; from 1680;,no
 BDB9428,דִּבְרָה,BDB9427,BDB1815,H1700,feminine of 1697;,no
 BDB9429,דָּהָב,BDB9427,BDB2293,H1722,(Aramaic) corresponding to 2091;,no
@@ -1478,12 +1478,11 @@ BDB9492,זְמָר,BDB9491,BDB2391,H2167,a primitive root (perhaps identical wit
 BDB9494,זַן,BDB9491,BDB9484,H2177,from 2109;,yes
 BDB9499,זְרֻבָּבֶ֫ל,BDB9498,BDB2443,H2217,(Aramaic) corresponding to 2216,no
 BDB9500,זְרַע,BDB9498,BDB2463,H2233,from 2232;,no
-BDB9501,,BDB9498,BDB2506,H2255,(Aramaic) corresponding to 2254;,no
-BDB9504,חֲבַר,BDB9498,BDB2513,H2269,(Aramaic) from a root corresponding to 2266;,no
-BDB9506,חַגַּי,BDB9498,BDB2539,H2292,from 2282; festive;,no
-BDB9507,חֶדְוָה,BDB9498,BDB2563,H2304,from 2302;,no
-BDB9508,חֲדִי,BDB9498,BDB2675,H2306,(Aramaic) corresponding to 2373;,no
-BDB9509,חֲדַ֑ת,BDB9498,BDB2577,H2319,from 2318;,no
+BDB9504,חֲבַר,BDB9501,BDB2513,H2269,(Aramaic) from a root corresponding to 2266;,no
+BDB9506,חַגַּי,BDB9501,BDB2539,H2292,from 2282; festive;,no
+BDB9507,חֶדְוָה,BDB9501,BDB2563,H2304,from 2302;,no
+BDB9508,חֲדִי,BDB9501,BDB2675,H2306,(Aramaic) corresponding to 2373;,no
+BDB9509,חֲדַ֑ת,BDB9501,BDB2577,H2319,from 2318;,no
 BDB9511,אֲחִידָה,BDB9510,BDB2589,H280,"(Aramaic) corresponding to 2420,",no
 BDB9513,אַחֲוָיָה,BDB9512,BDB2599,H263,(Aramaic) corresponding to 262;,no
 BDB9515,חִוָּר,BDB9514,BDB2638,H2358,(Aramaic) from a root corresponding to 2357;,no
@@ -1504,17 +1503,15 @@ BDB9542,חַרְטֹם,BDB9541,BDB3115,H2748,from the same as 2747;,no
 BDB9544,חֲרַץ,BDB9543,BDB2806,H2504,from 2502 (in the sense of strength); only in the dual;,no
 BDB9547,חַשְׁחָה,BDB9546,BDB2652,H2818,(Aramaic) a collateral root to one corresponding to 2363 in the sense of readiness;,no
 BDB9550,חֲשׁוֺךְ,BDB9549,BDB3218,H2816,(Aramaic) from a root corresponding to 2821;,no
-BDB9553,,BDB9552,BDB9359,H888,(Aramaic) corresponding to 887,no
-BDB9554,טָב,BDB9552,BDB3304,H2869,the same as 2896;,no
-BDB9555,טַבָּח,BDB9552,BDB3279,H2876,from 2873;,no
-BDB9556,טוּר,BDB9552,BDB7019,H2906,(Aramaic) corresponding to 6697;,no
-BDB9557,טְוָת,BDB9552,BDB3312,H2908,(Aramaic) from a root corresponding to 2901;,no
-BDB9558,טִין,BDB9552,BDB3317,H2917,"(Aramaic) perhaps, by interchange, for a word corresponding to 2916;",no
-BDB9559,טַל,BDB9552,BDB9560,H2919,from 2926;,yes
-BDB9566,,BDB9564,BDB3394,H2987,(Aramaic) corresponding to 2986;,no
-BDB9567,יבֶּ֫שֶׁת,BDB9564,BDB3410,H3007,(Aramaic) corresponding to 3006;,no
-BDB9568,יְגַּר,BDB9564,BDB9912,H3026,(Aramaic) from a word derived from an unused root (meaning to gather) and a derivation of a root corresponding to 7717; heap of the testimony;,no
-BDB9569,יַד,BDB9564,BDB3535,H3028,(Aramaic) corresponding to 3027,no
+BDB9554,טָב,BDB9553,BDB3304,H2869,the same as 2896;,no
+BDB9555,טַבָּח,BDB9553,BDB3279,H2876,from 2873;,no
+BDB9556,טוּר,BDB9553,BDB7019,H2906,(Aramaic) corresponding to 6697;,no
+BDB9557,טְוָת,BDB9553,BDB3312,H2908,(Aramaic) from a root corresponding to 2901;,no
+BDB9558,טִין,BDB9553,BDB3317,H2917,"(Aramaic) perhaps, by interchange, for a word corresponding to 2916;",no
+BDB9559,טַל,BDB9553,BDB9560,H2919,from 2926;,yes
+BDB9567,יבֶּ֫שֶׁת,BDB9566,BDB3410,H3007,(Aramaic) corresponding to 3006;,no
+BDB9568,יְגַּר,BDB9566,BDB9912,H3026,(Aramaic) from a word derived from an unused root (meaning to gather) and a derivation of a root corresponding to 7717; heap of the testimony;,no
+BDB9569,יַד,BDB9566,BDB3535,H3028,(Aramaic) corresponding to 3027,no
 BDB9572,מַנְדַּע,BDB9571,BDB3448,H4486,(Aramaic) corresponding to 4093;,no
 BDB9574,יְהוּד,BDB9573,BDB3472,H3061,(Aramaic) contracted from a form corresponding to 3063;,no
 BDB9576,יוֺם,BDB9573,BDB3487,H3118,(Aramaic) corresponding to 3117;,no
@@ -1529,7 +1526,7 @@ BDB9596,יִשְׂרָאֵל,BDB9589,BDB8316,H3479,(Aramaic) corresponding to 34
 BDB9597,יֵשׁוּעַ,BDB9589,BDB3804,H3442,for 3091; he will save;,no
 BDB9600,יָת,BDB9598,BDB182,H853,apparent contracted from 226 in the demonstrative sense of entity;,no
 BDB9602,יַתִּיר,BDB9601,BDB3850,H3493,(Aramaic) corresponding to 3492;,no
-BDB9603,,BDB9601,BDB9417,H1768,(Aramaic) apparently for 1668;,no
+BDB9603,כְּ,BDB9601,BDB9417,H1768,(Aramaic) apparently for 1668;,no
 BDB9604,כְּדַב,BDB9601,BDB3975,H3538,(Aramaic) from a root corresponding to 3576;,no
 BDB9605,כָּה,BDB9601,BDB9470,H3541,from the prefix k and 1931;,no
 BDB9607,כָּהֵן,BDB9606,BDB3932,H3548,active participle of 3547;,no
@@ -1554,7 +1551,7 @@ BDB9642,לְוָת,BDB9637,BDB4352,H3890,(Aramaic) from a root corresponding to 
 BDB9643,לְחֵם,BDB9637,BDB4395,H3900,(Aramaic) corresponding to 3899,no
 BDB9645,לֵילָא,BDB9637,BDB4364,H3915,or (Isaiah 21:11) לֵיל; also לַיְלָה; from the same as 3883;,no
 BDB9646,לִשָּׁן,BDB9637,BDB4474,H3956,or לָשֹׁן; also (in plural) feminine לְשֹׁנָה; from 3960;,no
-BDB9647,,BDB9637,BDB4486,H3969,"(Aramaic) corresponding to 3967; properly, a primitive numeral",no
+BDB9647,מְאָה,BDB9637,BDB4486,H3969,"(Aramaic) corresponding to 3967; properly, a primitive numeral",no
 BDB9648,מָאן,BDB9637,BDB583,H3984,(Aramaic) probably from a root corresponding to 579 in the sense of an inclosure by sides;,no
 BDB9650,מָדַי,BDB9649,BDB4516,H4076,(Aramaic) corresponding to 4074,no
 BDB9651,מדיא,BDB9649,BDB4516,H4077,(Aramaic) corresponding to 4075,no
@@ -1575,10 +1572,9 @@ BDB9677,מָרֵא,BDB9672,BDB5840,H4576,from 5737;,no
 BDB9678,מְרַד,BDB9672,BDB4799,H4776,(Aramaic) from a root corresponding to 4775;,no
 BDB9681,מֹשֶׁה,BDB9680,BDB4858,H4872,"from 4871; drawing out (of the water), i.e. rescued;",no
 BDB9682,מְשַׁח,BDB9680,BDB4861,H4887,(Aramaic) from a root corresponding to 4886;,no
-BDB9683,,BDB9680,BDB4929,H5013,(Aramaic) corresponding to 5012,no
-BDB9684,נְבִיא,BDB9680,BDB4927,H5029,(Aramaic) corresponding to 5030;,no
-BDB9685,נְבוּאָה,BDB9680,BDB4929,H5017,(Aramaic) corresponding to 5016;,no
-BDB9686,נְבוּכַדְנֶצַּר,BDB9680,BDB4932,H5020,(Aramaic) corresponding to 5019,no
+BDB9684,נְבִיא,BDB9683,BDB4927,H5029,(Aramaic) corresponding to 5030;,no
+BDB9685,נְבוּאָה,BDB9683,BDB4929,H5017,(Aramaic) corresponding to 5016;,no
+BDB9686,נְבוּכַדְנֶצַּר,BDB9683,BDB4932,H5020,(Aramaic) corresponding to 5019,no
 BDB9690,נֶ֫גֶד,BDB9689,BDB4962,H5049,(Aramaic) corresponding to 5048;,no
 BDB9691,נ֫גַהּ,BDB9689,BDB4965,H5053,(Aramaic) corresponding to 5051;,no
 BDB9695,נִדְנֵ֑ה,BDB9694,BDB5001,H5085,(Aramaic) from the same as 5084;,no
@@ -1597,12 +1593,10 @@ BDB9723,נְשַׁר,BDB9721,BDB5429,H5403,(Aramaic) corresponding to 5404;,no
 BDB9724,נִשְׁתְּרָן,BDB9721,BDB5432,H5407,(Aramaic) corresponding to 5406,no
 BDB9725,נְתִינִין,BDB9721,BDB5441,H5412,(Aramaic) corresponding to 5411,no
 BDB9727,מַתְּנָא,BDB9726,BDB5441,H4978,(Aramaic) corresponding to 4979,no
-BDB9729,,BDB9728,BDB5485,H5446,(Aramaic) corresponding to 5445;,no
 BDB9732,סְגַן,BDB9731,BDB5495,H5460,(Aramaic) corresponding to 5461,no
 BDB9736,סוֺף,BDB9735,BDB5538,H5491,(Aramaic) corresponding to 5490,no
-BDB9745,,BDB9744,BDB5734,H5648,(Aramaic) corresponding to 5647;,no
-BDB9749,מַעֲבַד,BDB9744,BDB5734,H4567,(Aramaic) corresponding to 4566;,no
-BDB9750,עֲבַר,BDB9744,BDB5765,H5675,(Aramaic) corresponding to 5676,no
+BDB9749,מַעֲבַד,BDB9745,BDB5734,H4567,(Aramaic) corresponding to 4566;,no
+BDB9750,עֲבַר,BDB9745,BDB5765,H5675,(Aramaic) corresponding to 5676,no
 BDB9752,עַד,BDB9751,BDB6195,H5705,(Aramaic) corresponding to 5704,no
 BDB9753,עִדָּן,BDB9751,BDB5802,H5732,(Aramaic) from a root corresponding to that of 5708;,no
 BDB9754,עוֺד,BDB9751,BDB5859,H5750,or עֹד; from 5749;,no
@@ -1635,7 +1629,7 @@ BDB9801,עֲשַׂר,BDB9798,BDB6443,H6236,(Aramaic) masculine עֲשְׂרָה 
 BDB9802,עֶשְׂרִין,BDB9798,BDB6443,H6243,(Aramaic) corresponding to 6242,no
 BDB9804,עֲתִיד,BDB9803,BDB6479,H6263,(Aramaic) corresponding to 6264;,no
 BDB9805,עַתִּיק,BDB9803,BDB6489,H6267,from 6275;,no
-BDB9806,,BDB9803,BDB6575,H6347,(Aramaic) corresponding to 6346,no
+BDB9806,פֶּחָה,BDB9803,BDB6575,H6347,(Aramaic) corresponding to 6346,no
 BDB9808,פְּטַשׁ,BDB9803,BDB6589,H6361,(Aramaic) from a root corresponding to that of 6360;,no
 BDB9811,פְּלֻגָּה,BDB9809,BDB6624,H6392,(Aramaic) corresponding to 6391,no
 BDB9814,פֻּם,BDB9812,BDB6502,H6310,from 6284;,no
@@ -1645,7 +1639,6 @@ BDB9821,פָּרַס,BDB9819,BDB6786,H6540,(Aramaic) corresponding to 6539,no
 BDB9822,פַּרְסַי,BDB9819,BDB6786,H6543,(Aramaic) corresponding to 6542,no
 BDB9825,פַּרְשֶׁ֫גֶן,BDB9824,BDB6890,H6573,(Aramaic) corresponding to 6572,no
 BDB9828,פִּתְגָם,BDB9826,BDB6849,H6600,(Aramaic) corresponding to 6599;,no
-BDB9832,,BDB9830,BDB6890,H6634,(Aramaic) corresponding to 6623 in the figurative sense of summoning one's wishes;,no
 BDB9836,אֶצְבַּע,BDB9835,BDB6924,H677,(Aramaic) corresponding to 676,no
 BDB9837,צַד,BDB9835,BDB6933,H6655,(Aramaic) corresponding to 6654;,no
 BDB9838,צְדָא,BDB9835,BDB6939,H6656,(Aramaic) from an unused root corresponding to 6658 in the sense of intentness;,no
@@ -1654,7 +1647,7 @@ BDB9840,צַוַּאר,BDB9835,BDB7019,H6676,(Aramaic) corresponding to 6677,no
 BDB9843,צְלֵם,BDB9842,BDB7087,H6755,"(Aramaic) or צְלֶם; (Aramaic), corresponding to 6754;",no
 BDB9844,צִפַּר,BDB9842,BDB7209,H6833,or צִפֹּר; from 6852;,no
 BDB9845,צְפִיר,BDB9842,BDB7218,H6841,(Aramaic) corresponding to 6842;,no
-BDB9847,קֳבֵל,BDB9842,BDB7282,H6903,"(Aramaic) or קֳבֵל; (Aramaic), (corresponding to 6905;",no
+BDB9847,קֳבֵל,BDB9846,BDB7282,H6903,"(Aramaic) or קֳבֵל; (Aramaic), (corresponding to 6905;",no
 BDB9849,קֳדָם,BDB9848,BDB7304,H6925,"(Aramaic) or קְדָם; (Aramaic) (Daniel 7:13), corresponding to 6924;",no
 BDB9850,קַדְמָה,BDB9848,BDB7304,H6927,from 6923;,no
 BDB9851,קַדְמָי,BDB9848,BDB7304,H6933,(Aramaic) from a root corresponding to 6923;,no
@@ -1665,19 +1658,18 @@ BDB9872,קִרְיָה,BDB9870,BDB7574,H7149,"(Aramaic) or קִרְיָה; (Aram
 BDB9873,קֶ֫רֶן,BDB9870,BDB7598,H7161,from 7160;,no
 BDB9874,קְרַץ,BDB9870,BDB7607,H7170,"(Aramaic) corresponding to 7171 in the sense of a bit (to 'eat the morsels of' any one, i.e.",no
 BDB9875,קְשֹׁט,BDB9870,BDB7644,H7187,"(Aramaic) or קשֹׁט; (Aramaic), corresponding to 7189;",no
-BDB9878,רֵאשׁ,BDB9870,BDB7673,H7217,(Aramaic) corresponding to 7218;,no
+BDB9878,רֵאשׁ,BDB9876,BDB7673,H7217,(Aramaic) corresponding to 7218;,no
 BDB9890,רְגַל,BDB9888,BDB7738,H7271,(Aramaic) corresponding to 7272,no
 BDB9898,רְחוּם,BDB9895,BDB7864,H7348,a form of 7349;,no
 BDB9899,רַחֲמִין,BDB9895,BDB7861,H7359,(Aramaic) corresponding to 7356;,no
 BDB9905,רְעוּ,BDB9904,BDB8012,H7470,(Aramaic) corresponding to 7469;,no
 BDB9906,רַעְיוֺן,BDB9904,BDB8012,H7476,(Aramaic) corresponding to 7475;,no
 BDB9907,רַעֲנַן,BDB9904,BDB8028,H7487,(Aramaic) corresponding to 7488;,no
-BDB9911,,BDB9910,BDB5481,H5443,"(Aramaic) or שַׂבְּכָא; (Aramaic), from a root corresponding to 5440;",no
+BDB9911,שַׂבְּכָא,BDB9910,BDB5481,H5443,"(Aramaic) or שַׂבְּכָא; (Aramaic), from a root corresponding to 5440;",no
 BDB9913,שַׂגִּרא,BDB9912,BDB8160,H7690,(Aramaic) corresponding to 7689;,no
 BDB9914,שָֽׂהֲדוּ,BDB9912,BDB5859,H5707,contracted from 5749;,no
 BDB9921,שְׂעַר,BDB9920,BDB8277,H8177,(Aramaic) corresponding to 8181;,no
-BDB9922,,BDB9920,BDB8367,H7593,(Aramaic) corresponding to 7592,no
-BDB9924,שְׁאָר,BDB9920,BDB8381,H7605,from 7604;,no
+BDB9924,שְׁאָר,BDB9922,BDB8381,H7605,from 7604;,no
 BDB9926,שְׁבִיב,BDB9925,BDB8393,H7631,(Aramaic) corresponding to 7632,no
 BDB9928,שְׁבַט,BDB9927,BDB8409,H7625,(Aramaic) corresponding to 7626;,no
 BDB9929,שְׁבַע,BDB9927,BDB8422,H7655,(Aramaic) corresponding to 7651,no
@@ -1699,7 +1691,6 @@ BDB9983,שְׁפַרְפָּר,BDB9981,BDB8989,H8238,(Aramaic) from 8231;,no
 BDB9987,שֹׁ֫רֶשׁ,BDB9985,BDB9059,H8328,from 8327;,no
 BDB9988,שרשו,BDB9985,BDB9059,H8332,(Aramaic) from a root corresponding to 8327;,no
 BDB9989,שֵׁת,BDB9985,BDB9936,H8353,"(Aramaic) or שִׁת; (Aramaic), corresponding to 8337;",no
-BDB9994,,BDB9990,BDB8442,H8406,(Aramaic) corresponding to 7665;,no
 BDB9997,תּוֺר,BDB9996,BDB8562,H7794,from 7788;,no
 BDB9998,תְּחוֺת,BDB9996,BDB9132,H8460,"(Aramaic) or תּחֹת; (Aramaic), corresponding to 8478;",no
 BDB9999,תְּלַג,BDB9996,BDB8694,H7950,from 7949;,no

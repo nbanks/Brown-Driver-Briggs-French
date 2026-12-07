@@ -19,6 +19,9 @@ entry Strong's would move is written to doc/root-families-moves.csv with its wor
 whether it was applied, so the choices can be checked. Corrections made by hand go in doc/root-families-overrides.csv and win over
 everything.
 
+Within a family the root comes first and the other entries follow in alphabetical order
+(by consonants, sin before shin), as in the strip on the entry pages.
+
 Writes site/roots-fr.js and site/roots-en.js (read by site/entry-nav.js). Run from the
 root of the repository:
 
@@ -164,7 +167,10 @@ def main():
         out = []
         for h in sorted(groups):
             members = []
-            for n in groups[h]:
+            # the root (family head) first, then the others alphabetically by consonants
+            order = [h] + sorted((n for n in groups[h] if n != h),
+                                 key=lambda n: (gi.alphabetic_key(info[n]['head_word']), n))
+            for n in order:
                 e = info[n]
                 if e['id'] not in have:
                     continue

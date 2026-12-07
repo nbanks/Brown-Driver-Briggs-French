@@ -16,6 +16,7 @@ Usage:
 """
 
 import json
+import re
 import glob
 import os
 import sys
@@ -90,24 +91,28 @@ def language_of(bdb_num):
 def alphabetic_key(head_word):
     """Build a sortable key from a Hebrew/Aramaic head_word.
 
-    Strips ASCII punctuation, vowel points, and cantillation marks; maps
-    final letter forms to their normal equivalents. The remaining string
-    is composed of base Hebrew letters whose Unicode codepoints already
-    sort in alphabetical order, so a plain string comparison gives the
-    correct alphabetical sort.
+    Only the Hebrew letters are kept (vowel points, cantillation, geresh, maqaf and
+    ASCII are dropped) and final forms become the ordinary letter. Letter code
+    points already sort in alphabetical order, so a plain string comparison gives the
+    alphabetical sort. Sin (ש with the left dot) sorts after resh and before shin;
+    ש without a dot counts as shin.
     """
     out = []
-    for ch in head_word:
-        if ch.isascii():
-            continue
-        cat = unicodedata.category(ch)
-        if cat in ('Mn', 'Cf'):
-            continue
-        # Hebrew points/cantillation U+0591..U+05C7 (none are letters)
-        if '\u0591' <= ch <= '\u05C7' and ch not in HEBREW_LETTER_SET:
-            continue
+    marks = [unicodedata.category(c) in ('Mn', 'Cf') for c in head_word]
+    for i, ch in enumerate(head_word):
         if ch in FINAL_TO_NORMAL:
             ch = FINAL_TO_NORMAL[ch]
+        if ch not in HEBREW_LETTER_SET:
+            continue
+        if ch == 'ש':
+            j, sin = i + 1, False
+            while j < len(head_word) and marks[j]:
+                if head_word[j] == '\u05C2':
+                    sin = True
+                j += 1
+            if sin:
+                out.append('ר\uffff')      # after every word of resh, before shin
+                continue
         out.append(ch)
     return ''.join(out)
 
@@ -162,6 +167,9 @@ L10N = {
     'fr': {
         'title': 'Lexique hébreu Brown-Driver-Briggs (français)',
         'home': 'Accueil',
+        'col_lang': 'Langue',
+        'note': 'Note',
+        'lang_short': {0: 'Hébreu', 1: 'Araméen'},
         'subtitle_prefix': '',
         'subtitle_entries': 'entrées',
         'all_link': 'Toutes les entrées',
@@ -179,6 +187,9 @@ L10N = {
     'en': {
         'title': 'Brown-Driver-Briggs Hebrew Lexicon (English)',
         'home': 'Home',
+        'col_lang': 'Language',
+        'note': 'Note',
+        'lang_short': {0: 'Hebrew', 1: 'Aramaic'},
         'subtitle_prefix': '',
         'subtitle_entries': 'entries',
         'all_link': 'All entries',
@@ -248,11 +259,9 @@ tr:hover td { background: var(--tint); }
 .gloss { color: var(--ink); }
 .bdb-id { color: var(--faint); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
 .count-info { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
-.lang-header td { background: var(--tint); color: var(--muted); font-weight: 600;
-    font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em;
-    padding: 0.5rem 0.6rem; border-top: 1px solid var(--rule); }
-.lang-header:hover td { background: var(--tint); }
-@media (max-width: 40rem) { .bdb-id, th:nth-child(2) { display: none; } }
+.col-lang { color: var(--muted); font-size: 0.82rem; }
+.hw-note { color: var(--muted); font-style: italic; }
+@media (max-width: 40rem) { .bdb-id, .col-lang { display: none; } }
 """
 
 # Search ignores Hebrew vowel points and cantillation, accents, case, and final
@@ -274,13 +283,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     var rows = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
     var found = document.getElementById('result-count');
-    var total = rows.filter(function(r) { return !r.classList.contains('lang-header'); }).length;
+    var total = rows.length;
     rows.forEach(function(r) { r._text = norm(r.textContent); });
     input.addEventListener('input', function() {
         var terms = norm(this.value).split(/\\s+/).filter(Boolean);
         var shown = 0;
         rows.forEach(function(r) {
-            if (r.classList.contains('lang-header')) { r.style.display = ''; return; }
             var ok = terms.every(function(t) { return r._text.indexOf(t) >= 0; });
             r.style.display = ok ? '' : 'none';
             if (ok) shown++;
@@ -290,6 +298,51 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 """
+
+HAS_LETTER = re.compile('[\u05d0-\u05ea]')
+
+
+def html_summary(path):
+    """(headword, pos, primary) read from an entry's HTML, for the few entries whose
+    JSON has no headword.
+
+    These are the first entry of each Aramaic letter, which starts with the big letter
+    itself, and two entries headed by a geresh. The word is looked for in the two
+    paragraphs after the letter heading (or the first two paragraphs), preferring one
+    that has a part of speech (BDB9264 also holds the introduction to the Aramaic
+    section and a bare cross-reference). A headword with no Hebrew letter (the geresh)
+    is completed with the word after it."""
+    try:
+        with open(path, encoding='utf-8') as f:
+            text = f.read()
+    except OSError:
+        return '', '', ''
+    body = text[text.find('</h1>'):]
+    paras = re.findall(r'<p>(.*?)</p>', body, re.S)
+    for i, p in enumerate(paras):
+        if '<big>' in p:
+            paras = paras[i + 1:]
+            break
+    found = []
+    for p in paras[:2]:
+        words = [re.sub(r'<[^>]+>', '', m.group(2)).strip()
+                 for m in re.finditer(r'<(bdbheb|bdbarc)>(.*?)</\1>', p, re.S)
+                 if '<big>' not in m.group(2)]
+        words = [w for w in words if w]
+        if words:
+            found.append((p, words))
+    if not found:
+        return '', '', ''
+    para, words = next((f for f in found if '<pos>' in f[0]), found[0])
+    head = words[0]
+    if not HAS_LETTER.search(head) and len(words) > 1:
+        head = head + ' ' + words[1]
+
+    def first(tag):
+        m = re.search(rf'<{tag}>(.*?)</{tag}>', para, re.S)
+        return ' '.join(re.sub(r'<[^>]+>', '', m.group(1)).split()) if m else ''
+    return head, first('pos'), first('primary')
+
 
 def load_entries():
     """Load all JSON entries, both English and French."""
@@ -313,6 +366,11 @@ def load_entries():
                 pass
 
         head_word = en.get('head_word') or ''
+        en_extra = fr_extra = ('', '', '')
+        if not HAS_LETTER.search(head_word):
+            en_extra = html_summary(f'Entries/{bdb_id}.html')
+            fr_extra = html_summary(f'Entries_fr/{bdb_id}.html')
+            head_word = en_extra[0] or head_word
         first_letter = extract_first_letter(head_word) if head_word else ''
 
         entries.append({
@@ -322,11 +380,11 @@ def load_entries():
             'first_letter': first_letter,
             'language': language_of(bdb_num),
             'sort_key': alphabetic_key(head_word),
-            'en_pos': en.get('pos') or '',
-            'en_primary': en.get('primary') or '',
+            'en_pos': en.get('pos') or en_extra[1],
+            'en_primary': en.get('primary') or en_extra[2],
             'en_desc': en.get('description') or '',
-            'fr_pos': (fr.get('pos') or '') if fr else '',
-            'fr_primary': (fr.get('primary') or '') if fr else '',
+            'fr_pos': ((fr.get('pos') or '') if fr else '') or fr_extra[1],
+            'fr_primary': ((fr.get('primary') or '') if fr else '') or fr_extra[2],
             'fr_desc': (fr.get('description') or '') if fr else '',
         })
     # Second pass: assign letters to entries with empty head_word
@@ -431,32 +489,25 @@ def sort_for_display(entries):
 
 
 def entry_table(entries, lang, from_site=True):
-    """Build an HTML table of entries.
+    """Build an HTML table of entries, alphabetical, Hebrew before Aramaic.
 
-    Entries are sorted alphabetically with Hebrew listed before Aramaic.
-    When both languages are present, a header row separates the two
-    sections so the boundary is visually obvious.
+    The language of each entry is a column (so a search can use it too).
     """
     s = L10N[lang]
-    sorted_entries = sort_for_display(entries)
     rows = []
-    current_lang = None
-    show_lang_headers = len({e['language'] for e in sorted_entries}) > 1
-    for e in sorted_entries:
-        if show_lang_headers and e['language'] != current_lang:
-            current_lang = e['language']
-            label = html.escape(LANG_LABELS[current_lang][lang])
-            rows.append(
-                f'<tr class="lang-header"><td colspan="4">{label}</td></tr>'
-            )
+    for e in sort_for_display(entries):
         gloss = html.escape(entry_gloss(e, lang))
         pos = html.escape(e[f'{lang}_pos'])
-        hw = html.escape(e['head_word'])
         bdb = e['id']
         link = entry_link(bdb, lang, from_site)
+        if e['head_word'].strip():
+            word = f'<span class="hw">{html.escape(e["head_word"])}</span>'
+        else:
+            word = f'<span class="hw-note">{html.escape(s["note"])}</span>'
         rows.append(
             f'<tr>'
-            f'<td><a href="{link}"><span class="hw">{hw}</span></a></td>'
+            f'<td><a href="{link}">{word}</a></td>'
+            f'<td class="col-lang">{s["lang_short"][e["language"]]}</td>'
             f'<td class="bdb-id">{bdb}</td>'
             f'<td class="pos">{pos}</td>'
             f'<td class="gloss">{gloss}</td>'
@@ -464,7 +515,7 @@ def entry_table(entries, lang, from_site=True):
         )
     return (
         f'<table><thead><tr>'
-        f'<th>{s["col_word"]}</th><th>ID</th>'
+        f'<th>{s["col_word"]}</th><th class="col-lang">{s["col_lang"]}</th><th class="bdb-id">ID</th>'
         f'<th>{s["col_pos"]}</th><th>{s["col_gloss"]}</th>'
         f'</tr></thead><tbody>\n'
         + '\n'.join(rows)
