@@ -6,6 +6,10 @@
       Hebrew headword (the left and right arrow keys do the same),
     - Home, the list of the entry's Hebrew letter, the search page, and the same
       entry in the other language.
+  - A "Same root" strip under the title line, listing the entries of the same root
+    family (data: site/roots-fr.js or roots-en.js, written by
+    scripts/build_root_families.py). Proper names are hidden until the reader asks for
+    them. Shift + left/right arrow jumps to the previous or next root family.
   Also makes a cross-reference to another entry (<entry onclick="bdbid('BDB123')">
   in the body of an entry) open that entry.
 
@@ -22,11 +26,15 @@
   var T = FR ? {
     home: 'Accueil', search: 'Rechercher', otherName: 'English', label: 'Navigation',
     prev: 'Entrée précédente', next: 'Entrée suivante',
-    hint: 'Flèches gauche et droite : entrée précédente et suivante'
+    hint: 'Flèches gauche et droite : entrée précédente et suivante. Maj + flèches : racine précédente ou suivante',
+    root: 'Même racine', names: 'noms propres', more: function (n) { return '+ ' + n + ' autres'; },
+    less: 'moins'
   } : {
     home: 'Home', search: 'Search', otherName: 'Français', label: 'Navigation',
     prev: 'Previous entry', next: 'Next entry',
-    hint: 'Left and right arrow keys: previous and next entry'
+    hint: 'Left and right arrow keys: previous and next entry. Shift + arrows: previous or next root',
+    root: 'Same root', names: 'proper names', more: function (n) { return '+ ' + n + ' more'; },
+    less: 'fewer'
   };
   var FOLDER = { fr: 'Entries_fr', en: 'Entries' };
 
@@ -34,8 +42,95 @@
   var num = m ? parseInt(m[1], 10) : 0;
 
   window.BDBNav = {
-    set: function (data) { build(data); }
+    set: function (data) { build(data); loadRoots(); }
   };
+
+  // ---- Same-root strip ---------------------------------------------------
+  var families = null, LIMIT = 12;
+  window.BDBRoots = { set: function (f) { families = f; strip(); } };
+
+  function loadRoots() {
+    var r = document.createElement('script');
+    r.src = SITE + 'roots-' + lang + '.js';
+    document.head.appendChild(r);
+  }
+
+  function familyIndex() {
+    for (var i = 0; i < families.length; i++)
+      for (var j = 0; j < families[i].length; j++) if (families[i][j][0] === num) return i;
+    return -1;
+  }
+
+  function pref(key, val) {
+    try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) {}
+    return null;
+  }
+
+  function strip() {
+    var fi = familyIndex();
+    if (fi < 0 || document.querySelector('.bdbroot')) return;
+    var fam = families[fi];
+    var showNames = pref('bdb-show-names') === '1', expanded = false;
+    var box = document.createElement('div');
+    box.className = 'bdbroot';
+    box.setAttribute('role', 'group'); box.setAttribute('aria-label', T.root);
+    var anchor = document.querySelector('language') || document.querySelector('h1');
+    if (!anchor) return;
+    anchor.parentNode.insertBefore(box, anchor.nextSibling);
+
+    function draw() {
+      var here = null;
+      fam.forEach(function (m) { if (m[0] === num) here = m; });
+      var nameCount = fam.filter(function (m) { return m[3] && m[0] !== num; }).length;
+      var vis = fam.filter(function (m) { return !m[3] || showNames || m[0] === num; });
+      var shown = vis;
+      if (!expanded && vis.length > LIMIT) {
+        shown = vis.filter(function (m, i) { return i < LIMIT || m[0] === num; });
+      }
+      box.textContent = '';
+      var label = document.createElement('span');
+      label.className = 'br-label'; label.textContent = T.root;
+      box.appendChild(label);
+      shown.forEach(function (m) {
+        var inner = '<span class="hw" lang="he">' + (m[1] ? esc(m[1]) : 'BDB' + m[0]) + '</span>' +
+          (m[2] ? ' <span class="br-gloss">' + esc(m[2]) + '</span>' : '');
+        var c;
+        if (m[0] === num) {
+          c = document.createElement('span'); c.className = 'br-chip br-here';
+          c.setAttribute('aria-current', 'page'); c.innerHTML = inner;
+        } else {
+          c = a('BDB' + m[0] + '.html', inner, 'br-chip');
+        }
+        box.appendChild(c);
+      });
+      function button(text, fn, pressed) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'br-btn'; b.textContent = text;
+        if (pressed !== undefined) b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+        b.addEventListener('click', fn);
+        box.appendChild(b);
+      }
+      if (vis.length > LIMIT) {
+        button(expanded ? T.less : T.more(vis.length - shown.length), function () { expanded = !expanded; draw(); });
+      }
+      if (nameCount) {
+        button(T.names + ' (' + nameCount + ')', function () {
+          showNames = !showNames; pref('bdb-show-names', showNames ? '1' : '0'); draw();
+        }, showNames);
+      }
+      if (vis.length < 2 && !nameCount) box.style.display = 'none'; else box.style.display = '';
+    }
+    draw();
+  }
+
+  // Shift + arrow: first entry of the previous or next family in the print.
+  function goFamily(dir) {
+    if (!families) return;
+    var fi = familyIndex(), first = fi >= 0 ? families[fi][0][0] : num, target = null, i;
+    if (dir < 0) { for (i = families.length - 1; i >= 0; i--) if (families[i][0][0] < first) { target = families[i][0][0]; break; } }
+    else { for (i = 0; i < families.length; i++) if (families[i][0][0] > first) { target = families[i][0][0]; break; } }
+    if (target) location.href = 'BDB' + target + '.html';
+  }
 
   function a(href, html, cls, rel) {
     var e = document.createElement('a');
@@ -121,10 +216,11 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+    if (e.ctrlKey || e.altKey || e.metaKey || e.defaultPrevented) return;
     var t = e.target, tag = t && t.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
     if (t && t.closest && t.closest('#bdb-pane')) return;
+    if (e.shiftKey) { goFamily(e.key === 'ArrowLeft' ? -1 : 1); return; }
     go(e.key === 'ArrowLeft' ? 'prev' : 'next');
   });
 

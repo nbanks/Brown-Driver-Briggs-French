@@ -37,6 +37,7 @@ are listed in `errata.txt`, and the current task list is in `doc/todo.md`.
 | `BDB.pdf` | Scan of the printed lexicon, for checking. |
 | `bible/` | The Hebrew text of the Bible and the pane that shows a verse when a reference is clicked (see `bible/README.md`). |
 | `site/`, `index.html` | The generated website, published on GitHub Pages. `site/entry-nav.js` and `site/nav-data.js` give each entry its navigation bar (previous and next entry, Home, letter list, search, other language; left and right arrow keys). |
+| `site/roots-fr.js`, `site/roots-en.js` | The root families behind the "Same root" strip on each entry (built by `scripts/build_root_families.py`; how the families are decided and checked is in its header, and every correction is logged in `doc/root-families-moves.csv`). |
 | `theme.css` | The colours of the whole site (entries and index pages), with the dark-mode variants. |
 
 **Working files** (kept for transparency; most people can ignore them)
@@ -85,6 +86,8 @@ and link to this repository. See [LICENSE.md](LICENSE.md).
 - **Open Scriptures Hebrew Bible** ([morphhb](https://github.com/openscriptures/morphhb)): the
   Hebrew text shown when a reference is clicked, CC BY 4.0 (the Westminster Leningrad Codex
   itself is public domain).
+- **Strong's Hebrew Dictionary**, as edited in the [OSHB HebrewLexicon](https://github.com/openscriptures/HebrewLexicon)
+  (public domain text, CC BY 4.0 edition): its "from …" derivations are used to check the root families.
 - **Stephen Ku**, who with Eliran Wong created and maintained the dataset this project started from.
 - **[unfoldingWord/Brown-Driver-Briggs-Enhanced](https://github.com/unfoldingWord/Brown-Driver-Briggs-Enhanced)**
   (Joel Ruark, J. de Joode): the sense and stem markup that this repository is

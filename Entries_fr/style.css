@@ -349,3 +349,60 @@ a:hover { text-decoration: underline; }
 @media print {
   .bdbnav { display: none; }
 }
+
+/* Same-root strip (built by site/entry-nav.js) */
+
+.bdbroot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  margin: 0 0 1.2rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--tint);
+  border-radius: 0.4rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+}
+
+.bdbroot .br-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 0.3rem;
+}
+
+.bdbroot .br-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.bdbroot a.br-chip:hover { border-color: var(--link); text-decoration: none; }
+.bdbroot .br-here { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.bdbroot .hw { font-family: var(--hebrew); font-size: 1.3em; line-height: 1.2; direction: rtl; unicode-bidi: isolate; }
+.bdbroot .br-gloss { color: var(--muted); font-weight: 400; }
+
+.bdbroot .br-btn {
+  font: inherit;
+  padding: 0.1rem 0.6rem;
+  border: 1px dashed var(--faint);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--link);
+  cursor: pointer;
+}
+
+.bdbroot .br-btn[aria-pressed="true"] { border-style: solid; background: var(--card); }
+
+@media print {
+  .bdbroot { display: none; }
+}

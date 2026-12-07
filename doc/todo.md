@@ -187,6 +187,15 @@ BDB8502 chunk 1/6   81KB stem
 - [x] Doubled `<html><head>` and stray `</html>` left in 14 French entries by the translation
       chunks removed; `<meta charset="utf-8">` added to every entry. (The `˝` before the title of
       BDB4046 is in the text layers too, so it was left.)
+- [x] "Same root" strip on every entry (2026-12-07), with a proper-names toggle and Shift + arrow
+      keys to the previous/next family. Families follow the print order of BDB (a verb or bare
+      root, then its derivatives); Strong's "from …" derivations correct nouns printed before their
+      verb (572 entries). Rebuild with `python3 scripts/build_root_families.py PATH/TO/HebrewLexicon`.
+- [ ] Root families: review `doc/root-families-moves.csv` (1,713 entries where Strong's names another
+      family; 572 applied because the verb is printed nearby, 1,141 not applied). Correct a family
+      in `doc/root-families-overrides.csv`. Known weak spots: names without a part of speech and
+      unvowelled look like root headings; a bare root can be a name.
+- [ ] A page showing a whole family at once (left out for now).
 - [ ] Verse pane: possible additions are a French or English translation of the verse (needs a
       public-domain source), and showing the whole chapter.
 - [ ] The three working folders `Entries_txt_fr_bad/`, `json_output_fr_bad/` and
