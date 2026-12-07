@@ -161,7 +161,8 @@ def extract_first_letter(head_word):
 L10N = {
     'fr': {
         'title': 'Lexique hébreu Brown-Driver-Briggs (français)',
-        'subtitle_prefix': 'Index de',
+        'home': 'Accueil',
+        'subtitle_prefix': '',
         'subtitle_entries': 'entrées',
         'all_link': 'Toutes les entrées',
         'by_letter': 'Par lettre hébraïque',
@@ -177,7 +178,8 @@ L10N = {
     },
     'en': {
         'title': 'Brown-Driver-Briggs Hebrew Lexicon (English)',
-        'subtitle_prefix': 'Index of',
+        'home': 'Home',
+        'subtitle_prefix': '',
         'subtitle_entries': 'entries',
         'all_link': 'All entries',
         'by_letter': 'By Hebrew Letter',
@@ -194,11 +196,7 @@ L10N = {
 }
 
 CSS = """\
-:root { --paper:#fbfaf6; --ink:#1d2126; --muted:#6a6f76; --faint:#9a9ea4; --rule:#e3dfd5;
-        --tint:#f1eee6; --accent:#8c3a14; --link:#285a8c; --card:#fff; }
-@media (prefers-color-scheme: dark) {
-  :root { --paper:#17191c; --ink:#e6e3dc; --muted:#a3a8ae; --faint:#70757b; --rule:#33363b;
-          --tint:#212428; --accent:#e0a06c; --link:#8db6e0; --card:#1e2124; } }
+/* Colours come from theme.css, shared with the entry pages. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--paper); }
 body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -234,7 +232,7 @@ a:hover { text-decoration: underline; }
               background: var(--card); border: 1px solid var(--rule); border-radius: 0.5rem;
               margin-bottom: 0.4rem; }
 .search-box:focus { outline: none; border-color: var(--accent);
-                    box-shadow: 0 0 0 3px rgba(140,58,20,0.15); }
+                    box-shadow: 0 0 0 3px var(--mark); }
 .search-hint { color: var(--faint); font-size: 0.8rem; margin-bottom: 1rem; }
 
 /* Entry table */
@@ -362,7 +360,7 @@ def entry_gloss(entry, lang):
     return ''
 
 
-def html_page(title, body, extra_head='', include_search=False):
+def html_page(title, body, extra_head='', include_search=False, theme='../theme.css'):
     """Wrap body in a full HTML page."""
     search = SEARCH_JS if include_search else ''
     return f"""<!DOCTYPE html>
@@ -371,6 +369,7 @@ def html_page(title, body, extra_head='', include_search=False):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
+<link rel="stylesheet" href="{theme}">
 <style>{CSS}</style>
 {extra_head}
 {search}
@@ -399,7 +398,7 @@ def nav_bar(lang, slug='all', from_site=True):
         all_href = f'site/{all_href}'
     parts = [
         '<div class="nav">',
-        f'<a href="{index_href}">Index</a>',
+        f'<a href="{index_href}">{s["home"]}</a>',
         f' | <a href="{all_href}">{s["all_link"]}</a>',
         f' | <a href="{other_href}">{s["other_lang"]}</a>',
         '</div>',
@@ -539,7 +538,7 @@ def generate_index_page(entries, lang, letter_counts, from_site=True):
 {''.join(cards)}
 </div>
 """
-    return html_page(s['title'], body)
+    return html_page(s['title'], body, theme='../theme.css' if from_site else 'theme.css')
 
 
 def main():

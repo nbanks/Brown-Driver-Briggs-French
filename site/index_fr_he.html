@@ -4,11 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>He (ה) — BDB Français</title>
-<style>:root { --paper:#fbfaf6; --ink:#1d2126; --muted:#6a6f76; --faint:#9a9ea4; --rule:#e3dfd5;
-        --tint:#f1eee6; --accent:#8c3a14; --link:#285a8c; --card:#fff; }
-@media (prefers-color-scheme: dark) {
-  :root { --paper:#17191c; --ink:#e6e3dc; --muted:#a3a8ae; --faint:#70757b; --rule:#33363b;
-          --tint:#212428; --accent:#e0a06c; --link:#8db6e0; --card:#1e2124; } }
+<link rel="stylesheet" href="../theme.css">
+<style>/* Colours come from theme.css, shared with the entry pages. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--paper); }
 body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -44,7 +41,7 @@ a:hover { text-decoration: underline; }
               background: var(--card); border: 1px solid var(--rule); border-radius: 0.5rem;
               margin-bottom: 0.4rem; }
 .search-box:focus { outline: none; border-color: var(--accent);
-                    box-shadow: 0 0 0 3px rgba(140,58,20,0.15); }
+                    box-shadow: 0 0 0 3px var(--mark); }
 .search-hint { color: var(--faint); font-size: 0.8rem; margin-bottom: 1rem; }
 
 /* Entry table */
@@ -101,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </head>
 <body>
 <div class="container">
-<div class="nav"><a href="index_fr.html">Index</a> | <a href="index_fr_all.html">Toutes les entrées</a> | <a href="index_en_he.html">English</a></div><h1><span class="hw" style="font-size:1.4em">ה</span> He — Français</h1><p class="count-info">203 entrées</p><input type="text" id="search" class="search-box" placeholder="Rechercher..."><p class="search-hint">La recherche ignore les voyelles hébraïques, les accents et la casse. <span id="result-count"></span></p><table><thead><tr><th>Mot</th><th>ID</th><th>Cat.</th><th>Glose</th></tr></thead><tbody>
+<div class="nav"><a href="index_fr.html">Accueil</a> | <a href="index_fr_all.html">Toutes les entrées</a> | <a href="index_en_he.html">English</a></div><h1><span class="hw" style="font-size:1.4em">ה</span> He — Français</h1><p class="count-info">203 entrées</p><input type="text" id="search" class="search-box" placeholder="Rechercher..."><p class="search-hint">La recherche ignore les voyelles hébraïques, les accents et la casse. <span id="result-count"></span></p><table><thead><tr><th>Mot</th><th>ID</th><th>Cat.</th><th>Glose</th></tr></thead><tbody>
 <tr class="lang-header"><td colspan="4">Hébreu biblique</td></tr>
 <tr><td><a href="../Entries_fr/BDB2034.html"><span class="hw">ה</span></a></td><td class="bdb-id">BDB2034</td><td class="pos"></td><td class="gloss"></td></tr>
 <tr><td><a href="../Entries_fr/BDB2035.html"><span class="hw">הַּ</span></a></td><td class="bdb-id">BDB2035</td><td class="pos">article défini</td><td class="gloss">le, la, les</td></tr>

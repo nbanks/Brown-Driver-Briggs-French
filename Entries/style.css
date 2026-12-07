@@ -18,40 +18,16 @@
     div.remarks       a note at the end of an entry
     <checkingNeeded>  data-quality marker: shown as a small flag
 
-  No external fonts or files are loaded. Colours follow prefers-color-scheme.
+  No external fonts are loaded. Colours come from ../theme.css and follow
+  prefers-color-scheme.
 */
 
+@import url("../theme.css");   /* colours, shared with the index pages */
+
 :root {
-  --paper: #fbfaf6;
-  --ink: #1d2126;
-  --muted: #6a6f76;
-  --faint: #9a9ea4;
-  --rule: #e3dfd5;
-  --tint: #f1eee6;
-  --accent: #8c3a14;       /* headword, section numbers */
-  --link: #285a8c;         /* Bible references */
-  --stem: #2e4a66;
-  --stem-bg: #e6edf4;
-  --flag: #b4691b;
   --serif: "Charter", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --hebrew: "SBL Hebrew", "Ezra SIL", "Cardo", "Arial Hebrew Scholar", "Arial Hebrew", "Times New Roman", serif;
   --greek: "Cardo", "Palatino Linotype", Palatino, "Times New Roman", serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #17191c;
-    --ink: #e6e3dc;
-    --muted: #a3a8ae;
-    --faint: #70757b;
-    --rule: #33363b;
-    --tint: #212428;
-    --accent: #e0a06c;
-    --link: #8db6e0;
-    --stem: #b9d0e8;
-    --stem-bg: #25303b;
-    --flag: #e0a06c;
-  }
 }
 
 html {
@@ -182,8 +158,11 @@ lookup sup, lookup sub { font-size: 0.7em; }
 
 reflink { font-variant: small-caps; letter-spacing: 0.02em; }
 
-/* Cross-references to other entries */
+/* Cross-references to other entries (the title line's entry is not one) */
 entry { cursor: default; }
+entry[onclick^="bdbid"] { color: var(--link); cursor: pointer; }
+entry[onclick^="bdbid"]:hover { text-decoration: underline; }
+h1 entry[onclick^="bdbid"] { color: var(--muted); cursor: default; text-decoration: none; }
 
 /* Editorial pointer, e.g. "see III. 1. d." */
 jdr { color: var(--muted); font-style: italic; }
@@ -324,4 +303,49 @@ a:hover { text-decoration: underline; }
 @media print {
   body { max-width: none; padding: 0; background: #fff; color: #000; }
   checkingneeded::before, wrongreferenceremoved::before { content: none; }
+}
+
+/* ---- Navigation -------------------------------------------------------- */
+/* Written into every entry by scripts/add_entry_nav.py */
+
+.bdbnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin: 0 0 1.4rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.85rem;
+}
+
+.bdbnav-foot {
+  margin: 2.5rem 0 0;
+  padding: 0.7rem 0 0;
+  border-bottom: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.bdbnav .bn-mid { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
+
+.bdbnav .hw {
+  font-family: var(--hebrew);
+  font-size: 1.25em;
+  line-height: 1;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.bdbnav .bn-step { white-space: nowrap; }
+.bdbnav .bn-off { color: var(--faint); }
+.bdbnav .bn-hint { flex-basis: 100%; color: var(--faint); font-size: 0.78em; }
+
+@media (max-width: 40rem) {
+  .bdbnav .bn-hint { display: none; }
+}
+
+@media print {
+  .bdbnav { display: none; }
 }

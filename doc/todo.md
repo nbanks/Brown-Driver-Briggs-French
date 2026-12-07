@@ -180,6 +180,13 @@ BDB8502 chunk 1/6   81KB stem
 - [ ] BDB3494: the printed text has a final "l. 8" after ימה that the data lost.
 - [x] Click a Bible reference to see the Hebrew text: done (`bible/`). No verse-number
       conversion was needed: BDB cites the Hebrew numbering (checked on 138,000 references).
+- [x] Entry navigation (2026-12-07): Home, letter list, search, other language, previous/next
+      entry with the arrow keys, clickable cross-references. Built in the browser from
+      `site/nav-data.js`; run `python3 scripts/build_nav_data.py` after adding or removing entries.
+- [x] One shared palette (`theme.css`), blue; orange only for data-quality flags.
+- [x] Doubled `<html><head>` and stray `</html>` left in 14 French entries by the translation
+      chunks removed; `<meta charset="utf-8">` added to every entry. (The `˝` before the title of
+      BDB4046 is in the text layers too, so it was left.)
 - [ ] Verse pane: possible additions are a French or English translation of the verse (needs a
       public-domain source), and showing the whole chapter.
 - [ ] The three working folders `Entries_txt_fr_bad/`, `json_output_fr_bad/` and

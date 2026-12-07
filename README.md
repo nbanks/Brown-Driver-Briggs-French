@@ -36,7 +36,8 @@ are listed in `errata.txt`, and the current task list is in `doc/todo.md`.
 | `bdbToStrongsMapping.csv` | Mapping from BDB entry numbers to Strong's numbers. |
 | `BDB.pdf` | Scan of the printed lexicon, for checking. |
 | `bible/` | The Hebrew text of the Bible and the pane that shows a verse when a reference is clicked (see `bible/README.md`). |
-| `site/`, `index.html` | The generated website, published on GitHub Pages. |
+| `site/`, `index.html` | The generated website, published on GitHub Pages. `site/entry-nav.js` and `site/nav-data.js` give each entry its navigation bar (previous and next entry, Home, letter list, search, other language; left and right arrow keys). |
+| `theme.css` | The colours of the whole site (entries and index pages), with the dark-mode variants. |
 
 **Working files** (kept for transparency; most people can ignore them)
 
@@ -50,7 +51,7 @@ and the `llm_verify_*` files (results of the automatic checks).
 
 `scripts/` holds the tools that split entries, validate the HTML and JSON,
 check that the Hebrew text was preserved, run the automatic verification, and
-generate the website. `test/` holds their tests. To run them:
+generate the website (`generate_index.py` for the index pages, `build_nav_data.py` for the entry navigation, `build_bible_data.py` for the Hebrew verses). `test/` holds their tests. To run them:
 
 ```bash
 pip install -r requirements.txt

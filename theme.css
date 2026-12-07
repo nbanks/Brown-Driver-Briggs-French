@@ -1,0 +1,44 @@
+/*
+  Colours shared by the whole site: the entries (Entries/style.css,
+  Entries_fr/style.css) and the index pages (written by scripts/generate_index.py).
+  Change a colour here and every page follows. Dark colours apply when the reader's
+  system is set to dark mode.
+
+  --accent  headwords, section numbers, headings: deep blue
+  --link    links and Bible references: a lighter blue
+  --stem    verb-stem labels
+  --flag    data-quality warnings only (the one warm colour)
+*/
+:root {
+  --paper: #f8fafc;
+  --card: #ffffff;
+  --ink: #1b2430;
+  --muted: #5d6a79;
+  --faint: #8f9bab;
+  --rule: #dce3ec;
+  --tint: #edf1f6;
+  --accent: #1f4e79;
+  --link: #2a6db0;
+  --stem: #2e4a66;
+  --stem-bg: #e1eaf5;
+  --mark: rgba(42, 109, 176, 0.20);   /* the word marked in a verse */
+  --flag: #b4691b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14181d;
+    --card: #1a2027;
+    --ink: #e3e8ee;
+    --muted: #9aa6b4;
+    --faint: #6b7683;
+    --rule: #2a323c;
+    --tint: #1c2229;
+    --accent: #9cc3ee;
+    --link: #7fb0e6;
+    --stem: #bcd3ea;
+    --stem-bg: #212d3a;
+    --mark: rgba(127, 176, 230, 0.28);
+    --flag: #e0a06c;
+  }
+}
