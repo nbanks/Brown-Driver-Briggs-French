@@ -43,7 +43,7 @@ compare Gen 29:2
 
 ; Gen 29:3;
 Gen 29:8;
-Gen 30:4
+Gen 30:40
 (all
 
 J

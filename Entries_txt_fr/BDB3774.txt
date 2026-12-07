@@ -7,11 +7,10 @@ verbe
 [placeholder2336: Placeholders/2336.gif] ;
 MI^10 ; 31^
 
-ישב, Jg
-1,8 ; Jg 1,19
+ישב, l. 8 ; l. 19
 
 וישב,
-Jg 1,13
+l. 13
 ואשב, habiter ; phénicien ישב
 habiter ; Zinjirli ישב
 être assis
@@ -506,14 +505,12 @@ J
 E
 ) ; aussi en poésie f., (comme collectif ; voir Dr sur 1 S 17,21
 ) יוֺשֶׁבֶת שָׁפִיר etc.,
-MI
-
-1 S 1,11
+Mi 1,11
 
 (deux fois dans le verset) ;
-1 S 1,12 ;
-1 S 1,13 ;
-1 S 1,15
+Mi 1,12 ;
+Mi 1,13 ;
+Mi 1,15
 יוֺשֶׁבֶת צִיּוֺן
 Es 12,6
 ;
