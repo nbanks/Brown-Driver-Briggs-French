@@ -508,15 +508,15 @@ def entry_table(entries, lang, from_site=True):
             f'<tr>'
             f'<td><a href="{link}">{word}</a></td>'
             f'<td class="col-lang">{s["lang_short"][e["language"]]}</td>'
-            f'<td class="bdb-id">{bdb}</td>'
             f'<td class="pos">{pos}</td>'
             f'<td class="gloss">{gloss}</td>'
+            f'<td class="bdb-id">{bdb}</td>'
             f'</tr>'
         )
     return (
         f'<table><thead><tr>'
-        f'<th>{s["col_word"]}</th><th class="col-lang">{s["col_lang"]}</th><th class="bdb-id">ID</th>'
-        f'<th>{s["col_pos"]}</th><th>{s["col_gloss"]}</th>'
+        f'<th>{s["col_word"]}</th><th class="col-lang">{s["col_lang"]}</th>'
+        f'<th>{s["col_pos"]}</th><th>{s["col_gloss"]}</th><th class="bdb-id">ID</th>'
         f'</tr></thead><tbody>\n'
         + '\n'.join(rows)
         + '\n</tbody></table>'
