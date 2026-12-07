@@ -35,6 +35,7 @@ are listed in `errata.txt`, and the current task list is in `doc/todo.md`.
 | `Placeholders/`, `placeholders.csv` | Images of the ancient scripts other than Hebrew and Aramaic. They are not yet transcribed into Unicode. |
 | `bdbToStrongsMapping.csv` | Mapping from BDB entry numbers to Strong's numbers. |
 | `BDB.pdf` | Scan of the printed lexicon, for checking. |
+| `bible/` | The Hebrew text of the Bible and the pane that shows a verse when a reference is clicked (see `bible/README.md`). |
 | `site/`, `index.html` | The generated website, published on GitHub Pages. |
 
 **Working files** (kept for transparency; most people can ignore them)
@@ -53,7 +54,8 @@ generate the website. `test/` holds their tests. To run them:
 
 ```bash
 pip install -r requirements.txt
-python3 test/run_tests.py        # offline tests only
+python3 test/run_tests.py        # the suites that need no language model
+pytest test                      # the unit tests (some need the full data folders)
 ```
 
 `AGENTS.md` (also read as `CLAUDE.md` and `GEMINI.md`) is the detailed
@@ -79,6 +81,9 @@ and link to this repository. See [LICENSE.md](LICENSE.md).
   the digital text this project started from, released as public domain. His
   source was Tim Morton (Bible Analyzer), with supplementary data from John
   Isett (BibleHub).
+- **Open Scriptures Hebrew Bible** ([morphhb](https://github.com/openscriptures/morphhb)): the
+  Hebrew text shown when a reference is clicked, CC BY 4.0 (the Westminster Leningrad Codex
+  itself is public domain).
 - **Stephen Ku**, who with Eliran Wong created and maintained the dataset this project started from.
 - **[unfoldingWord/Brown-Driver-Briggs-Enhanced](https://github.com/unfoldingWord/Brown-Driver-Briggs-Enhanced)**
   (Joel Ruark, J. de Joode): the sense and stem markup that this repository is

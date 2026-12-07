@@ -178,8 +178,9 @@ BDB8502 chunk 1/6   81KB stem
       can leave neighbouring references valid-looking, so each needs the printed
       page. Do these with the owner's review, not in bulk.
 - [ ] BDB3494: the printed text has a final "l. 8" after ימה that the data lost.
-- [ ] Click a Bible reference to see the Hebrew text (Open Scriptures Hebrew Bible,
-      CC BY 4.0). Needs a verse-numbering map for the books where BDB follows the
-      English Bible (Psalm titles, Joel, Malachi, Numbers, 1 Kings, Jonah...).
+- [x] Click a Bible reference to see the Hebrew text: done (`bible/`). No verse-number
+      conversion was needed: BDB cites the Hebrew numbering (checked on 138,000 references).
+- [ ] Verse pane: possible additions are a French or English translation of the verse (needs a
+      public-domain source), and showing the whole chapter.
 - [ ] The three working folders `Entries_txt_fr_bad/`, `json_output_fr_bad/` and
       `json_output.fr/` look like leftovers: confirm with Nathan before removing.

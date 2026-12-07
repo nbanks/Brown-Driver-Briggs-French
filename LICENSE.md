@@ -8,6 +8,9 @@ commercial purposes**. Two licences apply, depending on what the file is.
 | The lexicon data: the original entries, the JSON and HTML files (English and French), the placeholder images, the generated website pages, the Strong's mapping and the documentation | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt) |
 | The software: everything in `scripts/` and `test/`, and the code of the web pages (`index.html`) | [MIT](https://opensource.org/license/mit) | [LICENSE-MIT.txt](LICENSE-MIT.txt) |
 
+The Hebrew Bible text in `bible/` comes from the Open Scriptures Hebrew Bible and is also
+CC BY 4.0; see `bible/README.md` for its credit.
+
 ## What "attribution" means here
 
 If you reuse the data, say where it comes from and link to this repository.
