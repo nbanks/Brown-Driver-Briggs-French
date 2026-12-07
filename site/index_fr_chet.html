@@ -97,6 +97,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         if (found) found.textContent = terms.length ? shown + ' / ' + total : '';
     });
+    input.addEventListener('keydown', function(e) {      // Escape empties the box
+        if (e.key !== 'Escape' || !this.value) return;
+        e.preventDefault();
+        this.value = '';
+        this.dispatchEvent(new Event('input'));
+    });
 });
 </script>
 
@@ -542,7 +548,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <tr><td><a href="../Entries_fr/BDB2978.html"><span class="hw">חָסַם</span></a></td><td class="col-lang">Hébreu</td><td class="pos">verbe</td><td class="gloss">boucher, museler</td><td class="bdb-id">BDB2978</td></tr>
 <tr><td><a href="../Entries_fr/BDB2980.html"><span class="hw">חסן</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB2980</td></tr>
 <tr><td><a href="../Entries_fr/BDB2981.html"><span class="hw">חֹ֫סֶן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom masculin</td><td class="gloss">richesse, trésor</td><td class="bdb-id">BDB2981</td></tr>
-<tr><td><a href="../Entries_fr/BDB2982.html"><span class="hw">חָסַן</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB2982</td></tr>
+<tr><td><a href="../Entries_fr/BDB2982.html"><span class="hw">חָסַן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">verbe</td><td class="gloss"></td><td class="bdb-id">BDB2982</td></tr>
 <tr><td><a href="../Entries_fr/BDB2983.html"><span class="hw">חָסֹן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">adjectif</td><td class="gloss">fort</td><td class="bdb-id">BDB2983</td></tr>
 <tr><td><a href="../Entries_fr/BDB2985.html"><span class="hw">חַסְפַּס</span></a></td><td class="col-lang">Hébreu</td><td class="pos">verbe</td><td class="gloss">(écaillé) en forme d&#x27;écailles</td><td class="bdb-id">BDB2985</td></tr>
 <tr><td><a href="../Entries_fr/BDB2986.html"><span class="hw">חָסֵר</span></a></td><td class="col-lang">Hébreu</td><td class="pos">verbe</td><td class="gloss">manquer, avoir besoin, être en manque, diminuer</td><td class="bdb-id">BDB2986</td></tr>

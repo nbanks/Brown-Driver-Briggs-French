@@ -97,6 +97,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         if (found) found.textContent = terms.length ? shown + ' / ' + total : '';
     });
+    input.addEventListener('keydown', function(e) {      // Escape empties the box
+        if (e.key !== 'Escape' || !this.value) return;
+        e.preventDefault();
+        this.value = '';
+        this.dispatchEvent(new Event('input'));
+    });
 });
 </script>
 
@@ -1000,7 +1006,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <tr><td><a href="../Entries_fr/BDB895.html"><span class="hw">בָּאְשָׁה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss">mauvaises herbes puantes ou nuisibles</td><td class="bdb-id">BDB895</td></tr>
 <tr><td><a href="../Entries_fr/BDB896.html"><span class="hw">בְּאֻשִׁים</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom [masculin] pluriel</td><td class="gloss">puant</td><td class="bdb-id">BDB896</td></tr>
 <tr><td><a href="../Entries_fr/BDB845.html"><span class="hw">בַּאֲשֶׁר</span></a></td><td class="col-lang">Hébreu</td><td class="pos">adverbe</td><td class="gloss"></td><td class="bdb-id">BDB845</td></tr>
-<tr><td><a href="../Entries_fr/BDB897.html"><span class="hw">בָּבָה</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB897</td></tr>
+<tr><td><a href="../Entries_fr/BDB897.html"><span class="hw">בָּבָה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss"></td><td class="bdb-id">BDB897</td></tr>
 <tr><td><a href="../Entries_fr/BDB898.html"><span class="hw">בֵּבַי</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre, masculin</td><td class="gloss">un chef des exilés de retour</td><td class="bdb-id">BDB898</td></tr>
 <tr><td><a href="../Entries_fr/BDB899.html"><span class="hw">בָּבֶ֫ל</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre [d&#x27;un lieu]</td><td class="gloss">Babel, Babylone</td><td class="bdb-id">BDB899</td></tr>
 <tr><td><a href="../Entries_fr/BDB900.html"><span class="hw">בַּג</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss">lire בַּז voir בזז</td><td class="bdb-id">BDB900</td></tr>
@@ -2200,7 +2206,7 @@ Qr
 <tr><td><a href="../Entries_fr/BDB2200.html"><span class="hw">הֶ֫מֶס</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom [masculin]</td><td class="gloss">broussaille</td><td class="bdb-id">BDB2200</td></tr>
 <tr><td><a href="../Entries_fr/BDB2201.html"><span class="hw">המר</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB2201</td></tr>
 <tr><td><a href="../Entries_fr/BDB2203.html"><span class="hw">הֵן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">pronom 3e personne pluriel féminin</td><td class="gloss">en hébreu biblique uniquement avec des préfixes</td><td class="bdb-id">BDB2203</td></tr>
-<tr><td><a href="../Entries_fr/BDB2204.html"><span class="hw">הֵן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">adverbe ou interjection lo ! voici (pou…</td><td class="gloss">voici ! voilà</td><td class="bdb-id">BDB2204</td></tr>
+<tr><td><a href="../Entries_fr/BDB2204.html"><span class="hw">הֵן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">adverbe ou interjection</td><td class="gloss">voici ! voilà</td><td class="bdb-id">BDB2204</td></tr>
 <tr><td><a href="../Entries_fr/BDB2205.html"><span class="hw">הִנֵּה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">particule</td><td class="gloss">voici !</td><td class="bdb-id">BDB2205</td></tr>
 <tr><td><a href="../Entries_fr/BDB2206.html"><span class="hw">הֵ֫נָּה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">adverbe</td><td class="gloss">ici</td><td class="bdb-id">BDB2206</td></tr>
 <tr><td><a href="../Entries_fr/BDB2207.html"><span class="hw">הֵ֫נָּה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">pronom [3e pluriel féminin]</td><td class="gloss">elles</td><td class="bdb-id">BDB2207</td></tr>
@@ -2898,7 +2904,7 @@ Qr
 <tr><td><a href="../Entries_fr/BDB2978.html"><span class="hw">חָסַם</span></a></td><td class="col-lang">Hébreu</td><td class="pos">verbe</td><td class="gloss">boucher, museler</td><td class="bdb-id">BDB2978</td></tr>
 <tr><td><a href="../Entries_fr/BDB2980.html"><span class="hw">חסן</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB2980</td></tr>
 <tr><td><a href="../Entries_fr/BDB2981.html"><span class="hw">חֹ֫סֶן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom masculin</td><td class="gloss">richesse, trésor</td><td class="bdb-id">BDB2981</td></tr>
-<tr><td><a href="../Entries_fr/BDB2982.html"><span class="hw">חָסַן</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB2982</td></tr>
+<tr><td><a href="../Entries_fr/BDB2982.html"><span class="hw">חָסַן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">verbe</td><td class="gloss"></td><td class="bdb-id">BDB2982</td></tr>
 <tr><td><a href="../Entries_fr/BDB2983.html"><span class="hw">חָסֹן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">adjectif</td><td class="gloss">fort</td><td class="bdb-id">BDB2983</td></tr>
 <tr><td><a href="../Entries_fr/BDB2985.html"><span class="hw">חַסְפַּס</span></a></td><td class="col-lang">Hébreu</td><td class="pos">verbe</td><td class="gloss">(écaillé) en forme d&#x27;écailles</td><td class="bdb-id">BDB2985</td></tr>
 <tr><td><a href="../Entries_fr/BDB2986.html"><span class="hw">חָסֵר</span></a></td><td class="col-lang">Hébreu</td><td class="pos">verbe</td><td class="gloss">manquer, avoir besoin, être en manque, diminuer</td><td class="bdb-id">BDB2986</td></tr>
@@ -4424,7 +4430,7 @@ Qr
 <tr><td><a href="../Entries_fr/BDB1508.html"><span class="hw">מִגְדַּלגַּֿד</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre</td><td class="gloss">forteresse en Juda</td><td class="bdb-id">BDB1508</td></tr>
 <tr><td><a href="../Entries_fr/BDB1509.html"><span class="hw">מִגְדַּלעֵֿ֫דֶר</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre</td><td class="gloss">tour de guet de berger près de Bethléem</td><td class="bdb-id">BDB1509</td></tr>
 <tr><td><a href="../Entries_fr/BDB4505.html"><span class="hw">מִגְדָּנָה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss">chose choisie ou excellente</td><td class="bdb-id">BDB4505</td></tr>
-<tr><td><a href="../Entries_fr/BDB1542.html"><span class="hw">מָגוֺג</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB1542</td></tr>
+<tr><td><a href="../Entries_fr/BDB1542.html"><span class="hw">מָגוֺג</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre [d&#x27;un territoire]</td><td class="gloss"></td><td class="bdb-id">BDB1542</td></tr>
 <tr><td><a href="../Entries_fr/BDB1568.html"><span class="hw">מָגוֺר</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom [masculin]</td><td class="gloss">lieu de séjour, demeure</td><td class="bdb-id">BDB1568</td></tr>
 <tr><td><a href="../Entries_fr/BDB1575.html"><span class="hw">מָגוֺר</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom masculin</td><td class="gloss">peur, terreur</td><td class="bdb-id">BDB1575</td></tr>
 <tr><td><a href="../Entries_fr/BDB1569.html"><span class="hw">מְגוּרָה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss">entrepôt, grenier</td><td class="bdb-id">BDB1569</td></tr>
@@ -5743,7 +5749,7 @@ Qr
 <tr><td><a href="../Entries_fr/BDB5309.html"><span class="hw">נפשׁ</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB5309</td></tr>
 <tr><td><a href="../Entries_fr/BDB5310.html"><span class="hw">נֶ֫פֶשׁ</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss">âme, être vivant, vie, soi-même, personne, désir, appétit,
         émotion et...</td><td class="bdb-id">BDB5310</td></tr>
-<tr><td><a href="../Entries_fr/BDB5311.html"><span class="hw">נָפַשׁ</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB5311</td></tr>
+<tr><td><a href="../Entries_fr/BDB5311.html"><span class="hw">נָפַשׁ</span></a></td><td class="col-lang">Hébreu</td><td class="pos">verbe</td><td class="gloss"></td><td class="bdb-id">BDB5311</td></tr>
 <tr><td><a href="../Entries_fr/BDB5085.html"><span class="hw">נֶ֫פֶת</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss">id.</td><td class="bdb-id">BDB5085</td></tr>
 <tr><td><a href="../Entries_fr/BDB5313.html"><span class="hw">נֹ֫פֶת</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom masculin</td><td class="gloss">miel liquide, miel du rayon</td><td class="bdb-id">BDB5313</td></tr>
 <tr><td><a href="../Entries_fr/BDB6875.html"><span class="hw">נֶפְתּוֺחַ</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre [d&#x27;un lieu]</td><td class="gloss">à la frontière de Juda et de Benjamin</td><td class="bdb-id">BDB6875</td></tr>
@@ -8263,7 +8269,7 @@ Qr
 <tr><td><a href="../Entries_fr/BDB8169.html"><span class="hw">שׂדה</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB8169</td></tr>
 <tr><td><a href="../Entries_fr/BDB8171.html"><span class="hw">שָׂדֶה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom masculin</td><td class="gloss">id.</td><td class="bdb-id">BDB8171</td></tr>
 <tr><td><a href="../Entries_fr/BDB8170.html"><span class="hw">שָׂדַי</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom masculin</td><td class="gloss">champ, terre</td><td class="bdb-id">BDB8170</td></tr>
-<tr><td><a href="../Entries_fr/BDB8168.html"><span class="hw">שִׂדִּים</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB8168</td></tr>
+<tr><td><a href="../Entries_fr/BDB8168.html"><span class="hw">שִׂדִּים</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom [masculin] pluriel</td><td class="gloss"></td><td class="bdb-id">BDB8168</td></tr>
 <tr><td><a href="../Entries_fr/BDB5509.html"><span class="hw">שְׂדֵרָה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom</td><td class="gloss">rangée, rang</td><td class="bdb-id">BDB5509</td></tr>
 <tr><td><a href="../Entries_fr/BDB8172.html"><span class="hw">שֶׂה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom masculin</td><td class="gloss">une bête du troupeau, un mouton (ou une chèvre)</td><td class="bdb-id">BDB8172</td></tr>
 <tr><td><a href="../Entries_fr/BDB8173.html"><span class="hw">שָׂהֵד</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom [masculin]</td><td class="gloss">témoin</td><td class="bdb-id">BDB8173</td></tr>

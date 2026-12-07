@@ -97,6 +97,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         if (found) found.textContent = terms.length ? shown + ' / ' + total : '';
     });
+    input.addEventListener('keydown', function(e) {      // Escape empties the box
+        if (e.key !== 'Escape' || !this.value) return;
+        e.preventDefault();
+        this.value = '';
+        this.dispatchEvent(new Event('input'));
+    });
 });
 </script>
 
@@ -242,7 +248,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <tr><td><a href="../Entries_fr/BDB2200.html"><span class="hw">הֶ֫מֶס</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom [masculin]</td><td class="gloss">broussaille</td><td class="bdb-id">BDB2200</td></tr>
 <tr><td><a href="../Entries_fr/BDB2201.html"><span class="hw">המר</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB2201</td></tr>
 <tr><td><a href="../Entries_fr/BDB2203.html"><span class="hw">הֵן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">pronom 3e personne pluriel féminin</td><td class="gloss">en hébreu biblique uniquement avec des préfixes</td><td class="bdb-id">BDB2203</td></tr>
-<tr><td><a href="../Entries_fr/BDB2204.html"><span class="hw">הֵן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">adverbe ou interjection lo ! voici (pou…</td><td class="gloss">voici ! voilà</td><td class="bdb-id">BDB2204</td></tr>
+<tr><td><a href="../Entries_fr/BDB2204.html"><span class="hw">הֵן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">adverbe ou interjection</td><td class="gloss">voici ! voilà</td><td class="bdb-id">BDB2204</td></tr>
 <tr><td><a href="../Entries_fr/BDB2205.html"><span class="hw">הִנֵּה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">particule</td><td class="gloss">voici !</td><td class="bdb-id">BDB2205</td></tr>
 <tr><td><a href="../Entries_fr/BDB2206.html"><span class="hw">הֵ֫נָּה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">adverbe</td><td class="gloss">ici</td><td class="bdb-id">BDB2206</td></tr>
 <tr><td><a href="../Entries_fr/BDB2207.html"><span class="hw">הֵ֫נָּה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">pronom [3e pluriel féminin]</td><td class="gloss">elles</td><td class="bdb-id">BDB2207</td></tr>

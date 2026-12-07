@@ -97,6 +97,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         if (found) found.textContent = terms.length ? shown + ' / ' + total : '';
     });
+    input.addEventListener('keydown', function(e) {      // Escape empties the box
+        if (e.key !== 'Escape' || !this.value) return;
+        e.preventDefault();
+        this.value = '';
+        this.dispatchEvent(new Event('input'));
+    });
 });
 </script>
 
@@ -2398,7 +2404,7 @@ MSS
 <tr><td><a href="../Entries/BDB2201.html"><span class="hw">המר</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB2201</td></tr>
 <tr><td><a href="../Entries/BDB2203.html"><span class="hw">הֵן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">pronoun 3 plural feminine</td><td class="gloss">in Biblical Hebrew only with
     prefixes</td><td class="bdb-id">BDB2203</td></tr>
-<tr><td><a href="../Entries/BDB2204.html"><span class="hw">הֵן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adverb or interjection lo! behold (on e…</td><td class="gloss">lo! behold</td><td class="bdb-id">BDB2204</td></tr>
+<tr><td><a href="../Entries/BDB2204.html"><span class="hw">הֵן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adverb or interjection</td><td class="gloss">lo! behold</td><td class="bdb-id">BDB2204</td></tr>
 <tr><td><a href="../Entries/BDB2205.html"><span class="hw">הִנֵּה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">particle</td><td class="gloss">lo! behold!</td><td class="bdb-id">BDB2205</td></tr>
 <tr><td><a href="../Entries/BDB2206.html"><span class="hw">הֵ֫נָּה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adverb</td><td class="gloss">hither</td><td class="bdb-id">BDB2206</td></tr>
 <tr><td><a href="../Entries/BDB2207.html"><span class="hw">הֵ֫נָּה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">pronoun [3 plural feminine]</td><td class="gloss">they</td><td class="bdb-id">BDB2207</td></tr>

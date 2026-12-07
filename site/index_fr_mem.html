@@ -97,6 +97,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         if (found) found.textContent = terms.length ? shown + ' / ' + total : '';
     });
+    input.addEventListener('keydown', function(e) {      // Escape empties the box
+        if (e.key !== 'Escape' || !this.value) return;
+        e.preventDefault();
+        this.value = '';
+        this.dispatchEvent(new Event('input'));
+    });
 });
 </script>
 
@@ -177,7 +183,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <tr><td><a href="../Entries_fr/BDB1508.html"><span class="hw">מִגְדַּלגַּֿד</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre</td><td class="gloss">forteresse en Juda</td><td class="bdb-id">BDB1508</td></tr>
 <tr><td><a href="../Entries_fr/BDB1509.html"><span class="hw">מִגְדַּלעֵֿ֫דֶר</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre</td><td class="gloss">tour de guet de berger près de Bethléem</td><td class="bdb-id">BDB1509</td></tr>
 <tr><td><a href="../Entries_fr/BDB4505.html"><span class="hw">מִגְדָּנָה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss">chose choisie ou excellente</td><td class="bdb-id">BDB4505</td></tr>
-<tr><td><a href="../Entries_fr/BDB1542.html"><span class="hw">מָגוֺג</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB1542</td></tr>
+<tr><td><a href="../Entries_fr/BDB1542.html"><span class="hw">מָגוֺג</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre [d&#x27;un territoire]</td><td class="gloss"></td><td class="bdb-id">BDB1542</td></tr>
 <tr><td><a href="../Entries_fr/BDB1568.html"><span class="hw">מָגוֺר</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom [masculin]</td><td class="gloss">lieu de séjour, demeure</td><td class="bdb-id">BDB1568</td></tr>
 <tr><td><a href="../Entries_fr/BDB1575.html"><span class="hw">מָגוֺר</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom masculin</td><td class="gloss">peur, terreur</td><td class="bdb-id">BDB1575</td></tr>
 <tr><td><a href="../Entries_fr/BDB1569.html"><span class="hw">מְגוּרָה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss">entrepôt, grenier</td><td class="bdb-id">BDB1569</td></tr>

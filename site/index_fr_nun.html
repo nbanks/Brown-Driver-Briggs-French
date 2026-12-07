@@ -97,6 +97,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         if (found) found.textContent = terms.length ? shown + ' / ' + total : '';
     });
+    input.addEventListener('keydown', function(e) {      // Escape empties the box
+        if (e.key !== 'Escape' || !this.value) return;
+        e.preventDefault();
+        this.value = '';
+        this.dispatchEvent(new Event('input'));
+    });
 });
 </script>
 
@@ -444,7 +450,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <tr><td><a href="../Entries_fr/BDB5309.html"><span class="hw">נפשׁ</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB5309</td></tr>
 <tr><td><a href="../Entries_fr/BDB5310.html"><span class="hw">נֶ֫פֶשׁ</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss">âme, être vivant, vie, soi-même, personne, désir, appétit,
         émotion et...</td><td class="bdb-id">BDB5310</td></tr>
-<tr><td><a href="../Entries_fr/BDB5311.html"><span class="hw">נָפַשׁ</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB5311</td></tr>
+<tr><td><a href="../Entries_fr/BDB5311.html"><span class="hw">נָפַשׁ</span></a></td><td class="col-lang">Hébreu</td><td class="pos">verbe</td><td class="gloss"></td><td class="bdb-id">BDB5311</td></tr>
 <tr><td><a href="../Entries_fr/BDB5085.html"><span class="hw">נֶ֫פֶת</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss">id.</td><td class="bdb-id">BDB5085</td></tr>
 <tr><td><a href="../Entries_fr/BDB5313.html"><span class="hw">נֹ֫פֶת</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom masculin</td><td class="gloss">miel liquide, miel du rayon</td><td class="bdb-id">BDB5313</td></tr>
 <tr><td><a href="../Entries_fr/BDB6875.html"><span class="hw">נֶפְתּוֺחַ</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre [d&#x27;un lieu]</td><td class="gloss">à la frontière de Juda et de Benjamin</td><td class="bdb-id">BDB6875</td></tr>
