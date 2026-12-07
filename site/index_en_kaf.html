@@ -42,18 +42,21 @@ a:hover { text-decoration: underline; }
               margin-bottom: 0.4rem; }
 .search-box:focus { outline: none; border-color: var(--accent);
                     box-shadow: 0 0 0 3px var(--mark); }
-.search-hint { color: var(--faint); font-size: 0.8rem; margin-bottom: 1rem; }
+.search-hint { color: var(--faint); font-size: 0.8rem; }
+.toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper);
+           padding: 0.6rem 0 0.5rem; }
 
 /* Entry table */
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 2px solid var(--rule);
      font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
-     position: sticky; top: 0; background: var(--paper); z-index: 1; }
+     position: sticky; top: calc(var(--toolbar-h, 2px) - 2px); background: var(--paper); z-index: 1; }
 td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
 tr:hover td { background: var(--tint); }
 .hw { font-family: "SBL Hebrew", "Ezra SIL", "Cardo", "Arial Hebrew Scholar",
       "Times New Roman", serif; font-size: 1.3rem; direction: rtl; unicode-bidi: isolate; }
 .pos { color: var(--muted); font-size: 0.82rem; font-style: italic; }
+td.pos { max-width: 14rem; overflow-wrap: anywhere; }
 .gloss { color: var(--ink); }
 .bdb-id { color: var(--faint); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
 .count-info { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
@@ -66,6 +69,11 @@ tr:hover td { background: var(--tint); }
 document.addEventListener('DOMContentLoaded', function() {
     var input = document.getElementById('search');
     if (!input) return;
+    var bar = document.getElementById('toolbar');
+    function place() {      // the column headings stick just below the search bar
+        document.documentElement.style.setProperty('--toolbar-h', bar.offsetHeight + 'px');
+    }
+    if (bar) { place(); window.addEventListener('resize', place); input.addEventListener('input', place); }
     var FINALS = {'\u05da': '\u05db', '\u05dd': '\u05de', '\u05df': '\u05e0',
                   '\u05e3': '\u05e4', '\u05e5': '\u05e6'};
     function norm(s) {
@@ -95,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </head>
 <body>
 <div class="container">
-<div class="nav"><a href="index_en.html">Home</a> | <a href="index_en_all.html">All entries</a> | <a href="index_fr_kaf.html">Français</a></div><h1><span class="hw" style="font-size:1.4em">כ</span> Kaf — English</h1><p class="count-info">377 entries</p><input type="text" id="search" class="search-box" placeholder="Search..."><p class="search-hint">Search ignores Hebrew vowel points, accents and case. <span id="result-count"></span></p><table><thead><tr><th>Word</th><th class="col-lang">Language</th><th>POS</th><th>Gloss</th><th class="bdb-id">ID</th></tr></thead><tbody>
+<div class="nav"><a href="index_en.html">Home</a> | <a href="index_en_all.html">All entries</a> | <a href="index_fr_kaf.html">Français</a></div><h1><span class="hw" style="font-size:1.4em">כ</span> Kaf — English</h1><p class="count-info">377 entries</p><div class="toolbar" id="toolbar"><input type="text" id="search" class="search-box" placeholder="Search..."><p class="search-hint">Search ignores Hebrew vowel points, accents and case. <span id="result-count"></span></p></div><table><thead><tr><th>Word</th><th class="col-lang">Language</th><th>Category</th><th>Gloss</th><th class="bdb-id">ID</th></tr></thead><tbody>
 <tr><td><a href="../Entries/BDB3869.html"><span class="hw">כ</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB3869</td></tr>
 <tr><td><a href="../Entries/BDB3870.html"><span class="hw">כְּ</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss">the like of, like, as</td><td class="bdb-id">BDB3870</td></tr>
 <tr><td><a href="../Entries/BDB3873.html"><span class="hw">כָּאַב</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">be in pain</td><td class="bdb-id">BDB3873</td></tr>
@@ -172,7 +180,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <tr><td><a href="../Entries/BDB3964.html"><span class="hw">כוּר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss"></td><td class="bdb-id">BDB3964</td></tr>
 <tr><td><a href="../Entries/BDB3961.html"><span class="hw">כּוֺרעָֿשָׁן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name [of a location]</td><td class="gloss">see בּוֺר עַשָׁן above</td><td class="bdb-id">BDB3961</td></tr>
 <tr><td><a href="../Entries/BDB3967.html"><span class="hw">כּ֫וֺרֶשׁ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">Cyrus</td><td class="bdb-id">BDB3967</td></tr>
-<tr><td><a href="../Entries/BDB3968.html"><span class="hw">כּוּשׁ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [person, of a people]</td><td class="gloss">1st &#x27;son&#x27; of חָם</td><td class="bdb-id">BDB3968</td></tr>
+<tr><td><a href="../Entries/BDB3968.html"><span class="hw">כּוּשׁ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [person, of a pe…</td><td class="gloss">1st &#x27;son&#x27; of חָם</td><td class="bdb-id">BDB3968</td></tr>
 <tr><td><a href="../Entries/BDB3969.html"><span class="hw">כּוּשׁ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">a Benjamite</td><td class="bdb-id">BDB3969</td></tr>
 <tr><td><a href="../Entries/BDB3970.html"><span class="hw">כּוּשִׁי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective [of a people]</td><td class="gloss">of I. כּוּשׁ</td><td class="bdb-id">BDB3970</td></tr>
 <tr><td><a href="../Entries/BDB3971.html"><span class="hw">כּוּשׁי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">great-grandfather of 
@@ -319,7 +327,7 @@ kaivânu
 <tr><td><a href="../Entries/BDB4089.html"><span class="hw">כָּנַס</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">gather, collect</td><td class="bdb-id">BDB4089</td></tr>
 <tr><td><a href="../Entries/BDB4091.html"><span class="hw">כָּנַע</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">be humble</td><td class="bdb-id">BDB4091</td></tr>
 <tr><td><a href="../Entries/BDB4092.html"><span class="hw">כִּנְעָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">bundle, pack</td><td class="bdb-id">BDB4092</td></tr>
-<tr><td><a href="../Entries/BDB4093.html"><span class="hw">כְּנַ֫עַן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine and [of a territory]</td><td class="gloss">Canaan</td><td class="bdb-id">BDB4093</td></tr>
+<tr><td><a href="../Entries/BDB4093.html"><span class="hw">כְּנַ֫עַן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine and [of a territ…</td><td class="gloss">Canaan</td><td class="bdb-id">BDB4093</td></tr>
 <tr><td><a href="../Entries/BDB4094.html"><span class="hw">כְּנָ֫עַן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">merchant (s)</td><td class="bdb-id">BDB4094</td></tr>
 <tr><td><a href="../Entries/BDB4097.html"><span class="hw">כְּנַעֲנָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">father of prophet Zedekiah</td><td class="bdb-id">BDB4097</td></tr>
 <tr><td><a href="../Entries/BDB4095.html"><span class="hw">כְּנַעֲנִי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective</td><td class="gloss">of individual</td><td class="bdb-id">BDB4095</td></tr>
@@ -513,8 +521,7 @@ throne)</td><td class="bdb-id">BDB9617</td></tr>
 <tr><td><a href="../Entries/BDB9622.html"><span class="hw">כַּרְבְּלָא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun feminine</td><td class="gloss">helmet, cap</td><td class="bdb-id">BDB9622</td></tr>
 <tr><td><a href="../Entries/BDB9623.html"><span class="hw">כָּרוֺז</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun masculine</td><td class="gloss">herald</td><td class="bdb-id">BDB9623</td></tr>
 <tr><td><a href="../Entries/BDB9624.html"><span class="hw">כְּרַז</span></a></td><td class="col-lang">Aramaic</td><td class="pos">verb</td><td class="gloss">make proclamation</td><td class="bdb-id">BDB9624</td></tr>
-<tr><td><a href="../Entries/BDB9618.html"><span class="hw">כָּרְסֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun
-        masculine</td><td class="gloss">throne</td><td class="bdb-id">BDB9618</td></tr>
+<tr><td><a href="../Entries/BDB9618.html"><span class="hw">כָּרְסֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun masculine</td><td class="gloss">throne</td><td class="bdb-id">BDB9618</td></tr>
 <tr><td><a href="../Entries/BDB9625.html"><span class="hw">כרר</span></a></td><td class="col-lang">Aramaic</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB9625</td></tr>
 <tr><td><a href="../Entries/BDB9627.html"><span class="hw">כַּשְׂדָּ֑י</span></a></td><td class="col-lang">Aramaic</td><td class="pos">proper name [of a people]</td><td class="gloss">Chaldean</td><td class="bdb-id">BDB9627</td></tr>
 <tr><td><a href="../Entries/BDB9628.html"><span class="hw">כְּתַב</span></a></td><td class="col-lang">Aramaic</td><td class="pos">verb</td><td class="gloss">write</td><td class="bdb-id">BDB9628</td></tr>

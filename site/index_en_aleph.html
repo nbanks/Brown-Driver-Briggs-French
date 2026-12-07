@@ -42,18 +42,21 @@ a:hover { text-decoration: underline; }
               margin-bottom: 0.4rem; }
 .search-box:focus { outline: none; border-color: var(--accent);
                     box-shadow: 0 0 0 3px var(--mark); }
-.search-hint { color: var(--faint); font-size: 0.8rem; margin-bottom: 1rem; }
+.search-hint { color: var(--faint); font-size: 0.8rem; }
+.toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper);
+           padding: 0.6rem 0 0.5rem; }
 
 /* Entry table */
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 2px solid var(--rule);
      font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
-     position: sticky; top: 0; background: var(--paper); z-index: 1; }
+     position: sticky; top: calc(var(--toolbar-h, 2px) - 2px); background: var(--paper); z-index: 1; }
 td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
 tr:hover td { background: var(--tint); }
 .hw { font-family: "SBL Hebrew", "Ezra SIL", "Cardo", "Arial Hebrew Scholar",
       "Times New Roman", serif; font-size: 1.3rem; direction: rtl; unicode-bidi: isolate; }
 .pos { color: var(--muted); font-size: 0.82rem; font-style: italic; }
+td.pos { max-width: 14rem; overflow-wrap: anywhere; }
 .gloss { color: var(--ink); }
 .bdb-id { color: var(--faint); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
 .count-info { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
@@ -66,6 +69,11 @@ tr:hover td { background: var(--tint); }
 document.addEventListener('DOMContentLoaded', function() {
     var input = document.getElementById('search');
     if (!input) return;
+    var bar = document.getElementById('toolbar');
+    function place() {      // the column headings stick just below the search bar
+        document.documentElement.style.setProperty('--toolbar-h', bar.offsetHeight + 'px');
+    }
+    if (bar) { place(); window.addEventListener('resize', place); input.addEventListener('input', place); }
     var FINALS = {'\u05da': '\u05db', '\u05dd': '\u05de', '\u05df': '\u05e0',
                   '\u05e3': '\u05e4', '\u05e5': '\u05e6'};
     function norm(s) {
@@ -95,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </head>
 <body>
 <div class="container">
-<div class="nav"><a href="index_en.html">Home</a> | <a href="index_en_all.html">All entries</a> | <a href="index_fr_aleph.html">Français</a></div><h1><span class="hw" style="font-size:1.4em">א</span> Aleph — English</h1><p class="count-info">970 entries</p><input type="text" id="search" class="search-box" placeholder="Search..."><p class="search-hint">Search ignores Hebrew vowel points, accents and case. <span id="result-count"></span></p><table><thead><tr><th>Word</th><th class="col-lang">Language</th><th>POS</th><th>Gloss</th><th class="bdb-id">ID</th></tr></thead><tbody>
+<div class="nav"><a href="index_en.html">Home</a> | <a href="index_en_all.html">All entries</a> | <a href="index_fr_aleph.html">Français</a></div><h1><span class="hw" style="font-size:1.4em">א</span> Aleph — English</h1><p class="count-info">970 entries</p><div class="toolbar" id="toolbar"><input type="text" id="search" class="search-box" placeholder="Search..."><p class="search-hint">Search ignores Hebrew vowel points, accents and case. <span id="result-count"></span></p></div><table><thead><tr><th>Word</th><th class="col-lang">Language</th><th>Category</th><th>Gloss</th><th class="bdb-id">ID</th></tr></thead><tbody>
 <tr><td><a href="../Entries/BDB1.html"><span class="hw">א</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss">Aleph, first letter</td><td class="bdb-id">BDB1</td></tr>
 <tr><td><a href="../Entries/BDB3.html"><span class="hw">אֵב</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">freshness, fresh green</td><td class="bdb-id">BDB3</td></tr>
 <tr><td><a href="../Entries/BDB17.html"><span class="hw">אָב</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">father</td><td class="bdb-id">BDB17</td></tr>
@@ -598,8 +606,7 @@ with</td><td class="bdb-id">BDB394</td></tr>
 <tr><td><a href="../Entries/BDB442.html"><span class="hw">אֱלִיחֹ֫רֶף</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">one of Solomon&#x27;s scribes</td><td class="bdb-id">BDB442</td></tr>
 <tr><td><a href="../Entries/BDB484.html"><span class="hw">אֱלִיל</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">felt to
         suggest</td><td class="bdb-id">BDB484</td></tr>
-<tr><td><a href="../Entries/BDB443.html"><span class="hw">אֱלִימֶ֫לֶךְ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper
-        name, masculine</td><td class="gloss">husband of
+<tr><td><a href="../Entries/BDB443.html"><span class="hw">אֱלִימֶ֫לֶךְ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">husband of
     Naomi</td><td class="bdb-id">BDB443</td></tr>
 <tr><td><a href="../Entries/BDB444.html"><span class="hw">אֶלְיָסָף</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">God has added</td><td class="bdb-id">BDB444</td></tr>
 <tr><td><a href="../Entries/BDB445.html"><span class="hw">אֱלִיעֶ֫זֶר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">Abraham&#x27;s steward</td><td class="bdb-id">BDB445</td></tr>
@@ -971,8 +978,7 @@ with</td><td class="bdb-id">BDB394</td></tr>
 <tr><td><a href="../Entries/BDB814.html"><span class="hw">אֲשִׁימָא</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name [masculine]</td><td class="gloss">a god of Hamath</td><td class="bdb-id">BDB814</td></tr>
 <tr><td><a href="../Entries/BDB848.html"><span class="hw">אֲשִׁישָׁה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">raisin-cake</td><td class="bdb-id">BDB848</td></tr>
 <tr><td><a href="../Entries/BDB815.html"><span class="hw">אֶ֫שֶׁךְ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">testicle</td><td class="bdb-id">BDB815</td></tr>
-<tr><td><a href="../Entries/BDB816.html"><span class="hw">אֶשְׁכּוֺל</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun
-        masculine</td><td class="gloss">cluster</td><td class="bdb-id">BDB816</td></tr>
+<tr><td><a href="../Entries/BDB816.html"><span class="hw">אֶשְׁכּוֺל</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">cluster</td><td class="bdb-id">BDB816</td></tr>
 <tr><td><a href="../Entries/BDB817.html"><span class="hw">אֶשְׁכֹּל</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name</td><td class="gloss">an Amorite, brother of Mamre, dwelling in neighbourhood of Hebron</td><td class="bdb-id">BDB817</td></tr>
 <tr><td><a href="../Entries/BDB818.html"><span class="hw">אַשְׁכְּנַז</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">a descendant of Japhet</td><td class="bdb-id">BDB818</td></tr>
 <tr><td><a href="../Entries/BDB8686.html"><span class="hw">אֶשְׁכָּר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">gift</td><td class="bdb-id">BDB8686</td></tr>
@@ -983,8 +989,7 @@ with</td><td class="bdb-id">BDB394</td></tr>
 <tr><td><a href="../Entries/BDB823.html"><span class="hw">אָשָׁם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">offence, guilt</td><td class="bdb-id">BDB823</td></tr>
 <tr><td><a href="../Entries/BDB824.html"><span class="hw">אַשְׁמָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">wrong-doing, guiltiness</td><td class="bdb-id">BDB824</td></tr>
 <tr><td><a href="../Entries/BDB8863.html"><span class="hw">אַשְׁמוּרָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">watch</td><td class="bdb-id">BDB8863</td></tr>
-<tr><td><a href="../Entries/BDB8811.html"><span class="hw">אַשְׁמַנִּים</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun
-        [masculine] plural</td><td class="gloss">apparently noun
+<tr><td><a href="../Entries/BDB8811.html"><span class="hw">אַשְׁמַנִּים</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine] plural</td><td class="gloss">apparently noun
         [masculine] plural</td><td class="bdb-id">BDB8811</td></tr>
 <tr><td><a href="../Entries/BDB825.html"><span class="hw">אשׁן</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB825</td></tr>
 <tr><td><a href="../Entries/BDB8880.html"><span class="hw">אֶשְׁנָב</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">window-lattice</td><td class="bdb-id">BDB8880</td></tr>
@@ -1106,12 +1111,10 @@ with box-wood</td><td class="bdb-id">BDB841</td></tr>
 <tr><td><a href="../Entries/BDB9329.html"><span class="hw">אֱסָר</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun masculine</td><td class="gloss">interdict</td><td class="bdb-id">BDB9329</td></tr>
 <tr><td><a href="../Entries/BDB9330.html"><span class="hw">אָע</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun masculine</td><td class="gloss">wood</td><td class="bdb-id">BDB9330</td></tr>
 <tr><td><a href="../Entries/BDB9331.html"><span class="hw">אַף</span></a></td><td class="col-lang">Aramaic</td><td class="pos">conjunction</td><td class="gloss">also</td><td class="bdb-id">BDB9331</td></tr>
-<tr><td><a href="../Entries/BDB9332.html"><span class="hw">אֲפָֽרְסָיֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">proper name,
-        plural [of a people]</td><td class="gloss">Persians</td><td class="bdb-id">BDB9332</td></tr>
+<tr><td><a href="../Entries/BDB9332.html"><span class="hw">אֲפָֽרְסָיֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">proper name, plural [of a people]</td><td class="gloss">Persians</td><td class="bdb-id">BDB9332</td></tr>
 <tr><td><a href="../Entries/BDB9333.html"><span class="hw">אֲפָֽרְסְכָיֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos"></td><td class="gloss">= (according
     to most)</td><td class="bdb-id">BDB9333</td></tr>
-<tr><td><a href="../Entries/BDB9334.html"><span class="hw">אֲפָֽרְסַתְּכָיֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">proper
-        name, plural [of a people]</td><td class="gloss">so most hitherto, and still</td><td class="bdb-id">BDB9334</td></tr>
+<tr><td><a href="../Entries/BDB9334.html"><span class="hw">אֲפָֽרְסַתְּכָיֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">proper name, plural [of a people]</td><td class="gloss">so most hitherto, and still</td><td class="bdb-id">BDB9334</td></tr>
 <tr><td><a href="../Entries/BDB9335.html"><span class="hw">אַפְּתֹם</span></a></td><td class="col-lang">Aramaic</td><td class="pos"></td><td class="gloss">of uncertain meaning</td><td class="bdb-id">BDB9335</td></tr>
 <tr><td><a href="../Entries/BDB9836.html"><span class="hw">אֶצְבַּע</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun feminine</td><td class="gloss">finger</td><td class="bdb-id">BDB9836</td></tr>
 <tr><td><a href="../Entries/BDB9886.html"><span class="hw">אַרְבַּע</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun masculine and feminine</td><td class="gloss">four</td><td class="bdb-id">BDB9886</td></tr>

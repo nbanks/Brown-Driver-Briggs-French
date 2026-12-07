@@ -42,18 +42,21 @@ a:hover { text-decoration: underline; }
               margin-bottom: 0.4rem; }
 .search-box:focus { outline: none; border-color: var(--accent);
                     box-shadow: 0 0 0 3px var(--mark); }
-.search-hint { color: var(--faint); font-size: 0.8rem; margin-bottom: 1rem; }
+.search-hint { color: var(--faint); font-size: 0.8rem; }
+.toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper);
+           padding: 0.6rem 0 0.5rem; }
 
 /* Entry table */
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 2px solid var(--rule);
      font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
-     position: sticky; top: 0; background: var(--paper); z-index: 1; }
+     position: sticky; top: calc(var(--toolbar-h, 2px) - 2px); background: var(--paper); z-index: 1; }
 td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
 tr:hover td { background: var(--tint); }
 .hw { font-family: "SBL Hebrew", "Ezra SIL", "Cardo", "Arial Hebrew Scholar",
       "Times New Roman", serif; font-size: 1.3rem; direction: rtl; unicode-bidi: isolate; }
 .pos { color: var(--muted); font-size: 0.82rem; font-style: italic; }
+td.pos { max-width: 14rem; overflow-wrap: anywhere; }
 .gloss { color: var(--ink); }
 .bdb-id { color: var(--faint); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
 .count-info { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
@@ -66,6 +69,11 @@ tr:hover td { background: var(--tint); }
 document.addEventListener('DOMContentLoaded', function() {
     var input = document.getElementById('search');
     if (!input) return;
+    var bar = document.getElementById('toolbar');
+    function place() {      // the column headings stick just below the search bar
+        document.documentElement.style.setProperty('--toolbar-h', bar.offsetHeight + 'px');
+    }
+    if (bar) { place(); window.addEventListener('resize', place); input.addEventListener('input', place); }
     var FINALS = {'\u05da': '\u05db', '\u05dd': '\u05de', '\u05df': '\u05e0',
                   '\u05e3': '\u05e4', '\u05e5': '\u05e6'};
     function norm(s) {
@@ -95,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </head>
 <body>
 <div class="container">
-<div class="nav"><a href="index_en.html">Home</a> | <a href="index_en_all.html">All entries</a> | <a href="index_fr_all.html">Français</a></div><h1>BDB Lexicon — English</h1><p class="count-info">10,022 entries</p><input type="text" id="search" class="search-box" placeholder="Search headword, gloss, or BDB number..."><p class="search-hint">Search ignores Hebrew vowel points, accents and case. <span id="result-count"></span></p><table><thead><tr><th>Word</th><th class="col-lang">Language</th><th>POS</th><th>Gloss</th><th class="bdb-id">ID</th></tr></thead><tbody>
+<div class="nav"><a href="index_en.html">Home</a> | <a href="index_en_all.html">All entries</a> | <a href="index_fr_all.html">Français</a></div><h1>BDB Lexicon — English</h1><p class="count-info">10,022 entries</p><div class="toolbar" id="toolbar"><input type="text" id="search" class="search-box" placeholder="Search headword, gloss, or BDB number..."><p class="search-hint">Search ignores Hebrew vowel points, accents and case. <span id="result-count"></span></p></div><table><thead><tr><th>Word</th><th class="col-lang">Language</th><th>Category</th><th>Gloss</th><th class="bdb-id">ID</th></tr></thead><tbody>
 <tr><td><a href="../Entries/BDB1.html"><span class="hw">א</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss">Aleph, first letter</td><td class="bdb-id">BDB1</td></tr>
 <tr><td><a href="../Entries/BDB3.html"><span class="hw">אֵב</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">freshness, fresh green</td><td class="bdb-id">BDB3</td></tr>
 <tr><td><a href="../Entries/BDB17.html"><span class="hw">אָב</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">father</td><td class="bdb-id">BDB17</td></tr>
@@ -598,8 +606,7 @@ with</td><td class="bdb-id">BDB394</td></tr>
 <tr><td><a href="../Entries/BDB442.html"><span class="hw">אֱלִיחֹ֫רֶף</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">one of Solomon&#x27;s scribes</td><td class="bdb-id">BDB442</td></tr>
 <tr><td><a href="../Entries/BDB484.html"><span class="hw">אֱלִיל</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">felt to
         suggest</td><td class="bdb-id">BDB484</td></tr>
-<tr><td><a href="../Entries/BDB443.html"><span class="hw">אֱלִימֶ֫לֶךְ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper
-        name, masculine</td><td class="gloss">husband of
+<tr><td><a href="../Entries/BDB443.html"><span class="hw">אֱלִימֶ֫לֶךְ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">husband of
     Naomi</td><td class="bdb-id">BDB443</td></tr>
 <tr><td><a href="../Entries/BDB444.html"><span class="hw">אֶלְיָסָף</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">God has added</td><td class="bdb-id">BDB444</td></tr>
 <tr><td><a href="../Entries/BDB445.html"><span class="hw">אֱלִיעֶ֫זֶר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">Abraham&#x27;s steward</td><td class="bdb-id">BDB445</td></tr>
@@ -971,8 +978,7 @@ with</td><td class="bdb-id">BDB394</td></tr>
 <tr><td><a href="../Entries/BDB814.html"><span class="hw">אֲשִׁימָא</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name [masculine]</td><td class="gloss">a god of Hamath</td><td class="bdb-id">BDB814</td></tr>
 <tr><td><a href="../Entries/BDB848.html"><span class="hw">אֲשִׁישָׁה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">raisin-cake</td><td class="bdb-id">BDB848</td></tr>
 <tr><td><a href="../Entries/BDB815.html"><span class="hw">אֶ֫שֶׁךְ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">testicle</td><td class="bdb-id">BDB815</td></tr>
-<tr><td><a href="../Entries/BDB816.html"><span class="hw">אֶשְׁכּוֺל</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun
-        masculine</td><td class="gloss">cluster</td><td class="bdb-id">BDB816</td></tr>
+<tr><td><a href="../Entries/BDB816.html"><span class="hw">אֶשְׁכּוֺל</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">cluster</td><td class="bdb-id">BDB816</td></tr>
 <tr><td><a href="../Entries/BDB817.html"><span class="hw">אֶשְׁכֹּל</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name</td><td class="gloss">an Amorite, brother of Mamre, dwelling in neighbourhood of Hebron</td><td class="bdb-id">BDB817</td></tr>
 <tr><td><a href="../Entries/BDB818.html"><span class="hw">אַשְׁכְּנַז</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">a descendant of Japhet</td><td class="bdb-id">BDB818</td></tr>
 <tr><td><a href="../Entries/BDB8686.html"><span class="hw">אֶשְׁכָּר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">gift</td><td class="bdb-id">BDB8686</td></tr>
@@ -983,8 +989,7 @@ with</td><td class="bdb-id">BDB394</td></tr>
 <tr><td><a href="../Entries/BDB823.html"><span class="hw">אָשָׁם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">offence, guilt</td><td class="bdb-id">BDB823</td></tr>
 <tr><td><a href="../Entries/BDB824.html"><span class="hw">אַשְׁמָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">wrong-doing, guiltiness</td><td class="bdb-id">BDB824</td></tr>
 <tr><td><a href="../Entries/BDB8863.html"><span class="hw">אַשְׁמוּרָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">watch</td><td class="bdb-id">BDB8863</td></tr>
-<tr><td><a href="../Entries/BDB8811.html"><span class="hw">אַשְׁמַנִּים</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun
-        [masculine] plural</td><td class="gloss">apparently noun
+<tr><td><a href="../Entries/BDB8811.html"><span class="hw">אַשְׁמַנִּים</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine] plural</td><td class="gloss">apparently noun
         [masculine] plural</td><td class="bdb-id">BDB8811</td></tr>
 <tr><td><a href="../Entries/BDB825.html"><span class="hw">אשׁן</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB825</td></tr>
 <tr><td><a href="../Entries/BDB8880.html"><span class="hw">אֶשְׁנָב</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">window-lattice</td><td class="bdb-id">BDB8880</td></tr>
@@ -2232,8 +2237,7 @@ Kt
 <tr><td><a href="../Entries/BDB2032.html"><span class="hw">דָּתָן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">a Reubenite, son of Eliab</td><td class="bdb-id">BDB2032</td></tr>
 <tr><td><a href="../Entries/BDB2033.html"><span class="hw">דֹּתָן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name [of a location]</td><td class="gloss">in Northern Israel, north of Samaria</td><td class="bdb-id">BDB2033</td></tr>
 <tr><td><a href="../Entries/BDB2034.html"><span class="hw">ה</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB2034</td></tr>
-<tr><td><a href="../Entries/BDB2035.html"><span class="hw">הַּ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">definite
-        article</td><td class="gloss">the</td><td class="bdb-id">BDB2035</td></tr>
+<tr><td><a href="../Entries/BDB2035.html"><span class="hw">הַּ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">definite article</td><td class="gloss">the</td><td class="bdb-id">BDB2035</td></tr>
 <tr><td><a href="../Entries/BDB2036.html"><span class="hw">הֲ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">particle</td><td class="gloss">particle
 interrogative</td><td class="bdb-id">BDB2036</td></tr>
 <tr><td><a href="../Entries/BDB2038.html"><span class="hw">הֵא</span></a></td><td class="col-lang">Hebrew</td><td class="pos">interjection</td><td class="gloss">lo, behold!</td><td class="bdb-id">BDB2038</td></tr>
@@ -2394,82 +2398,7 @@ MSS
 <tr><td><a href="../Entries/BDB2201.html"><span class="hw">המר</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB2201</td></tr>
 <tr><td><a href="../Entries/BDB2203.html"><span class="hw">הֵן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">pronoun 3 plural feminine</td><td class="gloss">in Biblical Hebrew only with
     prefixes</td><td class="bdb-id">BDB2203</td></tr>
-<tr><td><a href="../Entries/BDB2204.html"><span class="hw">הֵן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adverb or interjection
-lo! behold (on etymology see 
-הִנֵּה
-), less widely used than הִנֵּה, and in prose mostly confined to calling attention to
-        some
-        fact upon which action is to be taken, or a conclusion based; 
-a.
-Gen 3:22
-הֵן הָאָדָם הָיָה
-behold the man is become as one of us, &amp; now lest, etc., Gen 4:14
-behold, thou hast driven me forth etc., Gen 11:6; Gen 15:3; Gen 19:34; Gen 27:11
-            ; Gen 29:7;
-            Gen 30:34
-             (nearly = yea), Exod 5:5; Exod 6:12; Exod 6:30; Lev 10:18; Lev 10:19; Num 17:27; Deut 5:21
-            (in prose
-            only in Pentateuch (23 t.) and Ezek 18:4 in this usage); in poetry, used more freely, but chiefly in
-            Isa2 &amp; Job, — Num 23:9; Num 23:24 (Balaam) Isa 23:13
-            ; Isa 32:1
-            ; Isa 33:7
-            ; Ps 51:7
-            ; Ps 51:8
-            ; Ps
-                68:34; Ps 78:20; Ps 139:4; Prov 11:31 (stating the premiss to a conclusion
-            introduced by 
-אַף כִּי
-, q. v.), 
-                Prov 24:12: elsewhere (except in senses b, c) only in 
-                Isa2 (23 t.) &amp; Job (31 t), as Isa 40:15 (twice in verse); Isa 41:11
-            ; Isa
-                41:24; Isa 41:29; Isa 50:1; Isa 50:2; Isa 50:9 (twice in verse); Isa 50:11
-            ; Job 4:18
-            ; Job
-                15:15; Job 25:5 (in these
-            three passages before אַף or אַף כִּי), Job 9:1; Job 9:12 etc. (see above).
-        
-
-b.
-as a
-            hypothetical
-            particle, propounding a possibility, if (so Late Hebrew, Biblical
-            Aramaic, Mandean, Palmyrene (ZMG 1888, 404); on the contrary Syriac
-            , Palestinian 
-
-ᵑ7
-
-
-אִין, also Palmyrene (ib. p. 415), Arabic
-             with א), a special application or development of the use a:
-Exod 4:1
-והן לא יאמינו לי and behold ( = and suppose)
-            they
-            will not believe me ? etc., Lev 25:20 and if (וְכִי) ye say, What shall we eat the 7th
-            year ?
-            הֵן לֹא נִזְרַע
-behold, we shall not sow etc. (i.e. supposing we do not sow),
-            Isa 54:15
-            ; Job
-                40:23; 2Chr 7:13 (twice
-            in verse) (2Chr
-                7:13
-             b וְאִם); stating the ground on which a question is based, Exod 8:22 (וְלֹא
-             =
-            הֲלֹא), Jer
-                3:1; 
-                Hag 2:12
-             (see 
-הֵן
- Aramaic b).
-        
-
-c. if, whether, in an indirect question, Jer 2:10
-רְאוּ הֵן הָֽיְתָה כָּזֹאת (but Gr
-הֲנִהְיְתָה); compare אִם
-2
-b, and הֵן Aramaic 
-                        3.</td><td class="gloss">lo! behold</td><td class="bdb-id">BDB2204</td></tr>
+<tr><td><a href="../Entries/BDB2204.html"><span class="hw">הֵן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adverb or interjection lo! behold (on e…</td><td class="gloss">lo! behold</td><td class="bdb-id">BDB2204</td></tr>
 <tr><td><a href="../Entries/BDB2205.html"><span class="hw">הִנֵּה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">particle</td><td class="gloss">lo! behold!</td><td class="bdb-id">BDB2205</td></tr>
 <tr><td><a href="../Entries/BDB2206.html"><span class="hw">הֵ֫נָּה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adverb</td><td class="gloss">hither</td><td class="bdb-id">BDB2206</td></tr>
 <tr><td><a href="../Entries/BDB2207.html"><span class="hw">הֵ֫נָּה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">pronoun [3 plural feminine]</td><td class="gloss">they</td><td class="bdb-id">BDB2207</td></tr>
@@ -3099,7 +3028,7 @@ Participle</td><td class="bdb-id">BDB2682</td></tr>
 <tr><td><a href="../Entries/BDB2818.html"><span class="hw">חֶלְקַת הַצֻּרִים</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name [of a location]</td><td class="gloss">a place near pool of Gibeon where Ishbosheth&#x27;s men were killed by David&#x27;s men...</td><td class="bdb-id">BDB2818</td></tr>
 <tr><td><a href="../Entries/BDB2829.html"><span class="hw">חָלַשׁ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">be weak, prostrate</td><td class="bdb-id">BDB2829</td></tr>
 <tr><td><a href="../Entries/BDB2830.html"><span class="hw">חַלָּשׁ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective</td><td class="gloss">weak</td><td class="bdb-id">BDB2830</td></tr>
-<tr><td><a href="../Entries/BDB2832.html"><span class="hw">חָם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [person] and [location]</td><td class="gloss">Ham</td><td class="bdb-id">BDB2832</td></tr>
+<tr><td><a href="../Entries/BDB2832.html"><span class="hw">חָם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [person] and [lo…</td><td class="gloss">Ham</td><td class="bdb-id">BDB2832</td></tr>
 <tr><td><a href="../Entries/BDB2833.html"><span class="hw">חָם</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss">see 
 חמה</td><td class="bdb-id">BDB2833</td></tr>
 <tr><td><a href="../Entries/BDB2834.html"><span class="hw">חָם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective</td><td class="gloss">see below חמם</td><td class="bdb-id">BDB2834</td></tr>
@@ -3736,7 +3665,7 @@ Qr
 <tr><td><a href="../Entries/BDB3476.html"><span class="hw">יֵהוּא</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">see below יהוה above</td><td class="bdb-id">BDB3476</td></tr>
 <tr><td><a href="../Entries/BDB2103.html"><span class="hw">יְהוֺאָחָז</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">king of Judah, son of Josiah</td><td class="bdb-id">BDB2103</td></tr>
 <tr><td><a href="../Entries/BDB2104.html"><span class="hw">יְהוֺאָשׁ</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss">king of Judah, son of Ahaziah (Jehoahaz 3)</td><td class="bdb-id">BDB2104</td></tr>
-<tr><td><a href="../Entries/BDB3477.html"><span class="hw">יְהוּדָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [also of a territory]</td><td class="gloss">Judah</td><td class="bdb-id">BDB3477</td></tr>
+<tr><td><a href="../Entries/BDB3477.html"><span class="hw">יְהוּדָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [also of a terri…</td><td class="gloss">Judah</td><td class="bdb-id">BDB3477</td></tr>
 <tr><td><a href="../Entries/BDB3478.html"><span class="hw">יְהוּדִּי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective [of a people]</td><td class="gloss">Jewish</td><td class="bdb-id">BDB3478</td></tr>
 <tr><td><a href="../Entries/BDB3480.html"><span class="hw">יְהוּדִי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">officer of Jehoiakim</td><td class="bdb-id">BDB3480</td></tr>
 <tr><td><a href="../Entries/BDB3479.html"><span class="hw">יְהוּדִית</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective feminine [of a people]</td><td class="gloss">in Jewish</td><td class="bdb-id">BDB3479</td></tr>
@@ -3760,8 +3689,7 @@ Qr
 <tr><td><a href="../Entries/BDB2118.html"><span class="hw">יְהוֺרָם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">king of Judah, son of Jehoshaphat</td><td class="bdb-id">BDB2118</td></tr>
 <tr><td><a href="../Entries/BDB2119.html"><span class="hw">יְהוֺשֶׁ֫בַע</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, feminine</td><td class="gloss">daughter of Joram of Judah, &amp; wife of
     Jehoiada the priest</td><td class="bdb-id">BDB2119</td></tr>
-<tr><td><a href="../Entries/BDB2120.html"><span class="hw">יְהוֺשׁוּעַ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name,
-        masculine</td><td class="gloss">Moses&#x27; successor, son of Nun</td><td class="bdb-id">BDB2120</td></tr>
+<tr><td><a href="../Entries/BDB2120.html"><span class="hw">יְהוֺשׁוּעַ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">Moses&#x27; successor, son of Nun</td><td class="bdb-id">BDB2120</td></tr>
 <tr><td><a href="../Entries/BDB2121.html"><span class="hw">יְהוֺשָׁמָע</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">only abbreviated (or text error</td><td class="bdb-id">BDB2121</td></tr>
 <tr><td><a href="../Entries/BDB3818.html"><span class="hw">יְהוֺשֻׁעַ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name</td><td class="gloss"></td><td class="bdb-id">BDB3818</td></tr>
 <tr><td><a href="../Entries/BDB2122.html"><span class="hw">יְהוֺשָׁפָט</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">king of Judah, son of Asa</td><td class="bdb-id">BDB2122</td></tr>
@@ -3812,8 +3740,7 @@ Qr
 <tr><td><a href="../Entries/BDB2130.html"><span class="hw">יוֺעָשׁ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">a Benjamite, son of Becher</td><td class="bdb-id">BDB2130</td></tr>
 <tr><td><a href="../Entries/BDB3722.html"><span class="hw">יוֺרָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">one of the families of the restoration</td><td class="bdb-id">BDB3722</td></tr>
 <tr><td><a href="../Entries/BDB3723.html"><span class="hw">יוֺרֶה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">early rain</td><td class="bdb-id">BDB3723</td></tr>
-<tr><td><a href="../Entries/BDB3727.html"><span class="hw">יוֺרַי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name,
-        masculine</td><td class="gloss">chief of the tribe of Gad</td><td class="bdb-id">BDB3727</td></tr>
+<tr><td><a href="../Entries/BDB3727.html"><span class="hw">יוֺרַי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">chief of the tribe of Gad</td><td class="bdb-id">BDB3727</td></tr>
 <tr><td><a href="../Entries/BDB8512.html"><span class="hw">יוּשַׁב חֶ֖סֶד</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">son of Zerubbabel</td><td class="bdb-id">BDB8512</td></tr>
 <tr><td><a href="../Entries/BDB3781.html"><span class="hw">יושִׁבְיָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">a Simeonite</td><td class="bdb-id">BDB3781</td></tr>
 <tr><td><a href="../Entries/BDB3787.html"><span class="hw">יוֺשָׁה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">a Simeonite</td><td class="bdb-id">BDB3787</td></tr>
@@ -4134,7 +4061,7 @@ Qr</td><td class="bdb-id">BDB3535</td></tr>
 שׂום
 , שׂים</td><td class="bdb-id">BDB3769</td></tr>
 <tr><td><a href="../Entries/BDB3770.html"><span class="hw">יִשְׂרָאֵל</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name</td><td class="gloss">see below I. שׂרה</td><td class="bdb-id">BDB3770</td></tr>
-<tr><td><a href="../Entries/BDB8317.html"><span class="hw">יִשְׂרָאֵל</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [also of a people]</td><td class="gloss">Israel</td><td class="bdb-id">BDB8317</td></tr>
+<tr><td><a href="../Entries/BDB8317.html"><span class="hw">יִשְׂרָאֵל</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [also of a peopl…</td><td class="gloss">Israel</td><td class="bdb-id">BDB8317</td></tr>
 <tr><td><a href="../Entries/BDB3771.html"><span class="hw">יְשַׂרְאֵ֫לָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">a son of Asaph</td><td class="bdb-id">BDB3771</td></tr>
 <tr><td><a href="../Entries/BDB8318.html"><span class="hw">יִשְׂרְאֵלִי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective [of a people]</td><td class="gloss">of foregoing</td><td class="bdb-id">BDB8318</td></tr>
 <tr><td><a href="../Entries/BDB3772.html"><span class="hw">יִשָּׂשכָר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">Issachar</td><td class="bdb-id">BDB3772</td></tr>
@@ -4307,7 +4234,7 @@ Qr</td><td class="bdb-id">BDB3535</td></tr>
 <tr><td><a href="../Entries/BDB3964.html"><span class="hw">כוּר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss"></td><td class="bdb-id">BDB3964</td></tr>
 <tr><td><a href="../Entries/BDB3961.html"><span class="hw">כּוֺרעָֿשָׁן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name [of a location]</td><td class="gloss">see בּוֺר עַשָׁן above</td><td class="bdb-id">BDB3961</td></tr>
 <tr><td><a href="../Entries/BDB3967.html"><span class="hw">כּ֫וֺרֶשׁ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">Cyrus</td><td class="bdb-id">BDB3967</td></tr>
-<tr><td><a href="../Entries/BDB3968.html"><span class="hw">כּוּשׁ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [person, of a people]</td><td class="gloss">1st &#x27;son&#x27; of חָם</td><td class="bdb-id">BDB3968</td></tr>
+<tr><td><a href="../Entries/BDB3968.html"><span class="hw">כּוּשׁ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [person, of a pe…</td><td class="gloss">1st &#x27;son&#x27; of חָם</td><td class="bdb-id">BDB3968</td></tr>
 <tr><td><a href="../Entries/BDB3969.html"><span class="hw">כּוּשׁ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">a Benjamite</td><td class="bdb-id">BDB3969</td></tr>
 <tr><td><a href="../Entries/BDB3970.html"><span class="hw">כּוּשִׁי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective [of a people]</td><td class="gloss">of I. כּוּשׁ</td><td class="bdb-id">BDB3970</td></tr>
 <tr><td><a href="../Entries/BDB3971.html"><span class="hw">כּוּשׁי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">great-grandfather of 
@@ -4454,7 +4381,7 @@ kaivânu
 <tr><td><a href="../Entries/BDB4089.html"><span class="hw">כָּנַס</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">gather, collect</td><td class="bdb-id">BDB4089</td></tr>
 <tr><td><a href="../Entries/BDB4091.html"><span class="hw">כָּנַע</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">be humble</td><td class="bdb-id">BDB4091</td></tr>
 <tr><td><a href="../Entries/BDB4092.html"><span class="hw">כִּנְעָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">bundle, pack</td><td class="bdb-id">BDB4092</td></tr>
-<tr><td><a href="../Entries/BDB4093.html"><span class="hw">כְּנַ֫עַן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine and [of a territory]</td><td class="gloss">Canaan</td><td class="bdb-id">BDB4093</td></tr>
+<tr><td><a href="../Entries/BDB4093.html"><span class="hw">כְּנַ֫עַן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine and [of a territ…</td><td class="gloss">Canaan</td><td class="bdb-id">BDB4093</td></tr>
 <tr><td><a href="../Entries/BDB4094.html"><span class="hw">כְּנָ֫עַן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">merchant (s)</td><td class="bdb-id">BDB4094</td></tr>
 <tr><td><a href="../Entries/BDB4097.html"><span class="hw">כְּנַעֲנָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">father of prophet Zedekiah</td><td class="bdb-id">BDB4097</td></tr>
 <tr><td><a href="../Entries/BDB4095.html"><span class="hw">כְּנַעֲנִי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective</td><td class="gloss">of individual</td><td class="bdb-id">BDB4095</td></tr>
@@ -4712,7 +4639,7 @@ kaivânu
 לֹא</td><td class="bdb-id">BDB4344</td></tr>
 <tr><td><a href="../Entries/BDB4345.html"><span class="hw">לוּ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">conjunction</td><td class="gloss">if, O that</td><td class="bdb-id">BDB4345</td></tr>
 <tr><td><a href="../Entries/BDB4348.html"><span class="hw">לוּב</span></a></td><td class="col-lang">Hebrew</td><td class="pos">name, [of a people], plural</td><td class="gloss">Lybians</td><td class="bdb-id">BDB4348</td></tr>
-<tr><td><a href="../Entries/BDB4349.html"><span class="hw">לוּד</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [also of a people]</td><td class="gloss">Lud, Lydia</td><td class="bdb-id">BDB4349</td></tr>
+<tr><td><a href="../Entries/BDB4349.html"><span class="hw">לוּד</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [also of a peopl…</td><td class="gloss">Lud, Lydia</td><td class="bdb-id">BDB4349</td></tr>
 <tr><td><a href="../Entries/BDB4350.html"><span class="hw">לוֺ דְבָר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name [of a location]</td><td class="gloss">see 
 לֹא דְבָר</td><td class="bdb-id">BDB4350</td></tr>
 <tr><td><a href="../Entries/BDB4351.html"><span class="hw">לָוָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss">join</td><td class="bdb-id">BDB4351</td></tr>
@@ -4966,7 +4893,7 @@ Imperative of
 <tr><td><a href="../Entries/BDB1894.html"><span class="hw">מְדוּרָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">pile</td><td class="bdb-id">BDB1894</td></tr>
 <tr><td><a href="../Entries/BDB1903.html"><span class="hw">מִדְחֶה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">means or occasion of stumbling</td><td class="bdb-id">BDB1903</td></tr>
 <tr><td><a href="../Entries/BDB1908.html"><span class="hw">מַדְחֵפָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">thrust</td><td class="bdb-id">BDB1908</td></tr>
-<tr><td><a href="../Entries/BDB4519.html"><span class="hw">מָדַי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name [of a people, also a territory]</td><td class="gloss">Medes, Media</td><td class="bdb-id">BDB4519</td></tr>
+<tr><td><a href="../Entries/BDB4519.html"><span class="hw">מָדַי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name [of a people, also a territ…</td><td class="gloss">Medes, Media</td><td class="bdb-id">BDB4519</td></tr>
 <tr><td><a href="../Entries/BDB4520.html"><span class="hw">מָדִי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective [of a people]</td><td class="gloss">Mede, Median</td><td class="bdb-id">BDB4520</td></tr>
 <tr><td><a href="../Entries/BDB4521.html"><span class="hw">מַדַּי</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss">see 
 מה
@@ -5393,7 +5320,7 @@ Po`el</td><td class="bdb-id">BDB4541</td></tr>
 <tr><td><a href="../Entries/BDB4680.html"><span class="hw">מַמְלָכוּת</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">kingdom, dominion, reign</td><td class="bdb-id">BDB4680</td></tr>
 <tr><td><a href="../Entries/BDB4738.html"><span class="hw">מִמְסָךְ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">mixed drink</td><td class="bdb-id">BDB4738</td></tr>
 <tr><td><a href="../Entries/BDB4842.html"><span class="hw">מֶ֫מֶר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">bitterness</td><td class="bdb-id">BDB4842</td></tr>
-<tr><td><a href="../Entries/BDB4705.html"><span class="hw">מַמְרֵא</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine and [of a location]</td><td class="gloss">Mamre</td><td class="bdb-id">BDB4705</td></tr>
+<tr><td><a href="../Entries/BDB4705.html"><span class="hw">מַמְרֵא</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine and [of a locati…</td><td class="gloss">Mamre</td><td class="bdb-id">BDB4705</td></tr>
 <tr><td><a href="../Entries/BDB4843.html"><span class="hw">מַמְרוֺר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">bitter thing</td><td class="bdb-id">BDB4843</td></tr>
 <tr><td><a href="../Entries/BDB4865.html"><span class="hw">מִמְשַׁח</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">dubious; only in כְּרוּב מִמְשַׁח
 הַסּוֺכֵךְ</td><td class="bdb-id">BDB4865</td></tr>
@@ -5449,7 +5376,7 @@ Po`el</td><td class="bdb-id">BDB4541</td></tr>
 <tr><td><a href="../Entries/BDB5267.html"><span class="hw">מַנְעַמִּים</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine] plural</td><td class="gloss">delicacies, dainties</td><td class="bdb-id">BDB5267</td></tr>
 <tr><td><a href="../Entries/BDB5078.html"><span class="hw">מְנַעֲנֵעַ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">rattle</td><td class="bdb-id">BDB5078</td></tr>
 <tr><td><a href="../Entries/BDB5368.html"><span class="hw">מְנַקִּיָּה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">sacrificial bowl</td><td class="bdb-id">BDB5368</td></tr>
-<tr><td><a href="../Entries/BDB4731.html"><span class="hw">מְנַשֶּׁה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [person and tribe]</td><td class="gloss">Manasseh</td><td class="bdb-id">BDB4731</td></tr>
+<tr><td><a href="../Entries/BDB4731.html"><span class="hw">מְנַשֶּׁה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [person and trib…</td><td class="gloss">Manasseh</td><td class="bdb-id">BDB4731</td></tr>
 <tr><td><a href="../Entries/BDB4732.html"><span class="hw">מְנַשִּׁי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective [of a people]</td><td class="gloss">of
     ׳
 מ 1; only with article ׳
@@ -5548,7 +5475,7 @@ ruin-heap, but form very strange</td><td class="bdb-id">BDB4760</td></tr>
 <tr><td><a href="../Entries/BDB4762.html"><span class="hw">מעינים</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss">see 
 מְעוּנִים</td><td class="bdb-id">BDB4762</td></tr>
 <tr><td><a href="../Entries/BDB4763.html"><span class="hw">מָעַךְ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">press, squeeze</td><td class="bdb-id">BDB4763</td></tr>
-<tr><td><a href="../Entries/BDB4765.html"><span class="hw">מַעֲכָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine, feminine [also of a people]</td><td class="gloss">son of
+<tr><td><a href="../Entries/BDB4765.html"><span class="hw">מַעֲכָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine, feminine [also…</td><td class="gloss">son of
         Nahor by his concubine</td><td class="bdb-id">BDB4765</td></tr>
 <tr><td><a href="../Entries/BDB4766.html"><span class="hw">מַעֲכָתִי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective [of a people]</td><td class="gloss">of
     one of David&#x27;s heroes</td><td class="bdb-id">BDB4766</td></tr>
@@ -5675,7 +5602,7 @@ ruin-heap, but form very strange</td><td class="bdb-id">BDB4760</td></tr>
 <tr><td><a href="../Entries/BDB4784.html"><span class="hw">מצר</span></a></td><td class="col-lang">Hebrew</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB4784</td></tr>
 <tr><td><a href="../Entries/BDB7260.html"><span class="hw">מֵצַר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">straits, distress</td><td class="bdb-id">BDB7260</td></tr>
 <tr><td><a href="../Entries/BDB4787.html"><span class="hw">מִצְרִי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective [of a people, Egyptian]</td><td class="gloss">adjective</td><td class="bdb-id">BDB4787</td></tr>
-<tr><td><a href="../Entries/BDB4785.html"><span class="hw">מִצְרַ֫יִם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, feminine [of a territory and people]</td><td class="gloss">Egypt, Egyptians</td><td class="bdb-id">BDB4785</td></tr>
+<tr><td><a href="../Entries/BDB4785.html"><span class="hw">מִצְרַ֫יִם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, feminine [of a territory a…</td><td class="gloss">Egypt, Egyptians</td><td class="bdb-id">BDB4785</td></tr>
 <tr><td><a href="../Entries/BDB7253.html"><span class="hw">מַצְרֵף</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">crucible</td><td class="bdb-id">BDB7253</td></tr>
 <tr><td><a href="../Entries/BDB4793.html"><span class="hw">מַק</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">decay, rottenness</td><td class="bdb-id">BDB4793</td></tr>
 <tr><td><a href="../Entries/BDB5354.html"><span class="hw">מַקֶּ֑בֶת</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">hammer</td><td class="bdb-id">BDB5354</td></tr>
@@ -5914,8 +5841,7 @@ ruin-heap, but form very strange</td><td class="bdb-id">BDB4760</td></tr>
 <tr><td><a href="../Entries/BDB8806.html"><span class="hw">מְשַׁמָּה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">= devastation, waste</td><td class="bdb-id">BDB8806</td></tr>
 <tr><td><a href="../Entries/BDB8812.html"><span class="hw">מִשְׁמָן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">fatness</td><td class="bdb-id">BDB8812</td></tr>
 <tr><td><a href="../Entries/BDB8813.html"><span class="hw">מַשְׁמָן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">fat piece, tid bit</td><td class="bdb-id">BDB8813</td></tr>
-<tr><td><a href="../Entries/BDB8814.html"><span class="hw">מַשְׁמַנָּה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name,
-        masculine</td><td class="gloss">a hero of David</td><td class="bdb-id">BDB8814</td></tr>
+<tr><td><a href="../Entries/BDB8814.html"><span class="hw">מַשְׁמַנָּה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">a hero of David</td><td class="bdb-id">BDB8814</td></tr>
 <tr><td><a href="../Entries/BDB8842.html"><span class="hw">מִשְׁמָע</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">thing heard</td><td class="bdb-id">BDB8842</td></tr>
 <tr><td><a href="../Entries/BDB8843.html"><span class="hw">מִשְׁמָע</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">in Ishmael</td><td class="bdb-id">BDB8843</td></tr>
 <tr><td><a href="../Entries/BDB8844.html"><span class="hw">מִשְׁמַ֫עַת</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">obedient band, body of subjects</td><td class="bdb-id">BDB8844</td></tr>
@@ -6005,12 +5931,11 @@ ruin-heap, but form very strange</td><td class="bdb-id">BDB4760</td></tr>
 <tr><td><a href="../Entries/BDB4934.html"><span class="hw">נְבוֺ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name [of a divinity]</td><td class="gloss">Nebo</td><td class="bdb-id">BDB4934</td></tr>
 <tr><td><a href="../Entries/BDB4930.html"><span class="hw">נְבוּאָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">prophecy</td><td class="bdb-id">BDB4930</td></tr>
 <tr><td><a href="../Entries/BDB4935.html"><span class="hw">נְבּוּזַרְאֲדָן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">general of Nebuchadrezzar</td><td class="bdb-id">BDB4935</td></tr>
-<tr><td><a href="../Entries/BDB4936.html"><span class="hw">נְבוּכַדְרֶאצַּר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper
-        name, masculine</td><td class="gloss">Nebuchadrezzar, Nebuchadnezzar</td><td class="bdb-id">BDB4936</td></tr>
+<tr><td><a href="../Entries/BDB4936.html"><span class="hw">נְבוּכַדְרֶאצַּר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">Nebuchadrezzar, Nebuchadnezzar</td><td class="bdb-id">BDB4936</td></tr>
 <tr><td><a href="../Entries/BDB4937.html"><span class="hw">נְבוּשַׁזְבַֿן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss"></td><td class="bdb-id">BDB4937</td></tr>
 <tr><td><a href="../Entries/BDB4938.html"><span class="hw">נָבוֺת</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">a Jezreelite</td><td class="bdb-id">BDB4938</td></tr>
 <tr><td><a href="../Entries/BDB4939.html"><span class="hw">נָבַח</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">bark</td><td class="bdb-id">BDB4939</td></tr>
-<tr><td><a href="../Entries/BDB4940.html"><span class="hw">נֹ֫בַח</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [also of a location]</td><td class="gloss">a Manassite</td><td class="bdb-id">BDB4940</td></tr>
+<tr><td><a href="../Entries/BDB4940.html"><span class="hw">נֹ֫בַח</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine [also of a locat…</td><td class="gloss">a Manassite</td><td class="bdb-id">BDB4940</td></tr>
 <tr><td><a href="../Entries/BDB4941.html"><span class="hw">נִבְחַז</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name [of a divinity]</td><td class="gloss">god of men of Avva</td><td class="bdb-id">BDB4941</td></tr>
 <tr><td><a href="../Entries/BDB4942.html"><span class="hw">נָבַט</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">look</td><td class="bdb-id">BDB4942</td></tr>
 <tr><td><a href="../Entries/BDB4944.html"><span class="hw">נְבָט</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">father of Jeroboam I</td><td class="bdb-id">BDB4944</td></tr>
@@ -9054,8 +8979,7 @@ cliff of Rimmon</td><td class="bdb-id">BDB7957</td></tr>
 <tr><td><a href="../Entries/BDB8230.html"><span class="hw">שֵׂ֫כוּ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name [of a location]</td><td class="gloss">near Ramah</td><td class="bdb-id">BDB8230</td></tr>
 <tr><td><a href="../Entries/BDB8225.html"><span class="hw">שֶׂכְוִי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">appearance, phenomenon</td><td class="bdb-id">BDB8225</td></tr>
 <tr><td><a href="../Entries/BDB8226.html"><span class="hw">שְׂכִיָּה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">very dubious</td><td class="bdb-id">BDB8226</td></tr>
-<tr><td><a href="../Entries/BDB8228.html"><span class="hw">שָֽׂכְיָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name,
-        masculine</td><td class="gloss">in Benjamin</td><td class="bdb-id">BDB8228</td></tr>
+<tr><td><a href="../Entries/BDB8228.html"><span class="hw">שָֽׂכְיָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">in Benjamin</td><td class="bdb-id">BDB8228</td></tr>
 <tr><td><a href="../Entries/BDB8229.html"><span class="hw">שַׂכִּין</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">knife</td><td class="bdb-id">BDB8229</td></tr>
 <tr><td><a href="../Entries/BDB8248.html"><span class="hw">שָׂכִיר</span></a></td><td class="col-lang">Hebrew</td><td class="pos">adjective</td><td class="gloss">hired</td><td class="bdb-id">BDB8248</td></tr>
 <tr><td><a href="../Entries/BDB8231.html"><span class="hw">שָׂכַךְ</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">cover, lay over</td><td class="bdb-id">BDB8231</td></tr>
@@ -9524,8 +9448,7 @@ he whose it is, or that which belongs...</td><td class="bdb-id">BDB8637</td></tr
 <tr><td><a href="../Entries/BDB8714.html"><span class="hw">שְׁלוּחָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">shoot, branch</td><td class="bdb-id">BDB8714</td></tr>
 <tr><td><a href="../Entries/BDB8713.html"><span class="hw">שִׁלּוּחִים</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine] plural</td><td class="gloss">sending away, parting gift</td><td class="bdb-id">BDB8713</td></tr>
 <tr><td><a href="../Entries/BDB8734.html"><span class="hw">שָׁלוֺם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine</td><td class="gloss">completeness, soundness, welfare, peace</td><td class="bdb-id">BDB8734</td></tr>
-<tr><td><a href="../Entries/BDB8743.html"><span class="hw">שִׁלּוּם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun
-        [masculine]</td><td class="gloss">requital</td><td class="bdb-id">BDB8743</td></tr>
+<tr><td><a href="../Entries/BDB8743.html"><span class="hw">שִׁלּוּם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">requital</td><td class="bdb-id">BDB8743</td></tr>
 <tr><td><a href="../Entries/BDB8745.html"><span class="hw">שַׁלּוּם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">king of Northern Israel</td><td class="bdb-id">BDB8745</td></tr>
 <tr><td><a href="../Entries/BDB8746.html"><span class="hw">שַׁלּוּן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">proper name, masculine</td><td class="gloss">wall-builder</td><td class="bdb-id">BDB8746</td></tr>
 <tr><td><a href="../Entries/BDB8706.html"><span class="hw">שָׁלַח</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">send</td><td class="bdb-id">BDB8706</td></tr>
@@ -9697,8 +9620,7 @@ he whose it is, or that which belongs...</td><td class="bdb-id">BDB8637</td></tr
 <tr><td><a href="../Entries/BDB8894.html"><span class="hw">שֶׁנְהַבִּים</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine [plural]</td><td class="gloss">ivory</td><td class="bdb-id">BDB8894</td></tr>
 <tr><td><a href="../Entries/BDB8884.html"><span class="hw">שָׁנִי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun [masculine]</td><td class="gloss">scarlet</td><td class="bdb-id">BDB8884</td></tr>
 <tr><td><a href="../Entries/BDB8887.html"><span class="hw">שֵׁנִי</span></a></td><td class="col-lang">Hebrew</td><td class="pos">masculine</td><td class="gloss">second</td><td class="bdb-id">BDB8887</td></tr>
-<tr><td><a href="../Entries/BDB8886.html"><span class="hw">שְׁנַ֫יִם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine and feminine
-        dual</td><td class="gloss">two</td><td class="bdb-id">BDB8886</td></tr>
+<tr><td><a href="../Entries/BDB8886.html"><span class="hw">שְׁנַ֫יִם</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun masculine and feminine dual</td><td class="gloss">two</td><td class="bdb-id">BDB8886</td></tr>
 <tr><td><a href="../Entries/BDB8893.html"><span class="hw">שְׁנִינָה</span></a></td><td class="col-lang">Hebrew</td><td class="pos">noun feminine</td><td class="gloss">sharp (cutting) word, taunt</td><td class="bdb-id">BDB8893</td></tr>
 <tr><td><a href="../Entries/BDB8890.html"><span class="hw">שָׁנַן</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">whet, sharpen</td><td class="bdb-id">BDB8890</td></tr>
 <tr><td><a href="../Entries/BDB8895.html"><span class="hw">שָׁנַס</span></a></td><td class="col-lang">Hebrew</td><td class="pos">verb</td><td class="gloss">gird up</td><td class="bdb-id">BDB8895</td></tr>
@@ -10251,12 +10173,10 @@ he whose it is, or that which belongs...</td><td class="bdb-id">BDB8637</td></tr
 <tr><td><a href="../Entries/BDB9329.html"><span class="hw">אֱסָר</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun masculine</td><td class="gloss">interdict</td><td class="bdb-id">BDB9329</td></tr>
 <tr><td><a href="../Entries/BDB9330.html"><span class="hw">אָע</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun masculine</td><td class="gloss">wood</td><td class="bdb-id">BDB9330</td></tr>
 <tr><td><a href="../Entries/BDB9331.html"><span class="hw">אַף</span></a></td><td class="col-lang">Aramaic</td><td class="pos">conjunction</td><td class="gloss">also</td><td class="bdb-id">BDB9331</td></tr>
-<tr><td><a href="../Entries/BDB9332.html"><span class="hw">אֲפָֽרְסָיֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">proper name,
-        plural [of a people]</td><td class="gloss">Persians</td><td class="bdb-id">BDB9332</td></tr>
+<tr><td><a href="../Entries/BDB9332.html"><span class="hw">אֲפָֽרְסָיֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">proper name, plural [of a people]</td><td class="gloss">Persians</td><td class="bdb-id">BDB9332</td></tr>
 <tr><td><a href="../Entries/BDB9333.html"><span class="hw">אֲפָֽרְסְכָיֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos"></td><td class="gloss">= (according
     to most)</td><td class="bdb-id">BDB9333</td></tr>
-<tr><td><a href="../Entries/BDB9334.html"><span class="hw">אֲפָֽרְסַתְּכָיֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">proper
-        name, plural [of a people]</td><td class="gloss">so most hitherto, and still</td><td class="bdb-id">BDB9334</td></tr>
+<tr><td><a href="../Entries/BDB9334.html"><span class="hw">אֲפָֽרְסַתְּכָיֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">proper name, plural [of a people]</td><td class="gloss">so most hitherto, and still</td><td class="bdb-id">BDB9334</td></tr>
 <tr><td><a href="../Entries/BDB9335.html"><span class="hw">אַפְּתֹם</span></a></td><td class="col-lang">Aramaic</td><td class="pos"></td><td class="gloss">of uncertain meaning</td><td class="bdb-id">BDB9335</td></tr>
 <tr><td><a href="../Entries/BDB9836.html"><span class="hw">אֶצְבַּע</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun feminine</td><td class="gloss">finger</td><td class="bdb-id">BDB9836</td></tr>
 <tr><td><a href="../Entries/BDB9886.html"><span class="hw">אַרְבַּע</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun masculine and feminine</td><td class="gloss">four</td><td class="bdb-id">BDB9886</td></tr>
@@ -10547,8 +10467,7 @@ throne)</td><td class="bdb-id">BDB9617</td></tr>
 <tr><td><a href="../Entries/BDB9622.html"><span class="hw">כַּרְבְּלָא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun feminine</td><td class="gloss">helmet, cap</td><td class="bdb-id">BDB9622</td></tr>
 <tr><td><a href="../Entries/BDB9623.html"><span class="hw">כָּרוֺז</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun masculine</td><td class="gloss">herald</td><td class="bdb-id">BDB9623</td></tr>
 <tr><td><a href="../Entries/BDB9624.html"><span class="hw">כְּרַז</span></a></td><td class="col-lang">Aramaic</td><td class="pos">verb</td><td class="gloss">make proclamation</td><td class="bdb-id">BDB9624</td></tr>
-<tr><td><a href="../Entries/BDB9618.html"><span class="hw">כָּרְסֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun
-        masculine</td><td class="gloss">throne</td><td class="bdb-id">BDB9618</td></tr>
+<tr><td><a href="../Entries/BDB9618.html"><span class="hw">כָּרְסֵא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun masculine</td><td class="gloss">throne</td><td class="bdb-id">BDB9618</td></tr>
 <tr><td><a href="../Entries/BDB9625.html"><span class="hw">כרר</span></a></td><td class="col-lang">Aramaic</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB9625</td></tr>
 <tr><td><a href="../Entries/BDB9627.html"><span class="hw">כַּשְׂדָּ֑י</span></a></td><td class="col-lang">Aramaic</td><td class="pos">proper name [of a people]</td><td class="gloss">Chaldean</td><td class="bdb-id">BDB9627</td></tr>
 <tr><td><a href="../Entries/BDB9628.html"><span class="hw">כְּתַב</span></a></td><td class="col-lang">Aramaic</td><td class="pos">verb</td><td class="gloss">write</td><td class="bdb-id">BDB9628</td></tr>
@@ -10581,8 +10500,7 @@ throne)</td><td class="bdb-id">BDB9617</td></tr>
 <tr><td><a href="../Entries/BDB9651.html"><span class="hw">מדיא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">name, [of a people]</td><td class="gloss">Mede</td><td class="bdb-id">BDB9651</td></tr>
 <tr><td><a href="../Entries/BDB9444.html"><span class="hw">מְדִינָה</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun feminine</td><td class="gloss">district, province</td><td class="bdb-id">BDB9444</td></tr>
 <tr><td><a href="../Entries/BDB9434.html"><span class="hw">מְדָר</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun masculine</td><td class="gloss">id.</td><td class="bdb-id">BDB9434</td></tr>
-<tr><td><a href="../Entries/BDB9652.html"><span class="hw">מָה</span></a></td><td class="col-lang">Aramaic</td><td class="pos">pronoun
-        interrogative</td><td class="gloss">what?</td><td class="bdb-id">BDB9652</td></tr>
+<tr><td><a href="../Entries/BDB9652.html"><span class="hw">מָה</span></a></td><td class="col-lang">Aramaic</td><td class="pos">pronoun interrogative</td><td class="gloss">what?</td><td class="bdb-id">BDB9652</td></tr>
 <tr><td><a href="../Entries/BDB9653.html"><span class="hw">מוֺת</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun [masculine]</td><td class="gloss">death</td><td class="bdb-id">BDB9653</td></tr>
 <tr><td><a href="../Entries/BDB9485.html"><span class="hw">מָזוֺן</span></a></td><td class="col-lang">Aramaic</td><td class="pos">noun [masculine]</td><td class="gloss">food</td><td class="bdb-id">BDB9485</td></tr>
 <tr><td><a href="../Entries/BDB9654.html"><span class="hw">מְחָא</span></a></td><td class="col-lang">Aramaic</td><td class="pos">verb</td><td class="gloss">smite</td><td class="bdb-id">BDB9654</td></tr>

@@ -42,18 +42,21 @@ a:hover { text-decoration: underline; }
               margin-bottom: 0.4rem; }
 .search-box:focus { outline: none; border-color: var(--accent);
                     box-shadow: 0 0 0 3px var(--mark); }
-.search-hint { color: var(--faint); font-size: 0.8rem; margin-bottom: 1rem; }
+.search-hint { color: var(--faint); font-size: 0.8rem; }
+.toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper);
+           padding: 0.6rem 0 0.5rem; }
 
 /* Entry table */
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 2px solid var(--rule);
      font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
-     position: sticky; top: 0; background: var(--paper); z-index: 1; }
+     position: sticky; top: calc(var(--toolbar-h, 2px) - 2px); background: var(--paper); z-index: 1; }
 td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
 tr:hover td { background: var(--tint); }
 .hw { font-family: "SBL Hebrew", "Ezra SIL", "Cardo", "Arial Hebrew Scholar",
       "Times New Roman", serif; font-size: 1.3rem; direction: rtl; unicode-bidi: isolate; }
 .pos { color: var(--muted); font-size: 0.82rem; font-style: italic; }
+td.pos { max-width: 14rem; overflow-wrap: anywhere; }
 .gloss { color: var(--ink); }
 .bdb-id { color: var(--faint); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
 .count-info { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
@@ -66,6 +69,11 @@ tr:hover td { background: var(--tint); }
 document.addEventListener('DOMContentLoaded', function() {
     var input = document.getElementById('search');
     if (!input) return;
+    var bar = document.getElementById('toolbar');
+    function place() {      // the column headings stick just below the search bar
+        document.documentElement.style.setProperty('--toolbar-h', bar.offsetHeight + 'px');
+    }
+    if (bar) { place(); window.addEventListener('resize', place); input.addEventListener('input', place); }
     var FINALS = {'\u05da': '\u05db', '\u05dd': '\u05de', '\u05df': '\u05e0',
                   '\u05e3': '\u05e4', '\u05e5': '\u05e6'};
     function norm(s) {
@@ -95,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </head>
 <body>
 <div class="container">
-<div class="nav"><a href="index_fr.html">Accueil</a> | <a href="index_fr_all.html">Toutes les entrées</a> | <a href="index_en_shin.html">English</a></div><h1><span class="hw" style="font-size:1.4em">שׁ</span> Shin — Français</h1><p class="count-info">721 entrées</p><input type="text" id="search" class="search-box" placeholder="Rechercher..."><p class="search-hint">La recherche ignore les voyelles hébraïques, les accents et la casse. <span id="result-count"></span></p><table><thead><tr><th>Mot</th><th class="col-lang">Langue</th><th>Cat.</th><th>Glose</th><th class="bdb-id">ID</th></tr></thead><tbody>
+<div class="nav"><a href="index_fr.html">Accueil</a> | <a href="index_fr_all.html">Toutes les entrées</a> | <a href="index_en_shin.html">English</a></div><h1><span class="hw" style="font-size:1.4em">שׁ</span> Shin — Français</h1><p class="count-info">721 entrées</p><div class="toolbar" id="toolbar"><input type="text" id="search" class="search-box" placeholder="Rechercher..."><p class="search-hint">La recherche ignore les voyelles hébraïques, les accents et la casse. <span id="result-count"></span></p></div><table><thead><tr><th>Mot</th><th class="col-lang">Langue</th><th>Catégorie</th><th>Glose</th><th class="bdb-id">ID</th></tr></thead><tbody>
 <tr><td><a href="../Entries_fr/BDB8355.html"><span class="hw">שׁ</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB8355</td></tr>
 <tr><td><a href="../Entries_fr/BDB8356.html"><span class="hw">שֶׁ</span></a></td><td class="col-lang">Hébreu</td><td class="pos">particule relative</td><td class="gloss">qui, lequel, que, etc.</td><td class="bdb-id">BDB8356</td></tr>
 <tr><td><a href="../Entries_fr/BDB8357.html"><span class="hw">שָׁאַב</span></a></td><td class="col-lang">Hébreu</td><td class="pos">verbe</td><td class="gloss">puiser</td><td class="bdb-id">BDB8357</td></tr>
@@ -129,7 +137,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <tr><td><a href="../Entries_fr/BDB8383.html"><span class="hw">שְׁאָר יָשׁוּב</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre, masculin</td><td class="gloss">du fils d&#x27;Ésaïe</td><td class="bdb-id">BDB8383</td></tr>
 <tr><td><a href="../Entries_fr/BDB8384.html"><span class="hw">שְׁאֵרִית</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss">reste, résidu, reliquat, restant</td><td class="bdb-id">BDB8384</td></tr>
 <tr><td><a href="../Entries_fr/BDB8365.html"><span class="hw">שֵׁאת</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss">tumulte</td><td class="bdb-id">BDB8365</td></tr>
-<tr><td><a href="../Entries_fr/BDB8389.html"><span class="hw">שְׁבָא</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre [d&#x27;un peuple et d&#x27;un territoire]</td><td class="gloss">Séba</td><td class="bdb-id">BDB8389</td></tr>
+<tr><td><a href="../Entries_fr/BDB8389.html"><span class="hw">שְׁבָא</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre [d&#x27;un peuple et d&#x27;un territo…</td><td class="gloss">Séba</td><td class="bdb-id">BDB8389</td></tr>
 <tr><td><a href="../Entries_fr/BDB8390.html"><span class="hw">שְׁבָאִי</span></a></td><td class="col-lang">Hébreu</td><td class="pos">adjectif [d&#x27;un peuple]</td><td class="gloss">seulement pluriel comme substantif, לִשְׁבָאִים</td><td class="bdb-id">BDB8390</td></tr>
 <tr><td><a href="../Entries_fr/BDB8391.html"><span class="hw">שׁבב</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB8391</td></tr>
 <tr><td><a href="../Entries_fr/BDB8393.html"><span class="hw">שׁבב</span></a></td><td class="col-lang">Hébreu</td><td class="pos"></td><td class="gloss"></td><td class="bdb-id">BDB8393</td></tr>
@@ -409,8 +417,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <tr><td><a href="../Entries_fr/BDB8714.html"><span class="hw">שְׁלוּחָה</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom féminin</td><td class="gloss">sarment, branche</td><td class="bdb-id">BDB8714</td></tr>
 <tr><td><a href="../Entries_fr/BDB8713.html"><span class="hw">שִׁלּוּחִים</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom [masculin] pluriel</td><td class="gloss">renvoi, cadeau de séparation</td><td class="bdb-id">BDB8713</td></tr>
 <tr><td><a href="../Entries_fr/BDB8734.html"><span class="hw">שָׁלוֺם</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom masculin</td><td class="gloss">plénitude, intégrité, bien-être, paix</td><td class="bdb-id">BDB8734</td></tr>
-<tr><td><a href="../Entries_fr/BDB8743.html"><span class="hw">שִׁלּוּם</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom
-        [masculin]</td><td class="gloss">rétribution</td><td class="bdb-id">BDB8743</td></tr>
+<tr><td><a href="../Entries_fr/BDB8743.html"><span class="hw">שִׁלּוּם</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom [masculin]</td><td class="gloss">rétribution</td><td class="bdb-id">BDB8743</td></tr>
 <tr><td><a href="../Entries_fr/BDB8745.html"><span class="hw">שַׁלּוּם</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre, masculin</td><td class="gloss">roi d&#x27;Israël du Nord</td><td class="bdb-id">BDB8745</td></tr>
 <tr><td><a href="../Entries_fr/BDB8746.html"><span class="hw">שַׁלּוּן</span></a></td><td class="col-lang">Hébreu</td><td class="pos">nom propre, masculin</td><td class="gloss">bâtisseur de muraille</td><td class="bdb-id">BDB8746</td></tr>
 <tr><td><a href="../Entries_fr/BDB8706.html"><span class="hw">שָׁלַח</span></a></td><td class="col-lang">Hébreu</td><td class="pos">verbe</td><td class="gloss">envoyer</td><td class="bdb-id">BDB8706</td></tr>

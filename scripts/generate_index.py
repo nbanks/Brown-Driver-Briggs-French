@@ -180,7 +180,7 @@ L10N = {
         'search_hint': 'La recherche ignore les voyelles hébraïques, les accents et la casse.',
         'label': 'Français',
         'col_word': 'Mot',
-        'col_pos': 'Cat.',
+        'col_pos': 'Catégorie',
         'col_gloss': 'Glose',
         'all_title': 'BDB Lexique — Français',
     },
@@ -200,7 +200,7 @@ L10N = {
         'search_hint': 'Search ignores Hebrew vowel points, accents and case.',
         'label': 'English',
         'col_word': 'Word',
-        'col_pos': 'POS',
+        'col_pos': 'Category',
         'col_gloss': 'Gloss',
         'all_title': 'BDB Lexicon — English',
     },
@@ -244,18 +244,21 @@ a:hover { text-decoration: underline; }
               margin-bottom: 0.4rem; }
 .search-box:focus { outline: none; border-color: var(--accent);
                     box-shadow: 0 0 0 3px var(--mark); }
-.search-hint { color: var(--faint); font-size: 0.8rem; margin-bottom: 1rem; }
+.search-hint { color: var(--faint); font-size: 0.8rem; }
+.toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper);
+           padding: 0.6rem 0 0.5rem; }
 
 /* Entry table */
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 2px solid var(--rule);
      font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
-     position: sticky; top: 0; background: var(--paper); z-index: 1; }
+     position: sticky; top: calc(var(--toolbar-h, 2px) - 2px); background: var(--paper); z-index: 1; }
 td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
 tr:hover td { background: var(--tint); }
 .hw { font-family: "SBL Hebrew", "Ezra SIL", "Cardo", "Arial Hebrew Scholar",
       "Times New Roman", serif; font-size: 1.3rem; direction: rtl; unicode-bidi: isolate; }
 .pos { color: var(--muted); font-size: 0.82rem; font-style: italic; }
+td.pos { max-width: 14rem; overflow-wrap: anywhere; }
 .gloss { color: var(--ink); }
 .bdb-id { color: var(--faint); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
 .count-info { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
@@ -272,6 +275,11 @@ SEARCH_JS = """\
 document.addEventListener('DOMContentLoaded', function() {
     var input = document.getElementById('search');
     if (!input) return;
+    var bar = document.getElementById('toolbar');
+    function place() {      // the column headings stick just below the search bar
+        document.documentElement.style.setProperty('--toolbar-h', bar.offsetHeight + 'px');
+    }
+    if (bar) { place(); window.addEventListener('resize', place); input.addEventListener('input', place); }
     var FINALS = {'\\u05da': '\\u05db', '\\u05dd': '\\u05de', '\\u05df': '\\u05e0',
                   '\\u05e3': '\\u05e4', '\\u05e5': '\\u05e6'};
     function norm(s) {
@@ -488,6 +496,17 @@ def sort_for_display(entries):
                                           e['num']))
 
 
+POS_LIMIT = 40
+
+
+def short_pos(text):
+    """The category as shown in the lists: cut at POS_LIMIT characters with "…"."""
+    text = ' '.join(text.split())
+    if len(text) <= POS_LIMIT:
+        return text
+    return text[:POS_LIMIT - 1].rstrip(' ,;[(') + '…'
+
+
 def entry_table(entries, lang, from_site=True):
     """Build an HTML table of entries, alphabetical, Hebrew before Aramaic.
 
@@ -497,7 +516,7 @@ def entry_table(entries, lang, from_site=True):
     rows = []
     for e in sort_for_display(entries):
         gloss = html.escape(entry_gloss(e, lang))
-        pos = html.escape(e[f'{lang}_pos'])
+        pos = html.escape(short_pos(e[f'{lang}_pos']))
         bdb = e['id']
         link = entry_link(bdb, lang, from_site)
         if e['head_word'].strip():
@@ -523,6 +542,14 @@ def entry_table(entries, lang, from_site=True):
     )
 
 
+def search_bar(s, placeholder):
+    """The search box, which stays at the top of the window while the list scrolls."""
+    return (f'<div class="toolbar" id="toolbar">'
+            f'<input type="text" id="search" class="search-box" placeholder="{s[placeholder]}">'
+            f'<p class="search-hint">{s["search_hint"]} <span id="result-count"></span></p>'
+            f'</div>')
+
+
 def generate_all_page(entries, lang):
     """Single page with all entries + search box."""
     s = L10N[lang]
@@ -530,9 +557,7 @@ def generate_all_page(entries, lang):
         nav_bar(lang, 'all')
         + f'<h1>{s["all_title"]}</h1>'
         + f'<p class="count-info">{len(entries):,} {s["subtitle_entries"]}</p>'
-        + f'<input type="text" id="search" class="search-box" '
-        + f'placeholder="{s["search_all"]}">'
-        + f'<p class="search-hint">{s["search_hint"]} <span id="result-count"></span></p>'
+        + search_bar(s, 'search_all')
         + entry_table(entries, lang)
     )
     return html_page(s['all_title'], body, include_search=True)
@@ -547,9 +572,7 @@ def generate_letter_page(entries, letter, letter_name, slug, lang):
         + f'<h1><span class="hw" style="font-size:1.4em">{letter}</span> '
         + f'{letter_name} — {s["label"]}</h1>'
         + f'<p class="count-info">{len(entries):,} {s["subtitle_entries"]}</p>'
-        + f'<input type="text" id="search" class="search-box" '
-        + f'placeholder="{s["search_short"]}">'
-        + f'<p class="search-hint">{s["search_hint"]} <span id="result-count"></span></p>'
+        + search_bar(s, 'search_short')
         + entry_table(entries, lang)
     )
     return html_page(title, body, include_search=True)
