@@ -26,8 +26,8 @@ What is kept and what is not:
   cited words in the verse the lexicon names, as often as other books do).
 
 The output files have the form
-    BDBBible.add("Gen", {"1": ["verse 1", "verse 2", ...], "2": [...]});
-so that they load with a plain <script> tag, which also works from a local folder.
+    BDBBible.add("Gen", {"1": [["verse 1", "lemmas"], ["verse 2", "lemmas"], ...], "2": [...]});
+where "lemmas" gives each word's Strong's number (see verse_parts), so that they load with a plain <script> tag, which also works from a local folder.
 """
 import argparse
 import json
@@ -59,16 +59,34 @@ def clean(word):
     return unicodedata.normalize("NFC", w)
 
 
-def verse_text(verse):
-    """The text of one <verse> element as a single string."""
+def strong(lemma):
+    """The main Strong's number of an OSHB lemma, or "-".
+
+    OSHB writes lemmas such as "c/b/3605" (prefix morphemes, then the word) or
+    "1254 a" (a letter tells homographs apart). The number of the last morpheme is
+    the word's own; prefixes (and, c, b, d ...) are ignored."""
+    last = (lemma or "").split("/")[-1]
+    m = re.match(r"\d+", last.strip())
+    return m.group(0) if m else "-"
+
+
+def verse_parts(verse):
+    """(text, lemmas) of one <verse> element.
+
+    text is the verse as one string. lemmas holds one Strong's number for each
+    displayed word, in order: words are the pieces of the text between spaces and
+    maqafs, and a qere (the "[...]" part) counts as one piece, its words' numbers
+    joined with "+". The pane uses them to mark the words of the entry's lexeme."""
     out = []
+    lem = []
     after_maqaf = True        # no space before the first word, nor after a maqaf
 
-    def word(text):
+    def word(text, lemma):
         nonlocal after_maqaf
         text = clean(text)
         if not text:
             return
+        lem.append(strong(lemma))
         if not after_maqaf:
             out.append(" ")
         out.append(text)
@@ -77,7 +95,7 @@ def verse_text(verse):
     for el in verse:
         tag = el.tag.replace(NS, "")
         if tag == "w":
-            word("".join(el.itertext()))
+            word("".join(el.itertext()), el.get("lemma"))
         elif tag == "seg":
             kind = el.get("type")
             if kind == "x-maqqef":
@@ -88,16 +106,22 @@ def verse_text(verse):
         elif tag == "note" and el.get("type") == "variant":
             for rdg in el.iter(NS + "rdg"):
                 if rdg.get("type") == "x-qere":
-                    q = " ".join(clean("".join(w.itertext())) for w in rdg.iter(NS + "w"))
-                    q = q.strip()
+                    ws = list(rdg.iter(NS + "w"))
+                    q = " ".join(clean("".join(w.itertext())) for w in ws).strip()
                     if q:
                         out.append(" [" + q + "]")
+                        lem.append("+".join(strong(w.get("lemma")) for w in ws))
                         after_maqaf = False
-    return "".join(out).replace(" " + SOF_PASUQ, SOF_PASUQ)
+    return "".join(out).replace(" " + SOF_PASUQ, SOF_PASUQ), " ".join(lem)
+
+
+def verse_text(verse):
+    """The text of one <verse> element as a single string."""
+    return verse_parts(verse)[0]
 
 
 def book_verses(xml_path):
-    """{chapter: [verse strings]} for one OSHB file. Fails if numbering has gaps."""
+    """{chapter: [[text, lemmas], ...]} for one OSHB file. Fails if numbering has gaps."""
     root = ET.parse(xml_path).getroot()
     chapters = {}
     for v in root.iter(NS + "verse"):
@@ -105,7 +129,7 @@ def book_verses(xml_path):
         if not osis:
             continue
         _, c, n = osis.split(".")
-        chapters.setdefault(int(c), {})[int(n)] = verse_text(v)
+        chapters.setdefault(int(c), {})[int(n)] = list(verse_parts(v))
     out = {}
     for c in sorted(chapters):
         verses = chapters[c]

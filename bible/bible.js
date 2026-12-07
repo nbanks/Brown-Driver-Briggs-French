@@ -5,12 +5,14 @@
   Hebrew text of the verse (Open Scriptures Hebrew Bible, the Westminster Leningrad
   Codex, CC BY 4.0). The pane stays open, showing the same verse, until the reader
   clicks another reference or closes it (the x button or the Escape key). It does
-  not close when the reader clicks elsewhere or scrolls, and it reopens on the next
-  entry visited in the same tab.
+  not close when the reader clicks elsewhere or scrolls. It does not carry over to
+  other entries.
 
   The text is in one small file per book (Gen.js, Exod.js ...), loaded on first use
   with a plain <script> tag, so it also works when the pages are opened from a local
-  folder. Built by scripts/build_bible_data.py.
+  folder. Built by scripts/build_bible_data.py. Each verse is [text, lemmas]: the
+  lemmas are OSHB Strong's numbers, one per word, used to mark the words of the
+  entry's own lexeme (the numbers in the entry's title line) in any inflected form.
 
   A link such as entry.html#v=Gen.44.19 (or #v=Gen.44.19-21) opens the pane on load.
 */
@@ -24,7 +26,6 @@
     'Song', 'Isa', 'Jer', 'Lam', 'Ezek', 'Dan', 'Hos', 'Joel', 'Amos', 'Obad', 'Jonah',
     'Mic', 'Nah', 'Hab', 'Zeph', 'Hag', 'Zech', 'Mal'];
   var MAX_VERSES = 8;
-  var STORE_KEY = 'bdb-verse-pane';
   var FR = /\/Entries_fr\//.test(location.pathname);
   var T = FR ? {
     close: 'Fermer', prev: 'Verset précédent', next: 'Verset suivant',
@@ -101,13 +102,35 @@
     return h ? skeleton(h.textContent) : '';
   }
 
-  function verseHtml(text, target) {
-    var parts = text.split(/(\[[^\]]*\]| |־)/);
-    return parts.map(function (p) {
-      if (p === ' ' || p === '־' || p === '') return p;
-      var isQere = p.charAt(0) === '[';
-      var sk = skeleton(p);
-      var hit = target && sk && (sk === target || (target.length >= 3 && sk.indexOf(target) >= 0));
+  // The Strong's numbers of the entry (from its title line), for matching by lemma.
+  function entryNumbers() {
+    var out = {}, n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('h1 entry'), function (e) {
+      var m = /^sn\('H(\d+)/.exec(e.getAttribute('onclick') || '');
+      if (m) { out[m[1]] = true; n++; }
+    });
+    return n ? out : null;
+  }
+
+  // One verse as HTML. Words whose OSHB lemma is one of the entry's numbers are marked,
+  // whatever their inflection. When the verse has no such word (or the entry has no
+  // number) the cited word is looked for by its consonants instead.
+  function verseHtml(text, lemmas, target, nums) {
+    var parts = text.split(/(\[[^\]]*\]| |־)/), lem = (lemmas || '').split(' '), i = 0, tokens = [];
+    parts.forEach(function (p) {
+      if (p === ' ' || p === '־' || p === '' || p === '׃') { tokens.push(null); return; }
+      var ls = (lem[i++] || '-').split('+'), hit = false;
+      if (nums) ls.forEach(function (l) { if (nums[l]) hit = true; });
+      tokens.push(hit);
+    });
+    var byLemma = tokens.indexOf(true) >= 0;
+    return parts.map(function (p, k) {
+      if (tokens[k] === null) return p;
+      var isQere = p.charAt(0) === '[', hit = tokens[k];
+      if (!byLemma) {
+        var sk = skeleton(p);
+        hit = !!(target && sk && (sk === target || (target.length >= 3 && sk.indexOf(target) >= 0)));
+      }
       var cls = (isQere ? 'bp-qere' : '') + (hit ? ' bp-hit' : '');
       return cls ? '<span class="' + cls.trim() + '">' + escapeHtml(p) + '</span>' : escapeHtml(p);
     }).join('');
@@ -126,10 +149,10 @@
     '#bdb-pane .bp-inner{box-sizing:border-box;width:100%;max-width:46rem;margin:0 auto;padding:.45rem 1.25rem .55rem;' +
     'display:flex;flex-direction:column;min-height:0}' +
     '#bdb-pane .bp-bar{display:flex;align-items:center;gap:.4rem;font-size:.8rem}' +
-    '#bdb-pane .bp-title{flex:1;font-weight:700;letter-spacing:.02em;color:var(--link,#285a8c);unicode-bidi:isolate}' +
+    '#bdb-pane .bp-title{flex:1;font-weight:700;letter-spacing:.02em;color:var(--link,#2a6db0);unicode-bidi:isolate}' +
     '#bdb-pane button{font:inherit;line-height:1;min-width:1.9rem;height:1.9rem;border:1px solid var(--rule,#d8d3c6);' +
     'border-radius:.35rem;background:var(--paper,#fbfaf6);color:var(--ink,#1d2126);cursor:pointer;padding:0 .4rem}' +
-    '#bdb-pane button:hover:not([disabled]){border-color:var(--accent,#8c3a14)}' +
+    '#bdb-pane button:hover:not([disabled]){border-color:var(--accent,#1f4e79)}' +
     '#bdb-pane button[disabled]{opacity:.35;cursor:default}' +
     '#bdb-pane .bp-text{overflow:auto;margin:.35rem 0 .2rem;direction:rtl;text-align:right;' +
     'font-family:var(--hebrew,"SBL Hebrew","Ezra SIL","Cardo","Arial Hebrew Scholar","Times New Roman",serif);' +
@@ -138,14 +161,14 @@
     '#bdb-pane .bp-n{font-family:system-ui,-apple-system,sans-serif;font-size:.62em;color:var(--muted,#6a6f76);' +
     'direction:ltr;unicode-bidi:isolate;margin-left:.45em;vertical-align:.45em}' +
     '#bdb-pane .bp-qere{font-size:.8em;color:var(--muted,#6a6f76)}' +
-    '#bdb-pane .bp-hit{background:rgba(214,160,40,.32);border-radius:.2em}' +
+    '#bdb-pane .bp-hit{background:var(--mark,rgba(42,109,176,.2));border-radius:.2em}' +
     '#bdb-pane .bp-msg{direction:ltr;text-align:left;font-family:system-ui,-apple-system,sans-serif;font-size:.95rem;' +
     'color:var(--muted,#6a6f76);margin:.5rem 0}' +
     '#bdb-pane .bp-foot{font-size:.68rem;color:var(--faint,#9a9ea4)}' +
     '#bdb-pane .bp-foot a{color:inherit}' +
     'body.bp-padded{padding-bottom:calc(var(--bp-h,0px) + 1rem)!important}' +
     'ref[role=button]{cursor:pointer}ref[role=button]:hover{text-decoration:underline;text-decoration-style:dotted}' +
-    'ref[role=button]:focus-visible{outline:2px solid var(--link,#285a8c);outline-offset:1px;border-radius:.15em}';
+    'ref[role=button]:focus-visible{outline:2px solid var(--link,#2a6db0);outline-offset:1px;border-radius:.15em}';
 
   function build() {
     if (pane) return;
@@ -177,7 +200,6 @@
 
   function close() {
     state = null;
-    try { sessionStorage.removeItem(STORE_KEY); } catch (e) {}
     if (!pane) return;
     pane.classList.remove('bp-open');
     document.body.classList.remove('bp-padded');
@@ -221,15 +243,14 @@
       if (!ok) { show('<div class="bp-msg">' + escapeHtml(T.failed) + '</div>'); pad(); return; }
       var chapters = store[s.book], verses = span(s, chapters);
       if (!verses.length) { show('<div class="bp-msg">' + escapeHtml(T.noVerse) + '</div>'); pad(); reveal(refEl); return; }
-      var target = s.target;
+      var target = s.target, nums = entryNumbers();
       show(verses.map(function (cv) {
-        var n = (cv[0] !== s.c1 ? cv[0] + ':' : '') + cv[1];
-        return '<span class="bp-v"><span class="bp-n">' + n + '</span>' + verseHtml(chapters[String(cv[0])][cv[1] - 1], target) + '</span>';
+        var n = (cv[0] !== s.c1 ? cv[0] + ':' : '') + cv[1], vs = chapters[String(cv[0])][cv[1] - 1];
+        return '<span class="bp-v"><span class="bp-n">' + n + '</span>' + verseHtml(vs[0], vs[1], target, nums) + '</span>';
       }).join(''));
       prevBtn.disabled = !neighbour(s, -1, chapters); nextBtn.disabled = !neighbour(s, 1, chapters);
       pad(); reveal(refEl);
     });
-    try { sessionStorage.setItem(STORE_KEY, JSON.stringify({ r: s.book + '.' + s.c1 + '.' + s.v1 + '-' + s.c2 + '.' + s.v2, t: s.target })); } catch (e) {}
   }
 
   // The verse before or after the first or last verse shown (crossing chapters).
@@ -294,12 +315,6 @@
       var c2 = hash[4] ? parseInt(hash[4], 10) : parseInt(hash[2], 10);
       from = { book: hash[1], c1: parseInt(hash[2], 10), v1: parseInt(hash[3], 10),
                c2: c2, v2: hash[5] ? parseInt(hash[5], 10) : parseInt(hash[3], 10), target: '' };
-    } else {
-      try {
-        var saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null');
-        var m = saved && /^(\w+)\.(\d+)\.(\d+)-(\d+)\.(\d+)$/.exec(saved.r);
-        if (m) from = { book: m[1], c1: +m[2], v1: +m[3], c2: +m[4], v2: +m[5], target: saved.t || '' };
-      } catch (e) {}
     }
     if (from) render(from, null);
   }

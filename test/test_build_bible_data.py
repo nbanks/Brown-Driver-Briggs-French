@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from scripts.build_bible_data import NS, book_verses, clean, js_file, verse_text
+from scripts.build_bible_data import NS, book_verses, clean, js_file, strong, verse_parts, verse_text
 
 OSIS = '<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace"><osisText><div type="book">%s</div></osisText></osis>'
 
@@ -56,8 +56,8 @@ def test_book_verses_and_output_format(tmp_path):
     p = tmp_path / "Gen.xml"
     p.write_text(OSIS % xml, encoding="utf-8")
     chapters = book_verses(p)
-    assert chapters == {1: ["אֵת", "אֵת"]}
-    assert js_file("Gen", chapters) == 'BDBBible.add("Gen",{"1":["אֵת","אֵת"]});\n'
+    assert chapters == {1: [["אֵת", "-"], ["אֵת", "-"]]}
+    assert js_file("Gen", chapters) == 'BDBBible.add("Gen",{"1":[["אֵת","-"],["אֵת","-"]]});\n'
 
 
 def test_a_gap_in_verse_numbers_is_an_error(tmp_path):
@@ -66,3 +66,20 @@ def test_a_gap_in_verse_numbers_is_an_error(tmp_path):
     p.write_text(OSIS % xml, encoding="utf-8")
     with pytest.raises(ValueError):
         book_verses(p)
+
+
+def test_strong_numbers_ignore_prefixes_and_letter_suffixes():
+    assert strong("c/b/3605") == "3605"
+    assert strong("d/776") == "776"
+    assert strong("1254 a") == "1254"
+    assert strong("") == "-" and strong(None) == "-"
+
+
+def test_lemmas_follow_the_displayed_words():
+    v = verse('<w lemma="b/7225">בְּ/רֵאשִׁית</w><w lemma="1254 a">בָּרָא</w><seg type="x-maqqef">־</seg>'
+              '<w lemma="430">אֱלֹהִים</w><w type="x-ketiv" lemma="3318">הוצא</w>'
+              '<note type="variant"><rdg type="x-qere"><w lemma="d/3318">הַיְצֵא</w></rdg></note>'
+              '<seg type="x-sof-pasuq">׃</seg>')
+    text, lemmas = verse_parts(v)
+    assert text == "בְּרֵאשִׁית בָּרָא־אֱלֹהִים הוצא [הַיְצֵא]׃"
+    assert lemmas == "7225 1254 430 3318 3318"
