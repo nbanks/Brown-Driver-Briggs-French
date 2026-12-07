@@ -4,68 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BDB Lexique — Français</title>
-<style>* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-       background: #fafaf9; color: #1c1917; line-height: 1.5; }
-.container { max-width: 960px; margin: 0 auto; padding: 1.5em 1em; }
-h1 { font-size: 1.6em; margin-bottom: 0.3em; color: #292524; }
-h2 { font-size: 1.2em; margin: 1em 0 0.5em; color: #44403c; }
-.subtitle { color: #78716c; font-size: 0.95em; margin-bottom: 1.2em; }
-a { color: #2563eb; text-decoration: none; }
+<style>:root { --paper:#fbfaf6; --ink:#1d2126; --muted:#6a6f76; --faint:#9a9ea4; --rule:#e3dfd5;
+        --tint:#f1eee6; --accent:#8c3a14; --link:#285a8c; --card:#fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper:#17191c; --ink:#e6e3dc; --muted:#a3a8ae; --faint:#70757b; --rule:#33363b;
+          --tint:#212428; --accent:#e0a06c; --link:#8db6e0; --card:#1e2124; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); }
+body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+       background: var(--paper); color: var(--ink); line-height: 1.55; }
+.container { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+h1 { font-family: "Charter", "Iowan Old Style", Georgia, serif; font-size: 1.9rem;
+     font-weight: 600; margin-bottom: 0.3rem; color: var(--ink); }
+h2 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+     margin: 1.6rem 0 0.6rem; color: var(--muted); }
+.subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.2rem; }
+a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.nav { margin-bottom: 1.5em; font-size: 0.9em; }
-.nav a { margin-right: 0.8em; }
+.nav { margin-bottom: 1.4rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--rule);
+       font-size: 0.9rem; color: var(--faint); }
+.nav a { margin-right: 0.5rem; }
 
 /* Alphabet grid */
-.alpha-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 1em 0; }
+.alpha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr));
+              gap: 0.6rem; margin: 1rem 0; }
 .alpha-card { display: flex; flex-direction: column; align-items: center;
-              padding: 10px 14px; border: 1px solid #d6d3d1; border-radius: 8px;
-              background: #fff; text-decoration: none !important; color: #1c1917;
-              min-width: 70px; transition: box-shadow 0.15s, border-color 0.15s; }
-.alpha-card:hover { border-color: #2563eb; box-shadow: 0 2px 8px rgba(37,99,235,0.12); }
-.alpha-letter { font-size: 1.8em; direction: rtl; unicode-bidi: isolate; }
-.alpha-name { font-size: 0.75em; color: #78716c; }
-.alpha-count { font-size: 0.7em; color: #a8a29e; margin-top: 2px; }
+              padding: 0.7rem 0.4rem; border: 1px solid var(--rule); border-radius: 0.6rem;
+              background: var(--card); text-decoration: none !important; color: var(--ink);
+              transition: border-color 0.15s, transform 0.15s; }
+.alpha-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.alpha-letter { font-family: "SBL Hebrew", "Ezra SIL", "Cardo", "Arial Hebrew Scholar",
+                "Times New Roman", serif; font-size: 2rem; line-height: 1.3; color: var(--accent);
+                direction: rtl; unicode-bidi: isolate; }
+.alpha-name { font-size: 0.78rem; color: var(--ink); }
+.alpha-count { font-size: 0.7rem; color: var(--faint); font-variant-numeric: tabular-nums; }
 
 /* Search */
-.search-box { width: 100%; padding: 8px 12px; font-size: 1em; border: 1px solid #d6d3d1;
-              border-radius: 6px; margin-bottom: 1em; }
-.search-box:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+.search-box { width: 100%; padding: 0.6rem 0.9rem; font-size: 1rem; color: var(--ink);
+              background: var(--card); border: 1px solid var(--rule); border-radius: 0.5rem;
+              margin-bottom: 0.4rem; }
+.search-box:focus { outline: none; border-color: var(--accent);
+                    box-shadow: 0 0 0 3px rgba(140,58,20,0.15); }
+.search-hint { color: var(--faint); font-size: 0.8rem; margin-bottom: 1rem; }
 
 /* Entry table */
 table { width: 100%; border-collapse: collapse; }
-th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #d6d3d1;
-     font-size: 0.8em; color: #78716c; text-transform: uppercase; letter-spacing: 0.05em;
-     position: sticky; top: 0; background: #fafaf9; z-index: 1; }
-td { padding: 5px 8px; border-bottom: 1px solid #e7e5e4; vertical-align: top; }
-tr:hover { background: #f5f5f4; }
-.hw { font-size: 1.15em; direction: rtl; unicode-bidi: isolate; }
-.pos { color: #78716c; font-size: 0.85em; font-style: italic; }
-.gloss { color: #292524; }
-.bdb-id { color: #a8a29e; font-size: 0.8em; }
-.count-info { color: #78716c; font-size: 0.9em; margin-bottom: 1em; }
-.lang-header td { background: #f5f5f4; color: #44403c;
-    font-weight: 600; font-size: 0.85em; text-transform: uppercase;
-    letter-spacing: 0.05em; padding: 8px 8px;
-    border-top: 1px solid #d6d3d1; border-bottom: 1px solid #d6d3d1; }
-.lang-header:hover td { background: #f5f5f4; }
+th { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 2px solid var(--rule);
+     font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
+     position: sticky; top: 0; background: var(--paper); z-index: 1; }
+td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+tr:hover td { background: var(--tint); }
+.hw { font-family: "SBL Hebrew", "Ezra SIL", "Cardo", "Arial Hebrew Scholar",
+      "Times New Roman", serif; font-size: 1.3rem; direction: rtl; unicode-bidi: isolate; }
+.pos { color: var(--muted); font-size: 0.82rem; font-style: italic; }
+.gloss { color: var(--ink); }
+.bdb-id { color: var(--faint); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.count-info { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+.lang-header td { background: var(--tint); color: var(--muted); font-weight: 600;
+    font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 0.5rem 0.6rem; border-top: 1px solid var(--rule); }
+.lang-header:hover td { background: var(--tint); }
+@media (max-width: 40rem) { .bdb-id, th:nth-child(2) { display: none; } }
 </style>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     var input = document.getElementById('search');
     if (!input) return;
-    var rows = document.querySelectorAll('tbody tr');
+    var FINALS = {'\u05da': '\u05db', '\u05dd': '\u05de', '\u05df': '\u05e0',
+                  '\u05e3': '\u05e4', '\u05e5': '\u05e6'};
+    function norm(s) {
+        return s.normalize('NFD')
+                .replace(/[\u0591-\u05c7]/g, '')      // Hebrew points, cantillation, maqaf
+                .replace(/[\u0300-\u036f]/g, '')      // Latin accents
+                .replace(/[\u05da\u05dd\u05df\u05e3\u05e5]/g, function(c) { return FINALS[c]; })
+                .toLowerCase();
+    }
+    var rows = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+    var found = document.getElementById('result-count');
+    var total = rows.filter(function(r) { return !r.classList.contains('lang-header'); }).length;
+    rows.forEach(function(r) { r._text = norm(r.textContent); });
     input.addEventListener('input', function() {
-        var q = this.value.toLowerCase();
+        var terms = norm(this.value).split(/\s+/).filter(Boolean);
+        var shown = 0;
         rows.forEach(function(r) {
-            // Always keep language section headers visible
-            if (r.classList.contains('lang-header')) {
-                r.style.display = '';
-                return;
-            }
-            r.style.display = r.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+            if (r.classList.contains('lang-header')) { r.style.display = ''; return; }
+            var ok = terms.every(function(t) { return r._text.indexOf(t) >= 0; });
+            r.style.display = ok ? '' : 'none';
+            if (ok) shown++;
         });
+        if (found) found.textContent = terms.length ? shown + ' / ' + total : '';
     });
 });
 </script>
@@ -73,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </head>
 <body>
 <div class="container">
-<div class="nav"><a href="index_fr.html">Index</a> | <a href="index_fr_all.html">Toutes les entrées</a> | <a href="index_en_all.html">English</a></div><h1>BDB Lexique — Français</h1><p class="count-info">10,022 entrées</p><input type="text" id="search" class="search-box" placeholder="Rechercher mot, glose ou numéro BDB..."><table><thead><tr><th>Mot</th><th>ID</th><th>Cat.</th><th>Glose</th></tr></thead><tbody>
+<div class="nav"><a href="index_fr.html">Index</a> | <a href="index_fr_all.html">Toutes les entrées</a> | <a href="index_en_all.html">English</a></div><h1>BDB Lexique — Français</h1><p class="count-info">10,022 entrées</p><input type="text" id="search" class="search-box" placeholder="Rechercher mot, glose ou numéro BDB..."><p class="search-hint">La recherche ignore les voyelles hébraïques, les accents et la casse. <span id="result-count"></span></p><table><thead><tr><th>Mot</th><th>ID</th><th>Cat.</th><th>Glose</th></tr></thead><tbody>
 <tr class="lang-header"><td colspan="4">Hébreu biblique</td></tr>
 <tr><td><a href="../Entries_fr/BDB1.html"><span class="hw">א</span></a></td><td class="bdb-id">BDB1</td><td class="pos"></td><td class="gloss">Aleph, première lettre</td></tr>
 <tr><td><a href="../Entries_fr/BDB3.html"><span class="hw">אֵב</span></a></td><td class="bdb-id">BDB3</td><td class="pos">nom [masculin]</td><td class="gloss">fraîcheur, vert frais</td></tr>
