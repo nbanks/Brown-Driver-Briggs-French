@@ -47,8 +47,8 @@ HEBREW_ALPHABET = [
     ('צ', 'Tsade',   'tsade'),
     ('ק', 'Qof',     'qof'),
     ('ר', 'Resh',    'resh'),
-    ('שׁ', 'Shin',    'shin'),
     ('שׂ', 'Sin',     'sin'),
+    ('שׁ', 'Shin',    'shin'),
     ('ת', 'Tav',     'tav'),
 ]
 
