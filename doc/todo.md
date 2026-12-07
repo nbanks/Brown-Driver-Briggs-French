@@ -168,3 +168,18 @@ BDB8502 chunk 1/6   81KB stem
 - Post-pipeline improvement ideas (Latin glosses, review backlog, site
   features, …) are catalogued in `doc/improvements.md`; the Latin/German
   finder is `scripts/find_latin.py`
+
+## Open items (added 2026-12-06 by Jacques Boulet, who now oversees the repo)
+
+- [ ] **Trouble cases: references that name a verse that does not exist.** 25 in
+      chapter 1 are listed with candidate corrections in `doc/reference-check.md`;
+      the other ~1,060 of the 1,089 flagged are not yet sorted (many are Ben Sira
+      cited under "Eccl", or English/Hebrew verse numbering). A wrongly read book
+      can leave neighbouring references valid-looking, so each needs the printed
+      page. Do these with the owner's review, not in bulk.
+- [ ] BDB3494: the printed text has a final "l. 8" after ימה that the data lost.
+- [ ] Click a Bible reference to see the Hebrew text (Open Scriptures Hebrew Bible,
+      CC BY 4.0). Needs a verse-numbering map for the books where BDB follows the
+      English Bible (Psalm titles, Joel, Malachi, Numbers, 1 Kings, Jonah...).
+- [ ] The three working folders `Entries_txt_fr_bad/`, `json_output_fr_bad/` and
+      `json_output.fr/` look like leftovers: confirm with Nathan before removing.
