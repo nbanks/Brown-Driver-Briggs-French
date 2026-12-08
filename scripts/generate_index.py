@@ -24,6 +24,9 @@ import html
 import unicodedata
 from pathlib import Path
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cross_references  # noqa: E402
+
 SITE_DIR = 'site'
 
 # Hebrew alphabet: (letter, conventional name, latin slug for filenames)
@@ -170,10 +173,14 @@ L10N = {
         'col_lang': 'Langue',
         'note': 'Note',
         'lang_short': {0: 'Hébreu', 1: 'Araméen'},
+        'xref': 'renvoi',
+        'see': 'voir',
+        'xref_count': 'renvois',
         'subtitle_prefix': '',
         'subtitle_entries': 'entrées',
         'all_link': 'Toutes les entrées',
         'by_letter': 'Par lettre hébraïque',
+        'aramaic_intro': 'Introduction à l’araméen biblique',
         'other_lang': 'English',
         'search_all': 'Rechercher mot, glose ou numéro BDB...',
         'search_short': 'Rechercher...',
@@ -190,10 +197,14 @@ L10N = {
         'col_lang': 'Language',
         'note': 'Note',
         'lang_short': {0: 'Hebrew', 1: 'Aramaic'},
+        'xref': 'cross-reference',
+        'see': 'see',
+        'xref_count': 'cross-references',
         'subtitle_prefix': '',
         'subtitle_entries': 'entries',
         'all_link': 'All entries',
         'by_letter': 'By Hebrew Letter',
+        'aramaic_intro': 'Introduction to Biblical Aramaic',
         'other_lang': 'Français',
         'search_all': 'Search headword, gloss, or BDB number...',
         'search_short': 'Search...',
@@ -421,6 +432,53 @@ def load_entries():
     return entries
 
 
+UNDER_ROOT = 40      # how far after a root its derivatives can stand
+
+
+def load_cross_references(entries):
+    """Rows for the unnumbered cross-references (see cross_references.py).
+
+    Each is shaped like an entry, with 'see' holding the target as printed and 'num'
+    the entry the row leads to."""
+    texts = {}
+    for e in entries:
+        try:
+            with open(f'Entries/{e["id"]}.html', encoding='utf-8') as f:
+                texts[e['num']] = f.read()
+        except OSError:
+            pass
+    resolver = cross_references.Resolver(
+        (e['num'], e['language'], e['head_word'], cross_references.numeral(texts.get(e['num'], '')),
+         e['en_pos'].startswith('verb'))
+        for e in entries)
+    # A word that has its own numbered entry just under the target needs no row.
+    own = {}
+    for e in entries:
+        own.setdefault((e['language'], cross_references.pointed(e['head_word'])), []).append(e['num'])
+    rows, seen = [], set()
+    for e in entries:
+        for ref in cross_references.references(texts.get(e['num'], '')):
+            word, num, target, unum, under = ref
+            shown = target or under
+            if shown:
+                n = num if target else unum
+                shown = f'{n}. {shown}' if n else shown
+            dest = resolver.resolve(e['language'], ref, e['num'])
+            key = (e['language'], word, shown, dest)
+            # An entry that is itself just this cross-reference is already listed.
+            nearby = own.get((e['language'], cross_references.pointed(word)), [])
+            if key in seen or any(0 <= n - dest <= UNDER_ROOT for n in nearby):
+                continue
+            seen.add(key)
+            rows.append({
+                'id': f'BDB{dest}', 'num': dest, 'head_word': word,
+                'first_letter': extract_first_letter(word),
+                'language': e['language'], 'sort_key': alphabetic_key(word),
+                'see': shown,
+            })
+    return rows
+
+
 def entry_gloss(entry, lang):
     """Short gloss for display: primary if available, else truncated description."""
     primary = entry[f'{lang}_primary']
@@ -521,8 +579,14 @@ def entry_table(entries, lang, from_site=True):
     s = L10N[lang]
     rows = []
     for e in sort_for_display(entries):
-        gloss = html.escape(entry_gloss(e, lang))
-        pos = html.escape(short_pos(e[f'{lang}_pos']))
+        if 'see' in e:          # a cross-reference
+            pos = s['xref']
+            gloss = s['see']
+            if e['see']:
+                gloss += f' <span class="hw" lang="he">{html.escape(e["see"])}</span>'
+        else:
+            gloss = html.escape(entry_gloss(e, lang))
+            pos = html.escape(short_pos(e[f'{lang}_pos']))
         bdb = e['id']
         link = entry_link(bdb, lang, from_site)
         if e['head_word'].strip():
@@ -548,6 +612,15 @@ def entry_table(entries, lang, from_site=True):
     )
 
 
+def count_line(rows, s):
+    """The number of entries and of cross-references in a list."""
+    refs = sum('see' in r for r in rows)
+    text = f'{len(rows) - refs:,} {s["subtitle_entries"]}'
+    if refs:
+        text += f' + {refs:,} {s["xref_count"]}'
+    return f'<p class="count-info">{text}</p>'
+
+
 def search_bar(s, placeholder):
     """The search box, which stays at the top of the window while the list scrolls."""
     return (f'<div class="toolbar" id="toolbar">'
@@ -562,7 +635,7 @@ def generate_all_page(entries, lang):
     body = (
         nav_bar(lang, 'all')
         + f'<h1>{s["all_title"]}</h1>'
-        + f'<p class="count-info">{len(entries):,} {s["subtitle_entries"]}</p>'
+        + count_line(entries, s)
         + search_bar(s, 'search_all')
         + entry_table(entries, lang)
     )
@@ -577,7 +650,7 @@ def generate_letter_page(entries, letter, letter_name, slug, lang):
         nav_bar(lang, slug)
         + f'<h1><span class="hw" style="font-size:1.4em">{letter}</span> '
         + f'{letter_name} — {s["label"]}</h1>'
-        + f'<p class="count-info">{len(entries):,} {s["subtitle_entries"]}</p>'
+        + count_line(entries, s)
         + search_bar(s, 'search_short')
         + entry_table(entries, lang)
     )
@@ -617,6 +690,7 @@ def generate_index_page(entries, lang, letter_counts, from_site=True):
 <div class="alpha-grid">
 {''.join(cards)}
 </div>
+<p><a href="{entry_link(f'BDB{ARAMAIC_START}', lang, from_site)}#intro">{s['aramaic_intro']}</a></p>
 """
     return html_page(s['title'], body, theme='../theme.css' if from_site else 'theme.css')
 
@@ -634,6 +708,13 @@ def main():
         by_letter.setdefault(ch, []).append(e)
 
     letter_counts = {ch: len(lst) for ch, lst in by_letter.items()}
+
+    # Cross-references go in the lists, but are not counted as entries.
+    refs = load_cross_references(entries)
+    print(f'Found {len(refs)} cross-references.')
+    refs_by_letter = {}
+    for r in refs:
+        refs_by_letter.setdefault(r['first_letter'], []).append(r)
 
     # site/index_fr.html and site/index_en.html
     for lang in ('fr', 'en'):
@@ -655,7 +736,7 @@ def main():
         fname = f'{SITE_DIR}/index_{lang}_all.html'
         print(f'Writing {fname}')
         with open(fname, 'w') as f:
-            f.write(generate_all_page(entries, lang))
+            f.write(generate_all_page(entries + refs, lang))
 
     # Per-letter pages
     for letter, name, slug in HEBREW_ALPHABET:
@@ -667,7 +748,8 @@ def main():
             print(f'Writing {fname} ({len(letter_entries)} entries)')
             with open(fname, 'w') as f:
                 f.write(generate_letter_page(
-                    letter_entries, letter, name, slug, lang
+                    letter_entries + refs_by_letter.get(letter, []),
+                    letter, name, slug, lang
                 ))
 
     # Entries with non-standard first chars

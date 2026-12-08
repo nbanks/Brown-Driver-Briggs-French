@@ -52,7 +52,7 @@ and the `llm_verify_*` files (results of the automatic checks).
 
 `scripts/` holds the tools that split entries, validate the HTML and JSON,
 check that the Hebrew text was preserved, run the automatic verification, and
-generate the website (`generate_index.py` for the index pages, `build_nav_data.py` for the entry navigation, `build_bible_data.py` for the Hebrew verses). `test/` holds their tests. To run them:
+generate the website (`generate_index.py` for the index pages, `build_nav_data.py` for the entry navigation, `build_bible_data.py` for the Hebrew verses; the index pages also list the unnumbered cross-references, read by `cross_references.py`). `test/` holds their tests. To run them:
 
 ```bash
 pip install -r requirements.txt
