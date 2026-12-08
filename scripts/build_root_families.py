@@ -88,15 +88,41 @@ def strongs_of_entries(entries):
     return out
 
 
-def families(entries, sources, strongs, overrides):
-    """Returns ({number: root head number}, [moves])."""
+LETTER_HEADING = re.compile('<big>\\s*[\u05d0-\u05ea][\u05c1\u05c2]?\\s*</big>|<big>\u05ea,\u05ea\u05bc</big>')
+
+
+def letter_openings(entries, folder='Entries'):
+    """The numbers of the entries whose file opens a letter of the alphabet."""
+    found = set()
+    for e in entries:
+        path = f'{folder}/BDB{e["num"]}.html'
+        if os.path.exists(path):
+            with open(path, encoding='utf-8') as f:
+                if LETTER_HEADING.search(f.read()):
+                    found.add(e['num'])
+    return found
+
+
+def families(entries, sources, strongs, overrides, openings=()):
+    """Returns ({number: root head number}, [moves]).
+
+    A family never runs past the start of a letter (so never from the Hebrew part
+    into the Aramaic), and an article about a letter itself stands alone."""
     entries = sorted(entries, key=lambda e: e['num'])
     info = {e['num']: e for e in entries}
     head_of, cur = {}, None
+    section = {}
+    start = 0
     for e in entries:
-        if is_head(e['head_word'], e['en_pos']) or cur is None:
+        opening = e['num'] in openings
+        if opening:
+            start = e['num']
+        section[e['num']] = start
+        if opening or is_head(e['head_word'], e['en_pos']) or cur is None:
             cur = e['num']
         head_of[e['num']] = cur
+        if opening and not e['en_pos'] and len(gi.alphabetic_key(e['head_word'])) == 1:
+            cur = None
     by_strong = defaultdict(list)
     for n, ss in strongs.items():
         for s in ss:
@@ -118,7 +144,7 @@ def families(entries, sources, strongs, overrides):
             # the candidate nearest in the print
             m = min(targets, key=lambda t: abs(t - n))
             if base[m] != base[n]:
-                near = abs(base[m] - base[n]) <= NEAR
+                near = abs(base[m] - base[n]) <= NEAR and section[m] == section[n]
                 if near:
                     head_of[n] = base[m]
                 moves.append((n, info[n]['head_word'], base[n], base[m], s, text, 'yes' if near else 'no'))
@@ -148,7 +174,7 @@ def main():
     entries = gi.load_entries()
     sources = strongs_sources(sys.argv[1])
     strongs = strongs_of_entries(entries)
-    head_of, moves = families(entries, sources, strongs, read_overrides())
+    head_of, moves = families(entries, sources, strongs, read_overrides(), letter_openings(entries))
     info = {e['num']: e for e in entries}
 
     groups = defaultdict(list)

@@ -53,3 +53,12 @@ def test_compounds_and_manual_overrides():
     assert head_of[2] == 1                         # two sources: left where the print puts it
     head_of, _ = families(es, {}, {}, {2: 3})
     assert head_of[2] == 3                         # a manual override wins
+
+
+def test_a_family_stops_at_the_start_of_a_letter():
+    rows = [{'num': 1, 'head_word': 'תָּשַׁע', 'en_pos': 'verb'},
+            {'num': 2, 'head_word': 'אֵב', 'en_pos': 'noun'},      # opens a letter
+            {'num': 3, 'head_word': 'ב', 'en_pos': ''},            # article on a letter
+            {'num': 4, 'head_word': 'בְּ', 'en_pos': 'preposition'}]
+    head_of, _ = families(rows, {}, {}, {}, openings={2, 3})
+    assert head_of == {1: 1, 2: 2, 3: 3, 4: 4}
