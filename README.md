@@ -37,7 +37,7 @@ are listed in `errata.txt`, and the current task list is in `doc/todo.md`.
 | `BDB.pdf` | Scan of the printed lexicon, for checking. |
 | `bible/` | The Hebrew text of the Bible and the pane that shows a verse when a reference is clicked (see `bible/README.md`). |
 | `site/`, `index.html` | The generated website, published on GitHub Pages. `site/entry-nav.js` and `site/nav-data.js` give each entry its navigation bar (previous and next entry, Home, letter list, search, other language; left and right arrow keys). |
-| `site/roots-fr.js`, `site/roots-en.js` | The root families behind the "Same root" strip on each entry (built by `scripts/build_root_families.py`; how the families are decided and checked is in its header, and every correction is logged in `doc/root-families-moves.csv`). |
+| `site/roots-fr.js`, `site/roots-en.js` | The root families behind the "Same root" strip on each Hebrew entry (none for Aramaic) (built by `scripts/build_root_families.py`; how the families are decided and checked is in its header, and every correction is logged in `doc/root-families-moves.csv`). |
 | `theme.css` | The colours of the whole site (entries and index pages), with the dark-mode variants. |
 
 **Working files** (kept for transparency; most people can ignore them)

@@ -40,9 +40,11 @@
 
   var m = /BDB(\d+)\.html$/.exec(location.pathname);
   var num = m ? parseInt(m[1], 10) : 0;
+  // No root families in the Aramaic part (see scripts/build_root_families.py).
+  var ROOTS = num < 9264;
 
   window.BDBNav = {
-    set: function (data) { build(data); loadRoots(); }
+    set: function (data) { build(data); if (ROOTS) loadRoots(); }
   };
 
   // ---- Same-root strip ---------------------------------------------------
@@ -229,7 +231,7 @@
       nav.appendChild(stepLink(next, 'next'));
       if (!foot) {
         var hint = document.createElement('span');
-        hint.className = 'bn-hint'; hint.textContent = T.hint;
+        hint.className = 'bn-hint'; hint.textContent = ROOTS ? T.hint : T.hint.split('. ')[0];
         nav.appendChild(hint);
       }
       return nav;

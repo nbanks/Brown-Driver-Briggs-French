@@ -19,6 +19,10 @@ entry Strong's would move is written to doc/root-families-moves.csv with its wor
 whether it was applied, so the choices can be checked. Corrections made by hand go in doc/root-families-overrides.csv and win over
 everything.
 
+No families are published for the Aramaic part (BDB9264 on): many of its words have no
+root heading of their own, so print order groups unrelated words (BDB9266 אבה would
+take in "stone" and "threshing floor"). It stays off until the groups are checked.
+
 Within a family the root comes first and the other entries follow in alphabetical order
 (by consonants, sin before shin), as in the strip on the entry pages.
 
@@ -180,7 +184,7 @@ def main():
     groups = defaultdict(list)
     for n in sorted(head_of):
         groups[head_of[n]].append(n)
-    groups = {h: ms for h, ms in groups.items() if len(ms) > 1}
+    groups = {h: ms for h, ms in groups.items() if len(ms) > 1 and h < gi.ARAMAIC_START}
 
     with open(MOVES, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
