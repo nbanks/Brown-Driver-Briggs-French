@@ -6,11 +6,13 @@ in the structured JSON (`json_output/`, `json_output_fr/`), which the search pag
 navigation and the root strip read. Repairs move text within the JSON or copy it from the
 entry's own page.
 
-## Open
+## Decided: BDB9264 stays whole
 
-- BDB9264 holds, in one file, the introduction to the Aramaic section, the cross-reference
-  אָב and the entry אֵב "fruit". The data now gives אֵב; splitting the file would renumber
-  or add entries, so it is left for a decision.
+BDB9264 holds the introduction to the Aramaic section, the cross-reference אָב and the
+entry אֵב "fruit". It is not split (decision of 2026-12-08): unnumbered headings and
+cross-references sit inside neighbouring entries throughout the data. The page now sets
+the introduction off as a preface (`BDB9264.html#intro`, linked from the home page).
+BDB1 was missing the large א that the printed page 1 has; it was added.
 
 ## 1. A category that swallowed the entry
 

@@ -75,9 +75,11 @@ language {
 
 p { margin: 0 0 1rem; }
 
-/* The headword is the first Hebrew word of the first paragraph. */
-language + p > bdbheb:first-child,
-language + p > bdbarc:first-child {
+/* The headword is the first Hebrew word of the first paragraph (or, after a letter
+   heading, the word site/entry-nav.js marks .bdb-hw). */
+body > p:first-of-type > bdbheb:first-child,
+body > p:first-of-type > bdbarc:first-child,
+.bdb-hw {
   font-size: 2.4rem;
   line-height: 1.25;
   color: var(--accent);
@@ -296,8 +298,9 @@ a:hover { text-decoration: underline; }
 @media (max-width: 40rem) {
   html { font-size: 17px; }
   body { padding: 1.25rem 1rem 3rem; }
-  language + p > bdbheb:first-child,
-  language + p > bdbarc:first-child { font-size: 2rem; }
+  body > p:first-of-type > bdbheb:first-child,
+  body > p:first-of-type > bdbarc:first-child,
+  .bdb-hw { font-size: 2rem; }
 }
 
 @media print {
@@ -406,3 +409,35 @@ a:hover { text-decoration: underline; }
 @media print {
   .bdbroot { display: none; }
 }
+
+/* ---- Letter headings and the Aramaic introduction ---------------------- */
+
+p.bdb-letter {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.4rem 0 1.2rem;
+  color: var(--muted);
+}
+p.bdb-letter::before, p.bdb-letter::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+p.bdb-letter > bdbheb { font-size: 2.2rem; color: var(--muted); margin: 0; }
+p.bdb-letter big { font-size: 1em; }
+p.bdb-letter + hr { display: none; }
+
+.bdb-preface {
+  margin: 0 0 1.6rem;
+  padding: 0.9rem 1.1rem 0.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  font-size: 0.92em;
+}
+.bdb-preface h2 {
+  margin: 0 0 0.8rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.bdb-preface hr { margin: 0.8rem 0; }

@@ -132,6 +132,42 @@
     if (target) location.href = 'BDB' + target + '.html';
   }
 
+  // ---- Letter headings and the Aramaic introduction ------------------------
+  // The first file of a letter opens with the letter in large type. Mark it as a
+  // section heading, and mark the word that follows as the headword. Text above
+  // the letter (only in BDB9264: the introduction to the Aramaic section) is set
+  // off as a preface, reachable at BDB9264.html#intro.
+  function letterOpening() {
+    var big = null, bigs = document.querySelectorAll('body > p > bdbheb > big');
+    for (var i = 0; i < bigs.length && !big; i++)
+      if (/^(.)(,?\1)?$/.test(bigs[i].textContent.replace(/[^\u05d0-\u05ea,]/g, ''))) big = bigs[i];   // ת,תּ too
+    if (!big) return;
+    var letterP = big.parentNode.parentNode;
+    letterP.className = 'bdb-letter';
+
+    var after = [], n = letterP.nextElementSibling;
+    for (; n; n = n.nextElementSibling) if (n.tagName === 'P' && n.querySelector('bdbheb, bdbarc')) after.push(n);
+    var main = after.filter(function (p) { return p.querySelector('pos'); })[0] || after[0];
+    var word = main && main.querySelector(':scope > bdbheb, :scope > bdbarc');
+    if (word) word.classList.add('bdb-hw');
+
+    var lang = document.querySelector('body > language');
+    if (!lang) return;
+    var before = [];
+    for (n = lang.nextSibling; n && n !== letterP; n = n.nextSibling) before.push(n);
+    if (!before.some(function (x) { return x.textContent.trim(); })) return;
+    var box = document.createElement('div');
+    box.className = 'bdb-preface';
+    box.id = 'intro';
+    var title = document.createElement('h2');
+    title.textContent = FR ? 'Introduction à l’araméen biblique' : 'Introduction to Biblical Aramaic';
+    box.appendChild(title);
+    before.forEach(function (x) { box.appendChild(x); });
+    document.body.insertBefore(box, letterP);
+    if (location.hash === '#intro') box.scrollIntoView();
+  }
+  letterOpening();
+
   function a(href, html, cls, rel) {
     var e = document.createElement('a');
     e.href = href; e.innerHTML = html;
